@@ -51,13 +51,13 @@ flowchart LR
 | Layer | Verification |
 |---|---|
 | Underlay | Peer reachability, route to tunnel destination, latency/loss where monitored |
-| GRE | Tunnel interface state, source/destination, counters, MTU and keepalive status |
+| GRE | Tunnel interface state, source/destination, counters, MTU and keepalive status where supported |
 | OSPF | Neighbor state, adjacency stability, area/interface parameters and learned routes |
 | Routing | Expected prefixes, next-hop resolution, route preference and filtering |
 | Service | Bidirectional reachability to approved test endpoints and application checks |
 | Monitoring | Interface/tunnel status, routing adjacency alerts and service-path visibility |
 
-A tunnel showing as up is not sufficient evidence of service availability. Validate routing and the actual service path in both directions.
+A tunnel showing as up is not sufficient evidence of service availability. Validate routing and the actual service path in both directions. Treat these as verification steps; record observed outputs and the tested platform/release before describing a result as validated.
 
 ## Troubleshooting sequence
 
@@ -72,15 +72,17 @@ A tunnel showing as up is not sufficient evidence of service availability. Valid
 ## Risks and controls
 
 - GRE does not encrypt traffic. Use an approved security layer such as IPsec when confidentiality/integrity is required.
+- GRE over IPv4 uses IP protocol number 47; it is not a TCP or UDP port. Confirm that relevant firewalls/ACLs permit the required protocol between tunnel endpoints.
+- OSPF uses IP protocol number 89. Confirm that policy permits OSPF packets on the intended overlay path.
 - Encapsulation reduces effective MTU; assess fragmentation and TCP MSS implications.
 - Avoid recursive routes to tunnel endpoints.
 - Apply route filtering and prevent unintended redistribution or routing loops.
 - Make changes under the approved change process and retain a tested rollback path.
 - Do not publish real endpoint addresses, keys, credentials, customer prefixes or unredacted device exports.
 
-## Outcome and evidence
+## Outcome, evidence and limitations
 
-This document records the operational scope and a repeatable method. It does not claim a specific convergence time, uptime improvement, number of sites or successful failover result.
+This document records the operational scope and a repeatable method. It does not claim a specific convergence time, uptime improvement, number of sites or successful failover result. The workflow is a description of checks to perform, not evidence that a particular production incident was tested in this exact way.
 
 Where authorized, stronger evidence can include a documentation-only topology, redacted neighbor/route output, tunnel counters and a change-validation record. Any measured result must be supported by an approved record.
 
