@@ -160,12 +160,14 @@ show ip route ospf
 show ip protocols
 ```
 
-Expected lab result:
+Expected result to look for (not a claim of an executed test):
 
 - One OSPF neighbor reaches FULL over Tunnel0.
 - R1 learns 10.20.20.0/24 through OSPF.
 - R2 learns 10.10.10.0/24 through OSPF.
 - The next hop and outgoing interface point to the GRE overlay as expected.
+
+Record the actual neighbor state, route entries and test results from your own lab. Do not mark the walkthrough as validated until the platform, software release and observed outputs have been recorded.
 
 ### D. End-to-end service path
 
@@ -217,7 +219,21 @@ Before a production change, document:
 
 Rollback should restore the last known-good configuration using the platform's approved procedure. After rollback or correction, re-check underlay reachability, tunnel state, OSPF adjacency, expected routes and application path.
 
-## 10. What I would record after the lab
+## 10. Lab validation record
+
+Use this checklist after running the example. Until these fields are completed with actual observations, this page remains a configuration walkthrough rather than a validated lab report.
+
+- [ ] Router platform/model recorded for both endpoints.
+- [ ] Exact IOS/IOS-XE release recorded.
+- [ ] Underlay reachability verified in both directions.
+- [ ] GRE interface state and counters inspected on both routers.
+- [ ] OSPF neighbor reached FULL and the observed state was recorded.
+- [ ] Expected remote LAN routes appeared with the expected next hop.
+- [ ] Bidirectional endpoint reachability was tested.
+- [ ] MTU/path-size test method and result recorded.
+- [ ] Any syntax differences, issues and corrections documented.
+
+## 11. What I would record after the lab
 
 - Platform model and exact software release tested.
 - Commands that were accepted and any syntax differences.
@@ -229,7 +245,7 @@ Rollback should restore the last known-good configuration using the platform's a
 
 Do not mark this lab as validated until you have actually run it and captured your own results.
 
-## 11. References
+## 12. References
 
 - [Cisco OSPF configuration documentation](https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/7039-1.html)
 - [Cisco GRE configuration guidance](https://www.cisco.com/c/en/us/support/docs/ip/generic-routing-encapsulation-gre/118361-technote-gre-00.html)

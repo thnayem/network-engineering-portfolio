@@ -18,28 +18,40 @@ My operational experience includes coordinating DC/DR connectivity requirements 
 - Review service dependencies, maintenance impact, communication and rollback requirements.
 - Perform or coordinate pre-change and post-change connectivity checks.
 
-## Maintenance and verification approach
+## Pre-change checks
 
 1. Confirm the approved scope, affected services, stakeholders, maintenance window and change owner.
-2. Check port status, speed, optics where applicable, VLAN/handoff, interface counters and expected bandwidth.
-3. Verify routing adjacencies, advertised/received routes, next-hop reachability and return paths.
+2. Record the baseline: port state, speed, optics where applicable, VLAN/handoff, interface counters and expected bandwidth.
+3. Capture relevant routing state, advertised/received routes, next-hop reachability and return paths.
 4. Check tunnel and VPN peer state, security associations and traffic counters where relevant.
-5. Validate reachability between the required DC/DR networks and the critical service endpoints.
-6. Confirm monitoring visibility and communicate the outcome, outstanding risks and follow-up actions.
-7. Keep the change record, evidence and rollback notes in the organization's approved systems.
+5. Confirm the expected primary/backup path, dependencies, rollback trigger and recovery owner.
+
+## Post-change verification
+
+1. Re-check physical port and interface state, counters, VLAN/handoff and expected bandwidth.
+2. Verify routing adjacencies, route advertisements, next-hop resolution and return paths.
+3. Check tunnel/VPN peer state and traffic counters where relevant.
+4. Test bidirectional reachability between the required DC/DR networks and approved service endpoints.
+5. Confirm monitoring visibility and review for errors, loss or unexpected path changes.
+6. Communicate verified results, outstanding risks and follow-up actions.
+7. Store the change record, evidence and rollback notes in the organization's approved systems.
+
+A successful link-level check does not establish application recovery. Application/service owners should confirm their own service-level checks where required.
 
 ## Risk and continuity controls
 
 - Do not assume that a physically active link proves application-level service availability.
+- Treat a DR path check and a full disaster-recovery exercise as different activities. Do not claim an RTO/RPO result or successful application failover unless an approved test record supports it.
+- Confirm whether the planned activity is a connectivity test, a controlled path switch or a full service failover, and obtain the relevant service-owner approval.
 - Check both directions and the expected primary/backup path.
 - Confirm route filtering and failover behavior against the approved design.
 - Coordinate facility-related work with the responsible DC/DR operations team.
 - Do not make unapproved changes to production routing, security policy or cross-connects.
 - Protect actual facility details, rack layouts, port maps and network diagrams.
 
-## Outcome and evidence
+## Outcome, evidence and limitations
 
-This document describes operational responsibilities and a repeatable verification approach. It does not claim a particular DR test result, recovery time, uptime improvement, or failover success rate.
+This document describes operational responsibilities and a repeatable connectivity verification approach. It does not claim a particular DR test result, recovery time, uptime improvement or failover success rate. The checks listed here should not be interpreted as proof that a full DR exercise or application recovery was completed.
 
 To add stronger proof, publish only approved and redacted material such as:
 - A logical DC/DR diagram using fictional labels and documentation-only IP ranges.
