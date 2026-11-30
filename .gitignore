@@ -1,37 +1,51 @@
 # Secrets and credentials
 .env
 .env.*
+!.env.example
 *.key
 *.pem
 *.p12
 *.pfx
 *.crt
 *.cer
+*.der
+*.jks
+*.keystore
 id_rsa*
 id_ed25519*
+*_credentials.*
+*credentials*
+*password*
+*secret*
+*token*
 
 # Device backups and raw exports
 *.backup
 *.bak
+*.old
+*.orig
 *.rsc
 *.cfg
 *.conf
 *.config
 *.dat
 *.bin
-
-# Archive and device inventory exports
 *.wbx
 *.xml
 *.zip
 *.7z
 *.rar
 
-# Logs and captures
+# Logs, captures and temporary state
 *.log
 *.pcap
 *.pcapng
 *.dump
+*.tmp
+*.swp
+*.tfstate
+*.tfstate.*
+.terraform/
 
 # Private operational documents
 *contact*
@@ -40,3 +54,12 @@ id_ed25519*
 *customer*
 *inventory*
 *address-list*
+*device-export*
+*config-export*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
