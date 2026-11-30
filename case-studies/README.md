@@ -1,24 +1,74 @@
-# Infrastructure Operations Case Studies
+# Network Infrastructure Case Studies
 
-This section brings together selected examples of network work, troubleshooting and lessons learned. I have kept employer, provider and customer details out of these pages.
+This section presents selected examples of enterprise WAN operations, data centre connectivity, routing and network troubleshooting.
 
-## Published case studies
+The documents are organized by evidence type so readers can distinguish operational experience from independent lab examples.
 
-- [Multi-site NTTN connectivity operations](multi-site-nttn-connectivity.md) — provider coordination, fault isolation, service checks, SLA follow-up and restoration verification.
-- [Data Centre and Disaster Recovery connectivity operations](dc-dr-connectivity-operations.md) — port and bandwidth coordination, cross-connects, routing, VPN/tunnel checks and maintenance coordination.
-- [OSPF over GRE for multi-site connectivity](ospf-over-gre-multisite-routing.md) — a sanitized summary of the work area, underlay/overlay architecture, operational checks and risks.
-- [OSPF over GRE - Complete Lab Walkthrough](ospf-over-gre-lab-walkthrough.md) — a fictional two-router lab with IOS-style configuration, verification commands, troubleshooting, MTU and rollback.
+## 1. Enterprise WAN Operations
 
-## Architecture references
+**Multi-site NTTN Connectivity Operations**
 
-- [Enterprise multi-site overlay architecture](../network-architecture/enterprise-multisite-overlay-reference.md) — an illustrative underlay, GRE overlay, OSPF, resilience and operations reference.
+Focus areas:
+- Provider coordination and fault escalation
+- Physical and logical handoff checks
+- Routing and end-to-end reachability
+- Incident tracking and restoration verification
 
-## A note about evidence
+[Read the case study](./multi-site-nttn-connectivity.md)
 
-Some pages describe work I have been involved in; the lab walkthrough is an independent example. I do not want to blur those two things. Where I can share evidence, I prefer a redacted monitoring graph, a sanitized command output, a diagram using documentation-only addresses or a clear post-change check.
+**Evidence type:** Sanitized production-experience summary.
 
-I will not publish raw configurations, credentials, customer data, provider tickets, contracts or internal screenshots without permission. I also will not add uptime improvements, MTTR reductions, bandwidth gains or project savings unless I can verify the figures and am allowed to share them.
+## 2. Data Centre and Disaster Recovery
+
+**Data Centre and Disaster Recovery Connectivity Operations**
+
+Focus areas:
+- Port, bandwidth and cross-connect coordination
+- BGP, OSPF and VPN/tunnel connectivity checks
+- Maintenance planning and change coordination
+- Pre-change and post-change validation
+
+[Read the case study](./dc-dr-connectivity-operations.md)
+
+**Evidence type:** Sanitized operational-experience summary.
+
+## 3. Routing and Overlay Networking
+
+**OSPF over GRE for Multi-site Connectivity**
+
+Focus areas:
+- IP underlay and GRE overlay
+- OSPF adjacency and route exchange
+- MTU, routing policy and return-path checks
+- Troubleshooting and operational risk controls
+
+[Read the case study](./ospf-over-gre-multisite-routing.md)
+
+**Evidence type:** Sanitized production-experience summary.
+
+## 4. Independent Technical Lab
+
+**OSPF over GRE: Complete Two-Router Lab Walkthrough**
+
+Includes:
+- Fictional topology and documentation-only IP addressing
+- Cisco IOS-style configuration examples
+- Underlay, GRE and OSPF verification
+- Troubleshooting decision table
+- MTU considerations and rollback planning
+
+[Read the lab walkthrough](./ospf-over-gre-lab-walkthrough.md)
+
+**Evidence type:** Independent lab/demo reference. Do not treat it as proof of a production configuration or physical-device test.
+
+## Evidence and Disclosure
+
+These documents describe operational experience, technical methods and independent examples. They do not publish employer configurations, internal network diagrams, customer information, credentials, provider records or confidential operational data.
+
+Verification commands describe how a condition can be checked. They do not mean that a test was executed unless an actual result and test environment are recorded.
+
+Measured performance, uptime, restoration time and failover results will only be included when supported by verifiable evidence and approved for disclosure.
 
 ---
 
-**Authorship and AI assistance:** The technical work, decisions, troubleshooting, lab activity and production experience described in this document are my own. I use AI as a practical writing and productivity aid for editing wording, organizing structure and preparing formal templates or disclaimers. AI does not replace or generate my technical skills, hands-on work or professional judgement. I review and take responsibility for what I publish.
+**Authorship and AI assistance:** The operational experience, technical decisions and lab activity described are my own. I use AI as a writing and productivity aid for editing and organizing documentation. I review the technical content and take responsibility for what I publish.
