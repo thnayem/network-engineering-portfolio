@@ -19,14 +19,16 @@ My operational experience includes working with multi-site NTTN connectivity, co
 - Track provider updates and agreed response/restoration commitments.
 - Verify service from the network side after restoration and communicate any remaining issues.
 
-## Troubleshooting and coordination approach
+## Fault isolation and coordination workflow
 
-1. Establish the affected sites, services, start time and business impact.
-2. Check local equipment, interface state, optics where applicable, counters, VLAN handoff and local power/physical dependencies.
-3. Verify addressing, gateway reachability, routing adjacencies and the expected return path.
-4. Compare local observations with provider status and request transport-side investigation when the evidence points beyond the local demarcation.
-5. Maintain a clear incident timeline, provider reference in approved internal records, escalation and next update.
-6. After restoration, validate end-to-end reachability and critical service paths, review monitoring, and document outstanding corrective actions.
+1. **Establish impact:** Identify affected sites and services, start time, business impact, recent changes and the incident owner.
+2. **Check the local handoff:** Review equipment power, interface state, optics where applicable, errors/discards, VLAN handoff and physical dependencies.
+3. **Check Layer 3:** Verify addressing, gateway reachability, routing adjacency, route selection and the expected return path.
+4. **Compare evidence:** Correlate local monitoring and device observations with provider updates. Request transport-side investigation when evidence points beyond the customer demarcation.
+5. **Coordinate the incident:** Maintain a timestamped timeline, assigned actions, escalation status and next communication time in approved internal records.
+6. **Verify restoration:** Test bidirectional reachability and critical service paths, review monitoring for stability, and record any remaining corrective actions.
+
+A link or interface returning to an up state is not, by itself, proof that the affected service has recovered.
 
 ## Operational controls
 
@@ -36,9 +38,9 @@ My operational experience includes working with multi-site NTTN connectivity, co
 - Confirm service restoration rather than relying only on a provider's closure message.
 - Keep actual circuit IDs, contracts, provider contacts and topology in access-controlled internal systems.
 
-## Outcome and evidence
+## Outcome, evidence and limitations
 
-This case study documents the operational scope and method; it intentionally does not claim a specific uptime improvement, restoration time, or SLA percentage.
+This case study documents the operational scope and a repeatable fault-isolation method. It intentionally does not claim a specific uptime improvement, restoration time or SLA percentage. The checks above are a workflow description, not a claim that every check was performed for every incident.
 
 To strengthen this evidence when disclosure is approved, add:
 - A redacted topology showing only fictional site labels and documentation-only IP ranges.
