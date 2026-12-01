@@ -44,6 +44,7 @@ I cannot publish company configurations, customer details or internal network di
 
 ### MikroTik
 - [RouterOS 6/7](./platforms/mikrotik/) - CCR routing, BGP, OSPF, PBR, NAT, QoS and CRS switching.
+- [x86 Core NAT RouterOS review](./platforms/mikrotik/x86-core-nat/) - RouterOS 6.48.6, BGP, static/blackhole routing, NAT/netmap, service address-lists and PBR state review.
 - [CRS309](./platforms/mikrotik/crs309/) - VLAN-aware bridge, tagged trunks and bridge VLAN membership.
 
 ### Huawei, Arista and BDCOM
