@@ -1,4 +1,6 @@
-# MikroTik RouterOS x86 Core NAT Configuration
+# Core Routing & NAT Infrastructure
+
+## MikroTik RouterOS x86 Core NAT Configuration
 
 ## Overview
 
