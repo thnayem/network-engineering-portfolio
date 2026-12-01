@@ -30,7 +30,7 @@ The older top-level file [CRS309 reference](./crs309-1g-8s-plus-routeros-6.48.2-
 - [Firewall address lists, NAT, and mangle/PBR](./segments/routeros-v7-firewall-nat-pbr.rsc.example)
 - [PCQ and subscriber-tier queue examples](./segments/routeros-v7-qos-pcq.rsc.example)
 
-## x86 Core NAT configuration review
+## Core Routing & NAT Infrastructure
 
 - [MikroTik RouterOS x86 Core NAT](./x86-core-nat/) — sanitized technical review of a RouterOS 6.48.6 core NAT configuration, including VLAN handoffs, BGP, static/blackhole routes, NAT/netmap, service address-lists, disabled PBR rules and management-security findings. The source is a static export, not a live validation.
 
