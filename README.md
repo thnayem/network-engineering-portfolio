@@ -87,6 +87,10 @@ New and updated pages use the [documentation guide](./DOCUMENTATION-GUIDE.md). I
 
 See [portfolio structure](./PORTFOLIO-STRUCTURE.md) for where new material belongs.
 
+## Validation
+
+- [Validation register](./VALIDATION-REGISTER.md) - status and evidence standards for lab tests and operational references.
+
 ## Related portfolios
 
 - [System & Server Administration](https://github.com/thnayem/system-server-virtualization-portfolio)
