@@ -32,6 +32,7 @@ I cannot publish company configurations, customer details or internal network di
 ### Juniper
 - [MX204](./platforms/juniper/mx204/) - logical systems, firewall filters, routing policy and service forwarding.
 - [MX240](./platforms/juniper/mx240/) - logical systems, logical tunnels, BGP policy and chassis patterns.
+- [MX480](./platforms/juniper/mx480/) - sanitized Junos 18.2R3-S5.3 configuration reference with logical systems, BGP, routing policy and chassis settings.
 
 ### Cisco
 - [ASR 920](./platforms/cisco/asr920/) - EVC service instances, bridge domains, BDI, VRF-aware BGP, route policy and QoS.
