@@ -18,7 +18,8 @@ network-engineering-portfolio/
 |   |-- huawei/
 |   |-- juniper/
 |   |   |-- mx204/
-|   |   \-- mx240/
+|   |   |-- mx240/
+|   |   \-- mx480/
 |   \-- mikrotik/
 |       |-- crs309/
 |       \-- segments/
