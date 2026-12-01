@@ -1,0 +1,2206 @@
+set version 18.2R3-S5.3
+set system host-name LAB-MX480
+set system time-zone UTC
+set system name-server 192.0.2.53
+set system services ssh port 2022
+set system services ssh connection-limit 5
+set system services ssh rate-limit 5
+set system syslog user * any emergency
+set system syslog file messages any notice
+set system syslog file messages authorization info
+set system syslog file interactive-commands interactive-commands any
+set system processes dhcp-service traceoptions file dhcp_logfile
+set system processes dhcp-service traceoptions file size 10m
+set system processes dhcp-service traceoptions level all
+set system processes dhcp-service traceoptions flag packet
+set logical-systems IX_RT interfaces et-0/0/0 unit 2337 description LAB_LINK
+set logical-systems IX_RT interfaces et-0/0/0 unit 2337 vlan-id 2337
+set logical-systems IX_RT interfaces et-0/0/0 unit 2337 family inet address 198.18.2.23/30
+set logical-systems IX_RT interfaces et-0/0/0 unit 2337 family inet address 198.18.2.19/29
+set logical-systems IX_RT interfaces et-0/0/0 unit 2337 family inet address 198.18.2.18/29
+set logical-systems IX_RT interfaces lt-0/0/0 unit 3 encapsulation ethernet
+set logical-systems IX_RT interfaces lt-0/0/0 unit 3 peer-unit 2
+set logical-systems IX_RT interfaces lt-0/0/0 unit 3 family inet address 198.18.0.210/30
+set logical-systems IX_RT interfaces ae1 unit 218 description LAB_LINK
+set logical-systems IX_RT interfaces ae1 unit 218 vlan-id 218
+set logical-systems IX_RT interfaces ae1 unit 218 family inet address 198.18.2.21/30
+set logical-systems IX_RT interfaces ae2 unit 122 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 122 vlan-id 122
+set logical-systems IX_RT interfaces ae2 unit 122 family inet address 198.18.1.15/30
+set logical-systems IX_RT interfaces ae2 unit 404 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 404 vlan-id 404
+set logical-systems IX_RT interfaces ae2 unit 404 family inet address 198.18.0.60/30
+set logical-systems IX_RT interfaces ae2 unit 413 vlan-id 413
+set logical-systems IX_RT interfaces ae2 unit 413 family inet address 198.18.0.245/30
+set logical-systems IX_RT interfaces ae2 unit 504 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 504 vlan-id 504
+set logical-systems IX_RT interfaces ae2 unit 504 family inet address 198.18.0.39/30
+set logical-systems IX_RT interfaces ae2 unit 604 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 604 vlan-id 604
+set logical-systems IX_RT interfaces ae2 unit 604 family inet address 198.18.0.26/30
+set logical-systems IX_RT interfaces ae2 unit 614 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 614 vlan-id 614
+set logical-systems IX_RT interfaces ae2 unit 614 family inet address 198.18.0.37/30
+set logical-systems IX_RT interfaces ae2 unit 663 vlan-id 663
+set logical-systems IX_RT interfaces ae2 unit 663 family inet address 198.18.0.46/30
+set logical-systems IX_RT interfaces ae2 unit 743 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 743 vlan-id 743
+set logical-systems IX_RT interfaces ae2 unit 743 family inet address 198.18.0.35/30
+set logical-systems IX_RT interfaces ae2 unit 754 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 754 vlan-id 754
+set logical-systems IX_RT interfaces ae2 unit 754 family inet address 198.18.0.201/30
+set logical-systems IX_RT interfaces ae2 unit 804 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 804 vlan-id 804
+set logical-systems IX_RT interfaces ae2 unit 804 family inet address 198.18.0.28/30
+set logical-systems IX_RT interfaces ae2 unit 824 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 824 vlan-id 824
+set logical-systems IX_RT interfaces ae2 unit 824 family inet address 198.18.0.41/30
+set logical-systems IX_RT interfaces ae2 unit 833 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 833 vlan-id 833
+set logical-systems IX_RT interfaces ae2 unit 833 family inet address 198.18.0.58/30
+set logical-systems IX_RT interfaces ae2 unit 848 vlan-id 848
+set logical-systems IX_RT interfaces ae2 unit 848 family inet address 198.18.1.107/30
+set logical-systems IX_RT interfaces ae2 unit 913 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 913 vlan-id 913
+set logical-systems IX_RT interfaces ae2 unit 913 family inet address 198.18.0.249/30
+set logical-systems IX_RT interfaces ae2 unit 917 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 917 vlan-id 917
+set logical-systems IX_RT interfaces ae2 unit 917 family inet address 198.18.0.251/30
+set logical-systems IX_RT interfaces ae2 unit 921 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 921 vlan-id 921
+set logical-systems IX_RT interfaces ae2 unit 921 family inet address 198.18.0.253/30
+set logical-systems IX_RT interfaces ae2 unit 929 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 929 vlan-id 929
+set logical-systems IX_RT interfaces ae2 unit 929 family inet address 198.18.1.0/30
+set logical-systems IX_RT interfaces ae2 unit 933 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 933 vlan-id 933
+set logical-systems IX_RT interfaces ae2 unit 933 family inet address 198.18.1.2/30
+set logical-systems IX_RT interfaces ae2 unit 963 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 963 vlan-id 963
+set logical-systems IX_RT interfaces ae2 unit 963 family inet address 198.18.0.43/30
+set logical-systems IX_RT interfaces ae2 unit 974 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 974 vlan-id 974
+set logical-systems IX_RT interfaces ae2 unit 974 family inet address 198.18.0.197/30
+set logical-systems IX_RT interfaces ae2 unit 984 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 984 vlan-id 984
+set logical-systems IX_RT interfaces ae2 unit 984 family inet address 198.18.0.199/30
+set logical-systems IX_RT interfaces ae2 unit 993 vlan-id 993
+set logical-systems IX_RT interfaces ae2 unit 993 family inet address 198.18.1.7/30
+set logical-systems IX_RT interfaces ae2 unit 998 vlan-id 998
+set logical-systems IX_RT interfaces ae2 unit 998 family inet address 198.18.1.9/30
+set logical-systems IX_RT interfaces ae2 unit 1013 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 1013 vlan-id 1013
+set logical-systems IX_RT interfaces ae2 unit 1013 family inet address 198.18.0.52/30
+set logical-systems IX_RT interfaces ae2 unit 1017 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 1017 vlan-id 1017
+set logical-systems IX_RT interfaces ae2 unit 1017 family inet address 198.18.0.54/30
+set logical-systems IX_RT interfaces ae2 unit 1408 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 1408 vlan-id 1408
+set logical-systems IX_RT interfaces ae2 unit 1408 family inet address 198.18.0.247/30
+set logical-systems IX_RT interfaces ae2 unit 1947 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 1947 vlan-id 1947
+set logical-systems IX_RT interfaces ae2 unit 1947 family inet address 198.18.0.31/30
+set logical-systems IX_RT interfaces ae2 unit 1947 family inet address 198.18.0.33/30
+set logical-systems IX_RT interfaces ae2 unit 2404 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 2404 vlan-id 2404
+set logical-systems IX_RT interfaces ae2 unit 2404 family inet address 198.18.1.11/30
+set logical-systems IX_RT interfaces ae2 unit 2501 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 2501 vlan-id 2501
+set logical-systems IX_RT interfaces ae2 unit 2501 family inet address 198.18.0.188/30
+set logical-systems IX_RT interfaces ae2 unit 2512 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 2512 vlan-id 2512
+set logical-systems IX_RT interfaces ae2 unit 2512 family inet address 198.18.0.48/30
+set logical-systems IX_RT interfaces ae2 unit 2607 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 2607 vlan-id 2607
+set logical-systems IX_RT interfaces ae2 unit 2607 family inet address 198.18.0.190/30
+set logical-systems IX_RT interfaces ae2 unit 2608 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 2608 vlan-id 2608
+set logical-systems IX_RT interfaces ae2 unit 2608 family inet address 198.18.0.192/30
+set logical-systems IX_RT interfaces ae2 unit 2610 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 2610 vlan-id 2610
+set logical-systems IX_RT interfaces ae2 unit 2610 family inet address 198.18.0.194/30
+set logical-systems IX_RT interfaces ae2 unit 2619 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 2619 vlan-id 2619
+set logical-systems IX_RT interfaces ae2 unit 2619 family inet address 198.18.0.196/30
+set logical-systems IX_RT interfaces ae2 unit 3004 description LAB_LINK
+set logical-systems IX_RT interfaces ae2 unit 3004 vlan-id 3004
+set logical-systems IX_RT interfaces ae2 unit 3004 family inet address 198.18.1.180/30
+set logical-systems IX_RT protocols bgp group CLIENT_IX type external
+set logical-systems IX_RT protocols bgp group CLIENT_IX import Client_IX-IN
+set logical-systems IX_RT protocols bgp group CLIENT_IX export IX_OUT
+set logical-systems IX_RT protocols bgp group CLIENT_IX peer-as 64524
+set logical-systems IX_RT protocols bgp group CLIENT_IX local-as 64553
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.44
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.56
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.42
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.1.181
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.59
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.29
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.36
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.27 import Client_IX-IN
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.27 peer-as 64530
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.40
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.38
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.49
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.50
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.51
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.1.6
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.1.12 import Client_IX-IN
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.1.12 export IX_OUT
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.1.12 peer-as 64529
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.248
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.250
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.252
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.254
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.1.1
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.1.3
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.57
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.30
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.244
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.62
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.55
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.53
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.1.113
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.246
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.243
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.47
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.45
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.1.8
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.1.108
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.1.5
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.61 import Client_IX-IN
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.61 export IX_OUT
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.61 peer-as 64529
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.61 local-as 64553
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.1.16 import Client_IX-IN
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.1.16 peer-as 64526
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.189
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.1.10
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.34
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.198 import Client_IX-IN
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.198 peer-as 64524
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.200 import Client_IX-IN
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.200 peer-as 64524
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.202 import Client_IX-IN
+set logical-systems IX_RT protocols bgp group CLIENT_IX neighbor 198.18.0.202 peer-as 64524
+set logical-systems IX_RT protocols bgp group BGP_W_CORE type internal
+set logical-systems IX_RT protocols bgp group BGP_W_CORE export IX_CORE
+set logical-systems IX_RT protocols bgp group BGP_W_CORE peer-as 64553
+set logical-systems IX_RT protocols bgp group BGP_W_CORE local-as 64553
+set logical-systems IX_RT protocols bgp group BGP_W_CORE neighbor 198.18.1.234
+set logical-systems IX_RT protocols bgp group PEER_IX type external
+set logical-systems IX_RT protocols bgp group PEER_IX import PEER_IN
+set logical-systems IX_RT protocols bgp group PEER_IX export IX_OUT
+set logical-systems IX_RT protocols bgp group PEER_IX peer-as 64524
+set logical-systems IX_RT protocols bgp group PEER_IX local-as 64553
+set logical-systems IX_RT protocols bgp group PEER_IX neighbor 198.18.1.4
+set logical-systems IX_RT protocols bgp group PEER_IX neighbor 198.18.0.255
+set logical-systems IX_RT protocols bgp group IX_BGP neighbor 198.18.2.22 import IX_IN
+set logical-systems IX_RT protocols bgp group IX_BGP neighbor 198.18.2.22 export IX_OUT_NN
+set logical-systems IX_RT protocols bgp group IX_BGP neighbor 198.18.2.22 peer-as 64551
+set logical-systems IX_RT protocols bgp group IX_BGP neighbor 198.18.2.20 import IX_IN_N
+set logical-systems IX_RT protocols bgp group IX_BGP neighbor 198.18.2.20 export IX_OUT_N
+set logical-systems IX_RT protocols bgp group IX_BGP neighbor 198.18.2.20 peer-as 64551
+set logical-systems IX_RT protocols bgp group LOHOJONG_IX peer-as 64547
+set logical-systems IX_RT protocols bgp group LOHOJONG_IX neighbor 198.18.0.32
+set logical-systems IX_RT protocols bgp group eBGP_IX neighbor 198.18.0.191 import SITE-IX-IN
+set logical-systems IX_RT protocols bgp group eBGP_IX neighbor 198.18.0.191 export IX_OUT
+set logical-systems IX_RT protocols bgp group eBGP_IX neighbor 198.18.0.191 peer-as 64521
+set logical-systems IX_RT protocols bgp group eBGP_IX neighbor 198.18.0.193 import SITE-IX-IN
+set logical-systems IX_RT protocols bgp group eBGP_IX neighbor 198.18.0.193 export IX_OUT
+set logical-systems IX_RT protocols bgp group eBGP_IX neighbor 198.18.0.193 peer-as 64522
+set logical-systems IX_RT protocols bgp group eBGP_IX neighbor 198.18.0.195 import SITE-IX-IN
+set logical-systems IX_RT protocols bgp group eBGP_IX neighbor 198.18.0.195 export IX_OUT
+set logical-systems IX_RT protocols bgp group eBGP_IX neighbor 198.18.0.195 peer-as 64523
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 1 from route-filter 198.18.1.147/31 exact
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 1 from route-filter 198.18.1.179/31 exact
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 1 from route-filter 198.18.1.236/31 exact
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 1 then accept
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 100 then reject
+set logical-systems IX_RT policy-options policy-statement IX_CORE term 1 then next-hop self
+set logical-systems IX_RT policy-options policy-statement IX_CORE term 1 then accept
+set logical-systems IX_RT policy-options policy-statement IX_IN term 2 from route-filter 198.18.1.122/24 exact
+set logical-systems IX_RT policy-options policy-statement IX_IN term 2 then reject
+set logical-systems IX_RT policy-options policy-statement IX_IN term 1 then accept
+deactivate logical-systems IX_RT policy-options policy-statement IX_IN_N term 2 from route-filter 198.18.1.117/8 upto /24
+set logical-systems IX_RT policy-options policy-statement IX_IN_N term 2 from route-filter 198.18.1.122/24 exact
+set logical-systems IX_RT policy-options policy-statement IX_IN_N term 2 then reject
+set logical-systems IX_RT policy-options policy-statement IX_IN_N term 1 then local-preference 2500
+set logical-systems IX_RT policy-options policy-statement IX_IN_N term 1 then accept
+set logical-systems IX_RT policy-options policy-statement IX_OUT term 1 from route-filter 198.18.1.160/23 upto /24
+deactivate logical-systems IX_RT policy-options policy-statement IX_OUT term 1 from route-filter 198.18.0.238/29 exact
+set logical-systems IX_RT policy-options policy-statement IX_OUT term 1 then as-path-prepend "64553 64553 64553"
+set logical-systems IX_RT policy-options policy-statement IX_OUT term 1 then accept
+set logical-systems IX_RT policy-options policy-statement IX_OUT term 2 from route-filter 198.18.0.25/24 upto /32
+set logical-systems IX_RT policy-options policy-statement IX_OUT term 2 from route-filter 198.18.2.12/22 upto /24
+set logical-systems IX_RT policy-options policy-statement IX_OUT term 2 then reject
+set logical-systems IX_RT policy-options policy-statement IX_OUT term 3 then accept
+set logical-systems IX_RT policy-options policy-statement IX_OUT term 100 then reject
+set logical-systems IX_RT policy-options policy-statement IX_OUT_N term 1 from route-filter 198.18.1.160/23 upto /24
+set logical-systems IX_RT policy-options policy-statement IX_OUT_N term 1 then as-path-prepend "64553 64553"
+set logical-systems IX_RT policy-options policy-statement IX_OUT_N term 1 then accept
+set logical-systems IX_RT policy-options policy-statement IX_OUT_N term 3 from route-filter 198.18.1.128/24 exact
+set logical-systems IX_RT policy-options policy-statement IX_OUT_N term 3 then as-path-prepend "64553 64553 64553 64553"
+set logical-systems IX_RT policy-options policy-statement IX_OUT_N term 3 then accept
+set logical-systems IX_RT policy-options policy-statement IX_OUT_N term 2 from route-filter 198.18.0.25/24 upto /32
+set logical-systems IX_RT policy-options policy-statement IX_OUT_N term 2 from route-filter 198.18.2.12/22 upto /24
+set logical-systems IX_RT policy-options policy-statement IX_OUT_N term 2 then reject
+set logical-systems IX_RT policy-options policy-statement IX_OUT_N term 100 then reject
+deactivate logical-systems IX_RT policy-options policy-statement IX_OUT_NN term 1 from route-filter 198.18.0.238/29 exact
+set logical-systems IX_RT policy-options policy-statement IX_OUT_NN term 1 from route-filter 198.18.1.128/24 exact
+set logical-systems IX_RT policy-options policy-statement IX_OUT_NN term 1 then as-path-prepend "64553 64553 64553"
+set logical-systems IX_RT policy-options policy-statement IX_OUT_NN term 1 then accept
+set logical-systems IX_RT policy-options policy-statement IX_OUT_NN term 3 from route-filter 198.18.1.160/23 upto /24
+set logical-systems IX_RT policy-options policy-statement IX_OUT_NN term 3 then as-path-prepend "64553 64553 64553 64553"
+set logical-systems IX_RT policy-options policy-statement IX_OUT_NN term 3 then accept
+set logical-systems IX_RT policy-options policy-statement IX_OUT_NN term 2 from route-filter 198.18.0.25/24 upto /32
+set logical-systems IX_RT policy-options policy-statement IX_OUT_NN term 2 from route-filter 198.18.2.12/22 upto /24
+set logical-systems IX_RT policy-options policy-statement IX_OUT_NN term 2 then reject
+set logical-systems IX_RT policy-options policy-statement IX_OUT_NN term 100 then reject
+set logical-systems IX_RT policy-options policy-statement CLIENT_IX term 1 from route-filter 198.18.1.209/24 exact
+set logical-systems IX_RT policy-options policy-statement CLIENT_IX term 1 from route-filter 198.18.1.160/24 exact
+set logical-systems IX_RT policy-options policy-statement CLIENT_IX term 1 from route-filter 198.18.1.160/23 exact
+set logical-systems IX_RT policy-options policy-statement CLIENT_IX term 1 from route-filter 198.18.2.12/22 upto /24
+set logical-systems IX_RT policy-options policy-statement CLIENT_IX term 1 then reject
+set logical-systems IX_RT policy-options policy-statement CLIENT_IX term 100 then accept
+set logical-systems IX_RT policy-options policy-statement Client_IX-IN term 1 from route-filter 198.18.1.160/24 upto /32
+set logical-systems IX_RT policy-options policy-statement Client_IX-IN term 1 from route-filter 198.18.1.209/24 upto /32
+set logical-systems IX_RT policy-options policy-statement Client_IX-IN term 1 from route-filter 198.18.1.128/24 upto /32
+set logical-systems IX_RT policy-options policy-statement Client_IX-IN term 1 from route-filter 198.18.2.17/29 exact
+set logical-systems IX_RT policy-options policy-statement Client_IX-IN term 1 from route-filter 198.18.0.238/29 exact
+set logical-systems IX_RT policy-options policy-statement Client_IX-IN term 1 then accept
+set logical-systems IX_RT policy-options policy-statement Client_IX-IN term 100 then reject
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 1 from route-filter 198.18.1.148/31 exact
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 1 from route-filter 198.18.1.183/31 exact
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 1 from route-filter 198.18.1.237/31 exact
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 1 then accept
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 100 then reject
+set logical-systems IX_RT policy-options policy-statement PEER_IN term 1 then accept
+set logical-systems IX_RT policy-options policy-statement PEER_IN term 100 then reject
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 1 from route-filter 198.18.1.150/31 exact
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 1 from route-filter 198.18.1.185/31 exact
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 1 from route-filter 198.18.1.239/31 exact
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 1 then accept
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 100 then reject
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 1 from route-filter 198.18.1.149/31 exact
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 1 from route-filter 198.18.1.184/31 exact
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 1 from route-filter 198.18.1.238/31 exact
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 1 then accept
+set logical-systems IX_RT policy-options policy-statement SITE-IX-IN term 100 then reject
+set logical-systems IX_RT routing-options static route 198.18.1.160/24 discard
+set logical-systems IX_RT routing-options static route 198.18.1.160/23 discard
+set logical-systems IX_RT routing-options static route 198.18.1.128/24 discard
+set logical-systems IX_RT routing-options static route 198.18.2.2/32 next-hop 198.18.1.16
+set logical-systems IX_RT routing-options static route 198.18.1.209/24 discard
+set logical-systems IX_RT routing-options static route 198.18.1.209/32 next-hop 198.18.0.209
+set logical-systems IX_RT routing-options static route 198.18.1.157/29 next-hop 198.18.2.20
+set logical-systems IX_RT routing-options autonomous-system 64553
+set logical-systems TRANSIT_B-RT interfaces et-0/0/0 unit 459 description LAB_LINK
+set logical-systems TRANSIT_B-RT interfaces et-0/0/0 unit 459 vlan-id 459
+set logical-systems TRANSIT_B-RT interfaces et-0/0/0 unit 459 family inet filter input DC_PBR_WAN
+set logical-systems TRANSIT_B-RT interfaces et-0/0/0 unit 459 family inet address 198.18.0.151/30
+set logical-systems TRANSIT_B-RT interfaces et-0/0/0 unit 3330 vlan-id 3330
+set logical-systems TRANSIT_B-RT interfaces et-0/0/0 unit 3330 family inet filter input DC_PBR_WAN
+set logical-systems TRANSIT_B-RT interfaces et-0/0/0 unit 3330 family inet address 198.18.0.149/30
+set logical-systems TRANSIT_B-RT interfaces et-0/0/0 unit 3332 vlan-id 3332
+set logical-systems TRANSIT_B-RT interfaces et-0/0/0 unit 3332 family inet filter input DC_PBR_WAN
+set logical-systems TRANSIT_B-RT interfaces et-0/0/0 unit 3332 family inet address 198.18.0.153/29
+set logical-systems TRANSIT_B-RT interfaces xe-0/1/2 unit 12 vlan-id 12
+set logical-systems TRANSIT_B-RT interfaces xe-0/1/2 unit 12 family inet address 198.18.0.207/30
+set logical-systems TRANSIT_B-RT interfaces lo0 unit 10 family inet address 198.18.1.209/32
+set logical-systems TRANSIT_B-RT protocols bgp group eBGP_LAB neighbor 198.18.0.208 peer-as 64553
+set logical-systems TRANSIT_B-RT protocols bgp group TRANSIT_B-LINK3 import TRANSIT_B_IN
+set logical-systems TRANSIT_B-RT protocols bgp group TRANSIT_B-LINK3 peer-as 64520
+set logical-systems TRANSIT_B-RT protocols bgp group TRANSIT_B-LINK3 neighbor 198.18.0.152
+set logical-systems TRANSIT_B-RT protocols bgp group TRANSIT_B import TRANSIT_B_IN
+set logical-systems TRANSIT_B-RT protocols bgp group TRANSIT_B export TRANSIT_B_OUT
+set logical-systems TRANSIT_B-RT protocols bgp group TRANSIT_B peer-as 64520
+set logical-systems TRANSIT_B-RT protocols bgp group TRANSIT_B neighbor 198.18.0.148
+set logical-systems TRANSIT_B-RT protocols bgp group TRANSIT_B neighbor 198.18.0.150
+set logical-systems TRANSIT_B-RT policy-options policy-statement TRANSIT_B_IN term 1 from route-filter 0.0.0.0/0 exact
+set logical-systems TRANSIT_B-RT policy-options policy-statement TRANSIT_B_IN term 1 then accept
+set logical-systems TRANSIT_B-RT policy-options policy-statement TRANSIT_B_IN term 100 then reject
+set logical-systems TRANSIT_B-RT policy-options policy-statement TRANSIT_B_LINK2 term 1 from route-filter 198.18.1.230/29 exact
+set logical-systems TRANSIT_B-RT policy-options policy-statement TRANSIT_B_LINK2 term 1 then accept
+set logical-systems TRANSIT_B-RT policy-options policy-statement TRANSIT_B_LINK2 term 100 then reject
+set logical-systems TRANSIT_B-RT policy-options policy-statement TRANSIT_B_OUT term 1 from route-filter 198.18.1.209/24 exact
+set logical-systems TRANSIT_B-RT policy-options policy-statement TRANSIT_B_OUT term 1 from route-filter 198.18.1.126/29 exact
+set logical-systems TRANSIT_B-RT policy-options policy-statement TRANSIT_B_OUT term 1 then as-path-prepend "64550 64550 64550"
+set logical-systems TRANSIT_B-RT policy-options policy-statement TRANSIT_B_OUT term 1 then accept
+set logical-systems TRANSIT_B-RT policy-options policy-statement TRANSIT_B_OUT term 100 then reject
+set logical-systems TRANSIT_B-RT routing-options static route 198.18.1.209/24 discard
+set logical-systems TRANSIT_B-RT routing-options static route 198.18.1.230/29 next-hop 198.18.0.208
+set logical-systems TRANSIT_B-RT routing-options static route 198.18.1.159/30 next-hop 198.18.0.208
+set logical-systems TRANSIT_B-RT routing-options autonomous-system 64550
+set logical-systems CONTENT_A_RT interfaces et-0/0/0 unit 1949 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces et-0/0/0 unit 1949 vlan-id 1949
+set logical-systems CONTENT_A_RT interfaces et-0/0/0 unit 1949 family inet address 198.18.0.16/30
+set logical-systems CONTENT_A_RT interfaces et-0/0/0 unit 1950 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces et-0/0/0 unit 1950 vlan-id 1950
+set logical-systems CONTENT_A_RT interfaces et-0/0/0 unit 1950 family inet address 198.18.0.19/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 403 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 403 vlan-id 403
+set logical-systems CONTENT_A_RT interfaces ae2 unit 403 family inet policer input Bb-online-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 403 family inet policer output Bb-online-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 403 family inet address 198.18.0.68/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 412 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 412 vlan-id 412
+set logical-systems CONTENT_A_RT interfaces ae2 unit 412 family inet policer input SITE_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 412 family inet policer output SITE_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 412 family inet address 198.18.1.26/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 503 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 503 vlan-id 503
+set logical-systems CONTENT_A_RT interfaces ae2 unit 503 family inet policer input SITE-SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 503 family inet policer output SITE-SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 503 family inet address 198.18.0.76/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 603 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 603 vlan-id 603
+set logical-systems CONTENT_A_RT interfaces ae2 unit 603 family inet address 198.18.0.78/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 613 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 613 vlan-id 613
+set logical-systems CONTENT_A_RT interfaces ae2 unit 613 family inet policer input SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 613 family inet policer output SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 613 family inet address 198.18.0.72/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 662 vlan-id 662
+set logical-systems CONTENT_A_RT interfaces ae2 unit 662 family inet policer input SITE_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 662 family inet policer output SITE_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 662 family inet address 198.18.1.22/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 744 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 744 vlan-id 744
+set logical-systems CONTENT_A_RT interfaces ae2 unit 744 family inet policer input SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 744 family inet policer output SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 744 family inet address 198.18.0.132/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 753 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 753 vlan-id 753
+set logical-systems CONTENT_A_RT interfaces ae2 unit 753 family inet policer input SITE_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 753 family inet policer output SITE_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 753 family inet address 198.18.0.158/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 803 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 803 vlan-id 803
+set logical-systems CONTENT_A_RT interfaces ae2 unit 803 family inet policer input SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 803 family inet policer output SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 803 family inet address 198.18.0.70/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 823 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 823 vlan-id 823
+set logical-systems CONTENT_A_RT interfaces ae2 unit 823 family inet policer input SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 823 family inet policer output SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 823 family inet address 198.18.0.80/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 832 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 832 vlan-id 832
+set logical-systems CONTENT_A_RT interfaces ae2 unit 832 family inet policer input SITE-SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 832 family inet policer output SITE-SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 832 family inet address 198.18.0.88/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 847 vlan-id 847
+set logical-systems CONTENT_A_RT interfaces ae2 unit 847 family inet policer input SITE_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 847 family inet policer output SITE_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 847 family inet address 198.18.1.105/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 912 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 912 vlan-id 912
+set logical-systems CONTENT_A_RT interfaces ae2 unit 912 family inet policer input SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 912 family inet policer output SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 912 family inet address 198.18.1.30/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 916 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 916 vlan-id 916
+set logical-systems CONTENT_A_RT interfaces ae2 unit 916 family inet address 198.18.1.32/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 920 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 920 vlan-id 920
+set logical-systems CONTENT_A_RT interfaces ae2 unit 920 family inet policer input SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 920 family inet policer output SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 920 family inet address 198.18.1.34/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 928 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 928 vlan-id 928
+set logical-systems CONTENT_A_RT interfaces ae2 unit 928 family inet policer input SITE-SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 928 family inet policer output SITE-SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 928 family inet address 198.18.1.37/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 932 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 932 vlan-id 932
+set logical-systems CONTENT_A_RT interfaces ae2 unit 932 family inet policer input SITE-SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 932 family inet policer output SITE-SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 932 family inet address 198.18.1.39/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 962 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 962 vlan-id 962
+set logical-systems CONTENT_A_RT interfaces ae2 unit 962 family inet policer input SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 962 family inet policer output SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 962 family inet address 198.18.0.84/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 973 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 973 vlan-id 973
+set logical-systems CONTENT_A_RT interfaces ae2 unit 973 family inet policer input SITE_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 973 family inet policer output SITE_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 973 family inet address 198.18.0.154/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 983 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 983 vlan-id 983
+set logical-systems CONTENT_A_RT interfaces ae2 unit 983 family inet policer input SITE_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 983 family inet policer output SITE_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 983 family inet address 198.18.0.156/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 992 vlan-id 992
+set logical-systems CONTENT_A_RT interfaces ae2 unit 992 family inet address 198.18.0.90/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 997 vlan-id 997
+set logical-systems CONTENT_A_RT interfaces ae2 unit 997 family inet address 198.18.0.92/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1012 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1012 vlan-id 1012
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1012 family inet policer input Hexa_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1012 family inet policer output Hexa_CONTENT_A
+deactivate logical-systems CONTENT_A_RT interfaces ae2 unit 1012 family inet policer
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1012 family inet address 198.18.1.42/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1016 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1016 vlan-id 1016
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1016 family inet policer input Hexa_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1016 family inet policer output Hexa_CONTENT_A
+deactivate logical-systems CONTENT_A_RT interfaces ae2 unit 1016 family inet policer
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1016 family inet address 198.18.1.44/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1407 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1407 vlan-id 1407
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1407 family inet policer input PARTNER_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1407 family inet policer output PARTNER_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1407 family inet address 198.18.1.28/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1948 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1948 vlan-id 1948
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1948 family inet policer input SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1948 family inet policer output SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1948 family inet address 198.18.0.130/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 1948 family inet address 198.18.0.66/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2001 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2001 vlan-id 2001
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2001 family inet policer input SITE_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2001 family inet policer output SITE_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2001 family inet address 198.18.0.179/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2403 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2403 vlan-id 2403
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2403 family inet policer input Bb-online-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2403 family inet policer output Bb-online-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2403 family inet address 198.18.1.19/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2407 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2407 vlan-id 2407
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2407 family inet policer input SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2407 family inet policer output SITE-CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2407 family inet address 198.18.0.181/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2408 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2408 vlan-id 2408
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2408 family inet policer input SITE_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2408 family inet policer output SITE_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2408 family inet address 198.18.0.183/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2410 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2410 vlan-id 2410
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2410 family inet policer input SITE_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2410 family inet policer output SITE_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2410 family inet address 198.18.0.185/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2419 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2419 vlan-id 2419
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2419 family inet address 198.18.0.187/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2511 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2511 vlan-id 2511
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2511 family inet policer input PARTNER_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2511 family inet policer output PARTNER_CONTENT_A
+set logical-systems CONTENT_A_RT interfaces ae2 unit 2511 family inet address 198.18.0.74/30
+set logical-systems CONTENT_A_RT interfaces ae2 unit 3003 description LAB_LINK
+set logical-systems CONTENT_A_RT interfaces ae2 unit 3003 vlan-id 3003
+set logical-systems CONTENT_A_RT interfaces ae2 unit 3003 family inet address 198.18.0.64/30
+set logical-systems CONTENT_A_RT protocols bgp group EBGP_SKY type internal
+set logical-systems CONTENT_A_RT protocols bgp group EBGP_SKY local-address 198.18.0.206
+set logical-systems CONTENT_A_RT protocols bgp group EBGP_SKY peer-as 64553
+set logical-systems CONTENT_A_RT protocols bgp group EBGP_SKY local-as 64553
+set logical-systems CONTENT_A_RT protocols bgp group EBGP_SKY neighbor 198.18.0.205
+set logical-systems CONTENT_A_RT protocols bgp group UPSTREAM_CONTENT_A type external
+set logical-systems CONTENT_A_RT protocols bgp group UPSTREAM_CONTENT_A import UPSTREAM_IN
+set logical-systems CONTENT_A_RT protocols bgp group UPSTREAM_CONTENT_A export UPSTREAM_OUT
+set logical-systems CONTENT_A_RT protocols bgp group UPSTREAM_CONTENT_A peer-as 64518
+set logical-systems CONTENT_A_RT protocols bgp group UPSTREAM_CONTENT_A local-as 64553
+set logical-systems CONTENT_A_RT protocols bgp group UPSTREAM_CONTENT_A neighbor 198.18.0.17
+set logical-systems CONTENT_A_RT protocols bgp group UPSTREAM_CONTENT_A neighbor 198.18.0.15
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A type external
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A peer-as 64527
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A local-as 64553
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.0.129
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.0.85
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.0.77
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.0.81
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.0.69
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.0.73
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.0.133
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.0.89
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.0.71
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.0.65
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.0.86
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.0.75
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.0.82
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.0.83
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.1.47
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.1.20
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.1.29
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.1.31
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.1.33
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.1.35
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.1.38
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.1.40
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.0.87
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.0.63
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.1.25
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.0.94
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.1.45
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.1.43
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.1.114
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.1.27
+set logical-systems CONTENT_A_RT protocols bgp group CLIENT_CONTENT_A neighbor 198.18.0.131
+set logical-systems CONTENT_A_RT protocols bgp group PEER_CONTENT_A type external
+set logical-systems CONTENT_A_RT protocols bgp group PEER_CONTENT_A import PEER_IN
+set logical-systems CONTENT_A_RT protocols bgp group PEER_CONTENT_A export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group PEER_CONTENT_A peer-as 64527
+set logical-systems CONTENT_A_RT protocols bgp group PEER_CONTENT_A local-as 64553
+set logical-systems CONTENT_A_RT protocols bgp group PEER_CONTENT_A neighbor 198.18.1.41
+set logical-systems CONTENT_A_RT protocols bgp group PEER_CONTENT_A neighbor 198.18.1.36
+set logical-systems CONTENT_A_RT protocols bgp group UPSTREAM_CONTENT_A_NEW type external
+set logical-systems CONTENT_A_RT protocols bgp group UPSTREAM_CONTENT_A_NEW import UPSTREAM_IN
+set logical-systems CONTENT_A_RT protocols bgp group UPSTREAM_CONTENT_A_NEW export UPSTREAM_OUT_NEW
+set logical-systems CONTENT_A_RT protocols bgp group UPSTREAM_CONTENT_A_NEW peer-as 64518
+set logical-systems CONTENT_A_RT protocols bgp group UPSTREAM_CONTENT_A_NEW local-as 64553
+set logical-systems CONTENT_A_RT protocols bgp group UPSTREAM_CONTENT_A_NEW neighbor 198.18.0.18
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.1.24 export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.1.24 peer-as 64527
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.1.23 export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.1.23 peer-as 64527
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.1.21 export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.1.21 peer-as 64527
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.1.48 export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.1.48 peer-as 64527
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.1.106 export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.1.106 peer-as 64527
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.1.46 export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.1.46 peer-as 64538
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.91 export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.91 peer-as 64529
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.180 export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.180 peer-as 64529
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.93 export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.93 peer-as 64529
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.79 export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.79 peer-as 64530
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.155 export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.155 peer-as 64527
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.157 export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.157 peer-as 64527
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.159 export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.159 peer-as 64527
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.182 import SITE-CONTENT_A-IN
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.182 export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.182 peer-as 64521
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.184 import SITE-CONTENT_A-IN
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.184 export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.184 peer-as 64522
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.186 import SITE-CONTENT_A-IN
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.186 export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group eBGP_CONTENT_A neighbor 198.18.0.186 peer-as 64523
+set logical-systems CONTENT_A_RT protocols bgp group Lohojong_BGP export CONTENT_A_CLIENT
+set logical-systems CONTENT_A_RT protocols bgp group Lohojong_BGP peer-as 64547
+set logical-systems CONTENT_A_RT protocols bgp group Lohojong_BGP neighbor 198.18.0.67
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 1 from route-filter 198.18.1.147/31 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 1 from route-filter 198.18.1.179/31 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 1 from route-filter 198.18.1.236/31 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 1 then accept
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 100 then reject
+set logical-systems CONTENT_A_RT policy-options policy-statement CONTENT_A_CLIENT term 1 from community CONTENT_A_COM
+set logical-systems CONTENT_A_RT policy-options policy-statement CONTENT_A_CLIENT term 1 then accept
+set logical-systems CONTENT_A_RT policy-options policy-statement CONTENT_A_CLIENT term 100 then reject
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 1 from route-filter 198.18.1.148/31 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 1 from route-filter 198.18.1.183/31 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 1 from route-filter 198.18.1.237/31 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 1 then accept
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 100 then reject
+set logical-systems CONTENT_A_RT policy-options policy-statement PEER_IN term 1 then accept
+set logical-systems CONTENT_A_RT policy-options policy-statement PEER_IN term 100 then reject
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 1 from route-filter 198.18.1.150/31 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 1 from route-filter 198.18.1.185/31 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 1 from route-filter 198.18.1.239/31 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 1 then accept
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 100 then reject
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE term 1 from route-filter 198.18.1.138/31 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE term 1 from route-filter 198.18.1.195/31 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE term 1 from route-filter 198.18.2.0/31 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE term 1 then accept
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE term 100 then reject
+set logical-systems CONTENT_A_RT policy-options policy-statement UPSTREAM_IN term 1 then community add CONTENT_A_COM
+set logical-systems CONTENT_A_RT policy-options policy-statement UPSTREAM_IN term 1 then accept
+set logical-systems CONTENT_A_RT policy-options policy-statement UPSTREAM_IN term 100 then reject
+deactivate logical-systems CONTENT_A_RT policy-options policy-statement UPSTREAM_OUT term 1 from route-filter 198.18.1.128/24 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement UPSTREAM_OUT term 1 from route-filter 198.18.1.209/24 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement UPSTREAM_OUT term 1 from route-filter 198.18.1.160/24 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement UPSTREAM_OUT term 1 then accept
+set logical-systems CONTENT_A_RT policy-options policy-statement UPSTREAM_OUT term 100 then reject
+set logical-systems CONTENT_A_RT policy-options policy-statement UPSTREAM_OUT_NEW term 1 from route-filter 198.18.1.160/24 exact
+deactivate logical-systems CONTENT_A_RT policy-options policy-statement UPSTREAM_OUT_NEW term 1 from route-filter 198.18.1.128/24 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement UPSTREAM_OUT_NEW term 1 from route-filter 198.18.1.209/24 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement UPSTREAM_OUT_NEW term 1 then as-path-prepend 64553
+set logical-systems CONTENT_A_RT policy-options policy-statement UPSTREAM_OUT_NEW term 1 then accept
+set logical-systems CONTENT_A_RT policy-options policy-statement UPSTREAM_OUT_NEW term 100 then reject
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 1 from route-filter 198.18.1.149/31 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 1 from route-filter 198.18.1.184/31 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 1 from route-filter 198.18.1.238/31 exact
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 1 then accept
+set logical-systems CONTENT_A_RT policy-options policy-statement SITE-CONTENT_A-IN term 100 then reject
+set logical-systems CONTENT_A_RT policy-options community CONTENT_A_COM members 600:100
+set logical-systems CONTENT_A_RT routing-options static route 198.18.1.160/24 discard
+set logical-systems CONTENT_A_RT routing-options static route 198.18.1.209/24 discard
+set logical-systems CONTENT_A_RT routing-options static route 198.18.1.128/24 discard
+set logical-systems CONTENT_A_RT routing-options autonomous-system 64553
+set logical-systems CONTENT_A_RT firewall policer SITE-SITE-CONTENT_A if-exceeding bandwidth-limit 50m
+set logical-systems CONTENT_A_RT firewall policer SITE-SITE-CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer SITE-SITE-CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding bandwidth-limit 1100000000
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding bandwidth-limit 1100000000
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer Bb-online-CONTENT_A if-exceeding bandwidth-limit 2200000000
+set logical-systems CONTENT_A_RT firewall policer Bb-online-CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer Bb-online-CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding bandwidth-limit 550m
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding bandwidth-limit 600m
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE-SITE-CONTENT_A if-exceeding bandwidth-limit 240m
+set logical-systems CONTENT_A_RT firewall policer SITE-SITE-CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer SITE-SITE-CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding bandwidth-limit 400m
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding bandwidth-limit 3g
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding bandwidth-limit 750m
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding bandwidth-limit 300m
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding bandwidth-limit 1510000000
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer PARTNER_CONTENT_A if-exceeding bandwidth-limit 260m
+set logical-systems CONTENT_A_RT firewall policer PARTNER_CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer PARTNER_CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding bandwidth-limit 550m
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding bandwidth-limit 369m
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding bandwidth-limit 200m
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding bandwidth-limit 260m
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A if-exceeding burst-size-limit 2m
+set logical-systems CONTENT_A_RT firewall policer SITE-CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding bandwidth-limit 220m
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding burst-size-limit 1m
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer Hexa_CONTENT_A if-exceeding bandwidth-limit 330m
+set logical-systems CONTENT_A_RT firewall policer Hexa_CONTENT_A if-exceeding burst-size-limit 1m
+set logical-systems CONTENT_A_RT firewall policer Hexa_CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding bandwidth-limit 450m
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding burst-size-limit 1m
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer PEER-CONTENT_A if-exceeding bandwidth-limit 200m
+set logical-systems CONTENT_A_RT firewall policer PEER-CONTENT_A if-exceeding burst-size-limit 1m
+set logical-systems CONTENT_A_RT firewall policer PEER-CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE_sub_CONTENT_A if-exceeding bandwidth-limit 130m
+set logical-systems CONTENT_A_RT firewall policer SITE_sub_CONTENT_A if-exceeding burst-size-limit 1m
+set logical-systems CONTENT_A_RT firewall policer SITE_sub_CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding bandwidth-limit 155m
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding burst-size-limit 1m
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer Teghoria_CONTENT_A if-exceeding bandwidth-limit 900m
+set logical-systems CONTENT_A_RT firewall policer Teghoria_CONTENT_A if-exceeding burst-size-limit 1m
+set logical-systems CONTENT_A_RT firewall policer Teghoria_CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding bandwidth-limit 500m
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding burst-size-limit 1m
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding bandwidth-limit 200m
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding burst-size-limit 1m
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer Siddessori_CONTENT_A if-exceeding bandwidth-limit 120m
+set logical-systems CONTENT_A_RT firewall policer Siddessori_CONTENT_A if-exceeding burst-size-limit 1m
+set logical-systems CONTENT_A_RT firewall policer Siddessori_CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding bandwidth-limit 200m
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding burst-size-limit 1m
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding bandwidth-limit 330m
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding bandwidth-limit 900m
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding bandwidth-limit 420m
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A then discard
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding bandwidth-limit 300m
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A if-exceeding burst-size-limit 256k
+set logical-systems CONTENT_A_RT firewall policer SITE_CONTENT_A then discard
+set logical-systems TRANSIT_A_RT interfaces et-0/0/0 unit 10 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces et-0/0/0 unit 10 vlan-id 10
+set logical-systems TRANSIT_A_RT interfaces et-0/0/0 unit 10 family inet
+set logical-systems TRANSIT_A_RT interfaces xe-0/1/2 unit 2336 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces xe-0/1/2 unit 2336 vlan-id 2336
+set logical-systems TRANSIT_A_RT interfaces xe-0/1/2 unit 2336 family inet address 198.18.1.112/30
+set logical-systems TRANSIT_A_RT interfaces xe-0/1/2 unit 2336 family inet address 198.18.0.162/29
+deactivate logical-systems TRANSIT_A_RT interfaces xe-0/1/2 unit 2336
+set logical-systems TRANSIT_A_RT interfaces ae1 unit 217 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae1 unit 217 vlan-id 217
+set logical-systems TRANSIT_A_RT interfaces ae1 unit 217 family inet address 198.18.1.110/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 10 vlan-id 10
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 10 family inet address 198.18.1.210/27
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 402 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 402 vlan-id 402
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 402 family inet policer input Bb-online-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 402 family inet policer output Bb-online-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 402 family inet address 198.18.0.100/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 411 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 411 vlan-id 411
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 411 family inet policer input SITE_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 411 family inet policer output SITE_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 411 family inet address 198.18.1.56/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 502 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 502 vlan-id 502
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 502 family inet policer input SITE-SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 502 family inet policer output SITE-SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 502 family inet address 198.18.0.108/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 602 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 602 vlan-id 602
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 602 family inet address 198.18.0.110/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 612 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 612 vlan-id 612
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 612 family inet policer input SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 612 family inet policer output SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 612 family inet address 198.18.0.104/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 661 vlan-id 661
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 661 family inet policer input SITE_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 661 family inet policer output SITE_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 661 family inet address 198.18.1.52/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 742 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 742 vlan-id 742
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 742 family inet policer input SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 742 family inet policer output SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 742 family inet address 198.18.0.115/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 752 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 752 vlan-id 752
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 752 family inet policer input SITE_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 752 family inet policer output SITE_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 752 family inet address 198.18.0.146/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 802 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 802 vlan-id 802
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 802 family inet policer input SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 802 family inet policer output SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 802 family inet address 198.18.0.102/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 822 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 822 vlan-id 822
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 822 family inet policer input SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 822 family inet policer output SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 822 family inet address 198.18.0.112/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 831 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 831 vlan-id 831
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 831 family inet policer input SITE-SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 831 family inet policer output SITE-SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 831 family inet address 198.18.0.122/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 846 vlan-id 846
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 846 family inet policer input SITE_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 846 family inet policer output SITE_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 846 family inet address 198.18.1.93/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 911 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 911 vlan-id 911
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 911 family inet policer input SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 911 family inet policer output SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 911 family inet address 198.18.1.60/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 915 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 915 vlan-id 915
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 915 family inet address 198.18.1.62/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 919 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 919 vlan-id 919
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 919 family inet policer input SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 919 family inet policer output SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 919 family inet address 198.18.1.64/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 927 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 927 vlan-id 927
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 927 family inet policer input SITE-SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 927 family inet policer output SITE-SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 927 family inet address 198.18.1.67/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 931 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 931 vlan-id 931
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 931 family inet policer input SITE-SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 931 family inet policer output SITE-SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 931 family inet address 198.18.1.69/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 961 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 961 vlan-id 961
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 961 family inet policer input SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 961 family inet policer output SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 961 family inet address 198.18.0.118/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 972 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 972 vlan-id 972
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 972 family inet policer input SITE_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 972 family inet policer output SITE_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 972 family inet address 198.18.0.142/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 982 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 982 vlan-id 982
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 982 family inet policer input SITE_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 982 family inet policer output SITE_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 982 family inet address 198.18.0.144/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 991 vlan-id 991
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 991 family inet address 198.18.0.124/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 996 vlan-id 996
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 996 family inet address 198.18.0.126/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1011 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1011 vlan-id 1011
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1011 family inet policer input Hexa_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1011 family inet policer output Hexa_TRANSIT_A
+deactivate logical-systems TRANSIT_A_RT interfaces ae2 unit 1011 family inet policer
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1011 family inet address 198.18.1.72/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1015 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1015 vlan-id 1015
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1015 family inet policer input Hexa_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1015 family inet policer output Hexa_TRANSIT_A
+deactivate logical-systems TRANSIT_A_RT interfaces ae2 unit 1015 family inet policer
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1015 family inet address 198.18.1.74/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1406 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1406 vlan-id 1406
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1406 family inet policer input PARTNER_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1406 family inet policer output PARTNER_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1406 family inet address 198.18.1.58/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1501 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1501 vlan-id 1501
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1501 family inet policer input SITE_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1501 family inet policer output SITE_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1501 family inet address 198.18.0.170/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1943 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1943 vlan-id 1943
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1943 family inet policer input SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1943 family inet policer output SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 1943 family inet address 198.18.0.98/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2207 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2207 vlan-id 2207
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2207 family inet policer input SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2207 family inet policer output SITE-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2207 family inet address 198.18.0.172/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2208 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2208 vlan-id 2208
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2208 family inet policer input SITE_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2208 family inet policer output SITE_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2208 family inet address 198.18.0.174/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2210 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2210 vlan-id 2210
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2210 family inet policer input SITE_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2210 family inet policer output SITE_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2210 family inet address 198.18.0.176/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2219 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2219 vlan-id 2219
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2219 family inet address 198.18.0.178/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2402 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2402 vlan-id 2402
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2402 family inet policer input Bb-online-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2402 family inet policer output Bb-online-TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2402 family inet address 198.18.1.49/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2510 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2510 vlan-id 2510
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2510 family inet policer input PARTNER_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2510 family inet policer output PARTNER_TRANSIT_A
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 2510 family inet address 198.18.0.106/30
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 3002 description LAB_LINK
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 3002 vlan-id 3002
+set logical-systems TRANSIT_A_RT interfaces ae2 unit 3002 family inet address 198.18.0.96/30
+set logical-systems TRANSIT_A_RT protocols bgp group TO_TRANSIT_A type external
+set logical-systems TRANSIT_A_RT protocols bgp group TO_TRANSIT_A local-address 198.18.1.210
+set logical-systems TRANSIT_A_RT protocols bgp group TO_TRANSIT_A export TO_TRANSIT_A_DAC
+set logical-systems TRANSIT_A_RT protocols bgp group TO_TRANSIT_A peer-as 64514
+set logical-systems TRANSIT_A_RT protocols bgp group TO_TRANSIT_A local-as 64553
+set logical-systems TRANSIT_A_RT protocols bgp group TO_TRANSIT_A neighbor 198.18.1.217
+set logical-systems TRANSIT_A_RT protocols bgp group Sky_Local type external
+set logical-systems TRANSIT_A_RT protocols bgp group Sky_Local export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group Sky_Local peer-as 64525
+set logical-systems TRANSIT_A_RT protocols bgp group Sky_Local local-as 64553
+set logical-systems TRANSIT_A_RT protocols bgp group Sky_Local neighbor 198.18.0.97
+set logical-systems TRANSIT_A_RT protocols bgp group Sky_Local neighbor 198.18.0.128
+set logical-systems TRANSIT_A_RT protocols bgp group Sky_Local neighbor 198.18.1.57
+set logical-systems TRANSIT_A_RT protocols bgp group BGP_WITH_UPSTREAM type external
+set logical-systems TRANSIT_A_RT protocols bgp group BGP_WITH_UPSTREAM local-address 198.18.0.204
+set logical-systems TRANSIT_A_RT protocols bgp group BGP_WITH_UPSTREAM import Sky_IN
+set logical-systems TRANSIT_A_RT protocols bgp group BGP_WITH_UPSTREAM export Sky_OUT
+set logical-systems TRANSIT_A_RT protocols bgp group BGP_WITH_UPSTREAM peer-as 64548
+set logical-systems TRANSIT_A_RT protocols bgp group BGP_WITH_UPSTREAM local-as 64553
+set logical-systems TRANSIT_A_RT protocols bgp group BGP_WITH_UPSTREAM neighbor 198.18.0.203
+set logical-systems TRANSIT_A_RT protocols bgp group BGP_WITH_CONTENT_A_RT type external
+set logical-systems TRANSIT_A_RT protocols bgp group BGP_WITH_CONTENT_A_RT local-address 198.18.0.205
+set logical-systems TRANSIT_A_RT protocols bgp group BGP_WITH_CONTENT_A_RT export TO_CONTENT_A
+set logical-systems TRANSIT_A_RT protocols bgp group BGP_WITH_CONTENT_A_RT peer-as 64548
+set logical-systems TRANSIT_A_RT protocols bgp group BGP_WITH_CONTENT_A_RT local-as 64553
+set logical-systems TRANSIT_A_RT protocols bgp group BGP_WITH_CONTENT_A_RT neighbor 198.18.0.206
+set logical-systems TRANSIT_A_RT protocols bgp group Lohojong_bgp type external
+set logical-systems TRANSIT_A_RT protocols bgp group Lohojong_bgp export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group Lohojong_bgp peer-as 64547
+set logical-systems TRANSIT_A_RT protocols bgp group Lohojong_bgp local-as 64553
+set logical-systems TRANSIT_A_RT protocols bgp group Lohojong_bgp neighbor 198.18.0.99
+set logical-systems TRANSIT_A_RT protocols bgp group Jany_bgp type external
+set logical-systems TRANSIT_A_RT protocols bgp group Jany_bgp export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group Jany_bgp peer-as 64531
+set logical-systems TRANSIT_A_RT protocols bgp group Jany_bgp local-as 64553
+set logical-systems TRANSIT_A_RT protocols bgp group Jany_bgp neighbor 198.18.0.119
+set logical-systems TRANSIT_A_RT protocols bgp group P_Munishigonj type external
+set logical-systems TRANSIT_A_RT protocols bgp group P_Munishigonj export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group P_Munishigonj peer-as 64545
+set logical-systems TRANSIT_A_RT protocols bgp group P_Munishigonj local-as 64553
+set logical-systems TRANSIT_A_RT protocols bgp group P_Munishigonj neighbor 198.18.0.109
+set logical-systems TRANSIT_A_RT protocols bgp group P_Munishigonj neighbor 198.18.1.68
+set logical-systems TRANSIT_A_RT protocols bgp group sipahipara-bgp type external
+set logical-systems TRANSIT_A_RT protocols bgp group sipahipara-bgp export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group sipahipara-bgp peer-as 64541
+set logical-systems TRANSIT_A_RT protocols bgp group sipahipara-bgp neighbor 198.18.1.77 import TRANSIT_A_IN_PR
+set logical-systems TRANSIT_A_RT protocols bgp group sipahipara-bgp neighbor 198.18.1.77 export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group sipahipara-bgp neighbor 198.18.1.77 peer-as 64541
+set logical-systems TRANSIT_A_RT protocols bgp group sipahipara-bgp neighbor 198.18.0.120 export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group sipahipara-bgp neighbor 198.18.0.120 peer-as 64541
+set logical-systems TRANSIT_A_RT protocols bgp group siradikhn-bgp type external
+set logical-systems TRANSIT_A_RT protocols bgp group siradikhn-bgp export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group siradikhn-bgp peer-as 64535
+set logical-systems TRANSIT_A_RT protocols bgp group siradikhn-bgp neighbor 198.18.0.113
+set logical-systems TRANSIT_A_RT protocols bgp group BB-Online type external
+set logical-systems TRANSIT_A_RT protocols bgp group BB-Online export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group BB-Online peer-as 64526
+set logical-systems TRANSIT_A_RT protocols bgp group BB-Online neighbor 198.18.0.101
+set logical-systems TRANSIT_A_RT protocols bgp group BB-Online neighbor 198.18.1.50
+set logical-systems TRANSIT_A_RT protocols bgp group SITE-bgp type external
+set logical-systems TRANSIT_A_RT protocols bgp group SITE-bgp export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group SITE-bgp peer-as 64534
+set logical-systems TRANSIT_A_RT protocols bgp group SITE-bgp neighbor 198.18.0.105
+set logical-systems TRANSIT_A_RT protocols bgp group SITE-bgp type external
+set logical-systems TRANSIT_A_RT protocols bgp group SITE-bgp export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group SITE-bgp peer-as 64524
+set logical-systems TRANSIT_A_RT protocols bgp group SITE-bgp neighbor 198.18.0.116
+set logical-systems TRANSIT_A_RT protocols bgp group T_Munishigonj type external
+set logical-systems TRANSIT_A_RT protocols bgp group T_Munishigonj export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group T_Munishigonj peer-as 64546
+set logical-systems TRANSIT_A_RT protocols bgp group T_Munishigonj neighbor 198.18.0.123
+set logical-systems TRANSIT_A_RT protocols bgp group T_Munishigonj neighbor 198.18.1.70
+set logical-systems TRANSIT_A_RT protocols bgp group SITE-bgp export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group SITE-bgp peer-as 64528
+set logical-systems TRANSIT_A_RT protocols bgp group SITE-bgp neighbor 198.18.0.103
+set logical-systems TRANSIT_A_RT protocols bgp group SITE-bgp neighbor 198.18.1.115
+set logical-systems TRANSIT_A_RT protocols bgp group sonarong-bgp type external
+set logical-systems TRANSIT_A_RT protocols bgp group sonarong-bgp export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group sonarong-bgp peer-as 64554
+set logical-systems TRANSIT_A_RT protocols bgp group Baligaon-bgp type external
+set logical-systems TRANSIT_A_RT protocols bgp group Baligaon-bgp export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group Baligaon-bgp peer-as 64540
+set logical-systems TRANSIT_A_RT protocols bgp group GBN_TRANSIT_A type external
+set logical-systems TRANSIT_A_RT protocols bgp group GBN_TRANSIT_A export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group GBN_TRANSIT_A peer-as 64533
+set logical-systems TRANSIT_A_RT protocols bgp group GBN_TRANSIT_A neighbor 198.18.0.107
+set logical-systems TRANSIT_A_RT protocols bgp group GBN_TRANSIT_A neighbor 198.18.1.59
+set logical-systems TRANSIT_A_RT protocols bgp group LAB-baligow_TRANSIT_A type external
+set logical-systems TRANSIT_A_RT protocols bgp group LAB-baligow_TRANSIT_A export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group LAB-baligow_TRANSIT_A peer-as 64532
+set logical-systems TRANSIT_A_RT protocols bgp group LAB-baligow_TRANSIT_A neighbor 198.18.0.114
+set logical-systems TRANSIT_A_RT protocols bgp group LAB-baligow_TRANSIT_A neighbor 198.18.1.61
+set logical-systems TRANSIT_A_RT protocols bgp group LAB-baligow_TRANSIT_A neighbor 198.18.1.63
+set logical-systems TRANSIT_A_RT protocols bgp group LAB-baligow_TRANSIT_A neighbor 198.18.1.65
+set logical-systems TRANSIT_A_RT protocols bgp group LAB-baligow_TRANSIT_A neighbor 198.18.0.121
+set logical-systems TRANSIT_A_RT protocols bgp group LAB-baligow_TRANSIT_A neighbor 198.18.0.95
+set logical-systems TRANSIT_A_RT protocols bgp group LAB-baligow_TRANSIT_A neighbor 198.18.1.55
+set logical-systems TRANSIT_A_RT protocols bgp group LAB-baligow_TRANSIT_A neighbor 198.18.1.73
+set logical-systems TRANSIT_A_RT protocols bgp group LAB-baligow_TRANSIT_A neighbor 198.18.1.75
+set logical-systems TRANSIT_A_RT protocols bgp group Nobabgonj-BGP type external
+set logical-systems TRANSIT_A_RT protocols bgp group Nobabgonj-BGP export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group Nobabgonj-BGP peer-as 64536
+set logical-systems TRANSIT_A_RT protocols bgp group Nobabgonj-BGP neighbor 198.18.0.117
+set logical-systems TRANSIT_A_RT protocols bgp group PEER_TRANSIT_A type external
+set logical-systems TRANSIT_A_RT protocols bgp group PEER_TRANSIT_A import PEER_IN
+set logical-systems TRANSIT_A_RT protocols bgp group PEER_TRANSIT_A export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group PEER_TRANSIT_A peer-as 64532
+set logical-systems TRANSIT_A_RT protocols bgp group PEER_TRANSIT_A local-as 64553
+set logical-systems TRANSIT_A_RT protocols bgp group PEER_TRANSIT_A neighbor 198.18.1.71
+set logical-systems TRANSIT_A_RT protocols bgp group PEER_TRANSIT_A neighbor 198.18.1.66
+set logical-systems TRANSIT_A_RT protocols bgp group UPSTREAM_TRANSIT_A local-address 198.18.0.21
+set logical-systems TRANSIT_A_RT protocols bgp group UPSTREAM_TRANSIT_A import Sky_IN
+set logical-systems TRANSIT_A_RT protocols bgp group UPSTREAM_TRANSIT_A export Sky_OUT
+set logical-systems TRANSIT_A_RT protocols bgp group UPSTREAM_TRANSIT_A peer-as 64518
+set logical-systems TRANSIT_A_RT protocols bgp group UPSTREAM_TRANSIT_A local-as 64553
+set logical-systems TRANSIT_A_RT protocols bgp group UPSTREAM_TRANSIT_A neighbor 198.18.0.20
+deactivate logical-systems TRANSIT_A_RT protocols bgp group UPSTREAM_TRANSIT_A neighbor 198.18.0.20
+set logical-systems TRANSIT_A_RT protocols bgp group WCL_BGP type external
+set logical-systems TRANSIT_A_RT protocols bgp group WCL_BGP import UPSTREAM_IN
+set logical-systems TRANSIT_A_RT protocols bgp group WCL_BGP export WCL_OUT
+set logical-systems TRANSIT_A_RT protocols bgp group WCL_BGP peer-as 64551
+set logical-systems TRANSIT_A_RT protocols bgp group WCL_BGP local-as 64553
+set logical-systems TRANSIT_A_RT protocols bgp group WCL_BGP neighbor 198.18.1.109
+set logical-systems TRANSIT_A_RT protocols bgp group WCL_BGP_N type external
+set logical-systems TRANSIT_A_RT protocols bgp group WCL_BGP_N import UPSTREAM_IN
+set logical-systems TRANSIT_A_RT protocols bgp group WCL_BGP_N export WCL_OUT_N
+set logical-systems TRANSIT_A_RT protocols bgp group WCL_BGP_N peer-as 64551
+set logical-systems TRANSIT_A_RT protocols bgp group WCL_BGP_N local-as 64553
+set logical-systems TRANSIT_A_RT protocols bgp group WCL_BGP_N neighbor 198.18.1.111
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.1.54 export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.1.54 peer-as 64531
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.1.53 export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.1.53 peer-as 64543
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.1.51 export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.1.51 peer-as 64542
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.1.78 export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.1.78 peer-as 64531
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.1.94 export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.1.94 peer-as 64544
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.1.76 export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.1.76 peer-as 64538
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.125 export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.125 peer-as 64529
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.171 export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.171 peer-as 64539
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.127 export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.127 peer-as 64529
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.111 export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.111 peer-as 64530
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.143 export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.143 peer-as 64535
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.145 export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.145 peer-as 64535
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.147 export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.147 peer-as 64535
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.173 import SITE-TRANSIT_A-IN
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.173 export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.173 peer-as 64521
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.175 import SITE-TRANSIT_A-IN
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.175 export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.175 peer-as 64522
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.177 import SITE-TRANSIT_A-IN
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.177 export TRANSIT_A_CLIENT
+set logical-systems TRANSIT_A_RT protocols bgp group eBGP_TRANSIT_A neighbor 198.18.0.177 peer-as 64523
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 1 from route-filter 198.18.1.147/31 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 1 from route-filter 198.18.1.179/31 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 1 from route-filter 198.18.1.236/31 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 1 then accept
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 100 then reject
+set logical-systems TRANSIT_A_RT policy-options policy-statement TRANSIT_A_CLIENT term 1 from route-filter 198.18.1.209/27 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement TRANSIT_A_CLIENT term 1 then accept
+set logical-systems TRANSIT_A_RT policy-options policy-statement TRANSIT_A_CLIENT term 10 from community TRANSIT_A_COM
+set logical-systems TRANSIT_A_RT policy-options policy-statement TRANSIT_A_CLIENT term 10 then accept
+set logical-systems TRANSIT_A_RT policy-options policy-statement TRANSIT_A_CLIENT term 100 then reject
+set logical-systems TRANSIT_A_RT policy-options policy-statement TRANSIT_A_IN_PR term 1 then local-preference 500
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 1 from route-filter 198.18.1.148/31 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 1 from route-filter 198.18.1.183/31 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 1 from route-filter 198.18.1.237/31 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 1 then accept
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 100 then reject
+set logical-systems TRANSIT_A_RT policy-options policy-statement PEER_IN term 1 then accept
+set logical-systems TRANSIT_A_RT policy-options policy-statement PEER_IN term 100 then reject
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 1 from route-filter 198.18.1.150/31 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 1 from route-filter 198.18.1.185/31 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 1 from route-filter 198.18.1.239/31 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 1 then accept
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 100 then reject
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE term 1 from route-filter 198.18.1.138/31 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE term 1 from route-filter 198.18.1.195/31 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE term 1 from route-filter 198.18.2.0/31 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE term 1 then accept
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE term 100 then reject
+set logical-systems TRANSIT_A_RT policy-options policy-statement UPSTREAM_IN term 1 then community add TRANSIT_A_COM
+set logical-systems TRANSIT_A_RT policy-options policy-statement UPSTREAM_IN term 1 then accept
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 1 from route-filter 198.18.1.149/31 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 1 from route-filter 198.18.1.184/31 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 1 from route-filter 198.18.1.238/31 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 1 then accept
+set logical-systems TRANSIT_A_RT policy-options policy-statement SITE-TRANSIT_A-IN term 100 then reject
+set logical-systems TRANSIT_A_RT policy-options policy-statement Sky_IN term allow then community add TRANSIT_A_COM
+set logical-systems TRANSIT_A_RT policy-options policy-statement Sky_IN term allow then accept
+set logical-systems TRANSIT_A_RT policy-options policy-statement Sky_IN term deny then reject
+set logical-systems TRANSIT_A_RT policy-options policy-statement Sky_OUT term 100 then reject
+set logical-systems TRANSIT_A_RT policy-options policy-statement Sky_OUT term 1 from route-filter 198.18.1.160/23 upto /24
+set logical-systems TRANSIT_A_RT policy-options policy-statement Sky_OUT term 1 from route-filter 198.18.1.128/24 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement Sky_OUT term 1 then next-hop self
+set logical-systems TRANSIT_A_RT policy-options policy-statement Sky_OUT term 1 then accept
+set logical-systems TRANSIT_A_RT policy-options policy-statement TO_CONTENT_A term 1 from route-filter 198.18.1.160/23 upto /24
+set logical-systems TRANSIT_A_RT policy-options policy-statement TO_CONTENT_A term 1 from route-filter 198.18.1.128/24 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement TO_CONTENT_A term 1 then accept
+set logical-systems TRANSIT_A_RT policy-options policy-statement TO_CONTENT_A term 100 then reject
+set logical-systems TRANSIT_A_RT policy-options policy-statement TO_TRANSIT_A_DAC term 100 then reject
+set logical-systems TRANSIT_A_RT policy-options policy-statement TO_TRANSIT_A_DAC term 1 from route-filter 198.18.1.160/23 upto /24
+set logical-systems TRANSIT_A_RT policy-options policy-statement TO_TRANSIT_A_DAC term 1 from route-filter 198.18.1.128/24 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement TO_TRANSIT_A_DAC term 1 then accept
+set logical-systems TRANSIT_A_RT policy-options policy-statement WCL_OUT term 1 from route-filter 198.18.1.160/23 upto /24
+set logical-systems TRANSIT_A_RT policy-options policy-statement WCL_OUT term 1 then metric 200
+set logical-systems TRANSIT_A_RT policy-options policy-statement WCL_OUT term 1 then accept
+set logical-systems TRANSIT_A_RT policy-options policy-statement WCL_OUT term 2 from route-filter 198.18.1.128/24 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement WCL_OUT term 2 then as-path-prepend 64553
+set logical-systems TRANSIT_A_RT policy-options policy-statement WCL_OUT term 2 then accept
+set logical-systems TRANSIT_A_RT policy-options policy-statement WCL_OUT term 100 then reject
+set logical-systems TRANSIT_A_RT policy-options policy-statement WCL_OUT_N term 1 from route-filter 198.18.1.128/24 exact
+set logical-systems TRANSIT_A_RT policy-options policy-statement WCL_OUT_N term 1 then metric 100
+set logical-systems TRANSIT_A_RT policy-options policy-statement WCL_OUT_N term 1 then accept
+set logical-systems TRANSIT_A_RT policy-options policy-statement WCL_OUT_N term 2 from route-filter 198.18.1.160/23 upto /24
+set logical-systems TRANSIT_A_RT policy-options policy-statement WCL_OUT_N term 2 then metric 500
+set logical-systems TRANSIT_A_RT policy-options policy-statement WCL_OUT_N term 2 then accept
+set logical-systems TRANSIT_A_RT policy-options policy-statement WCL_OUT_N term 100 then reject
+set logical-systems TRANSIT_A_RT policy-options community TRANSIT_A_COM members 500:100
+set logical-systems TRANSIT_A_RT routing-options static route 198.18.1.160/24 discard
+set logical-systems TRANSIT_A_RT routing-options static route 198.18.1.209/24 discard
+set logical-systems TRANSIT_A_RT routing-options static route 198.18.1.160/23 discard
+set logical-systems TRANSIT_A_RT routing-options static route 0.0.0.0/0 next-hop 198.18.1.182
+set logical-systems TRANSIT_A_RT routing-options static route 198.18.1.209/27 discard
+set logical-systems TRANSIT_A_RT routing-options static route 198.18.1.128/24 discard
+set logical-systems TRANSIT_A_RT routing-options autonomous-system 64553
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding bandwidth-limit 700m
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding bandwidth-limit 3g
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer Sonarong-TRANSIT_A if-exceeding bandwidth-limit 1600000000
+set logical-systems TRANSIT_A_RT firewall policer Sonarong-TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer Sonarong-TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding bandwidth-limit 550m
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE-SITE-TRANSIT_A if-exceeding bandwidth-limit 260m
+set logical-systems TRANSIT_A_RT firewall policer SITE-SITE-TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer SITE-SITE-TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding bandwidth-limit 600m
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding bandwidth-limit 600m
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer Bb-online-TRANSIT_A if-exceeding bandwidth-limit 2250000000
+set logical-systems TRANSIT_A_RT firewall policer Bb-online-TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer Bb-online-TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding bandwidth-limit 1200000000
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding bandwidth-limit 1g
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE-SITE-TRANSIT_A if-exceeding bandwidth-limit 50m
+set logical-systems TRANSIT_A_RT firewall policer SITE-SITE-TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer SITE-SITE-TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding bandwidth-limit 400m
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer PARTNER_TRANSIT_A if-exceeding bandwidth-limit 300m
+set logical-systems TRANSIT_A_RT firewall policer PARTNER_TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer PARTNER_TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding bandwidth-limit 800m
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding bandwidth-limit 510m
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding bandwidth-limit 220m
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding bandwidth-limit 400m
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A if-exceeding burst-size-limit 2m
+set logical-systems TRANSIT_A_RT firewall policer SITE-TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding bandwidth-limit 260m
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding burst-size-limit 1m
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer PEER-TRANSIT_A if-exceeding bandwidth-limit 300m
+set logical-systems TRANSIT_A_RT firewall policer PEER-TRANSIT_A if-exceeding burst-size-limit 1m
+set logical-systems TRANSIT_A_RT firewall policer PEER-TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer Hexa_TRANSIT_A if-exceeding bandwidth-limit 350m
+set logical-systems TRANSIT_A_RT firewall policer Hexa_TRANSIT_A if-exceeding burst-size-limit 1m
+set logical-systems TRANSIT_A_RT firewall policer Hexa_TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding bandwidth-limit 450m
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding burst-size-limit 1m
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE_sub_TRANSIT_A if-exceeding bandwidth-limit 150m
+set logical-systems TRANSIT_A_RT firewall policer SITE_sub_TRANSIT_A if-exceeding burst-size-limit 1m
+set logical-systems TRANSIT_A_RT firewall policer SITE_sub_TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding bandwidth-limit 250m
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding burst-size-limit 1m
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer Teghoria_TRANSIT_A if-exceeding bandwidth-limit 1200000000
+set logical-systems TRANSIT_A_RT firewall policer Teghoria_TRANSIT_A if-exceeding burst-size-limit 1m
+set logical-systems TRANSIT_A_RT firewall policer Teghoria_TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding bandwidth-limit 500m
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding burst-size-limit 1m
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding bandwidth-limit 250m
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding burst-size-limit 1m
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer Siddessori_TRANSIT_A if-exceeding bandwidth-limit 150m
+set logical-systems TRANSIT_A_RT firewall policer Siddessori_TRANSIT_A if-exceeding burst-size-limit 1m
+set logical-systems TRANSIT_A_RT firewall policer Siddessori_TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding bandwidth-limit 200m
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding burst-size-limit 1m
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding bandwidth-limit 320m
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding bandwidth-limit 1050000000
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding bandwidth-limit 600m
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A then discard
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding bandwidth-limit 300m
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A if-exceeding burst-size-limit 256k
+set logical-systems TRANSIT_A_RT firewall policer SITE_TRANSIT_A then discard
+set chassis aggregated-devices ethernet device-count 128
+set chassis fpc 0 pic 0 tunnel-services bandwidth 20g
+set chassis fpc 0 pic 0 port 0 speed 40g
+set chassis fpc 0 pic 0 port 1 speed 40g
+set chassis fpc 0 pic 0 port 2 speed 40g
+set chassis fpc 0 pic 0 port 3 speed 100g
+set chassis fpc 0 pic 1 port 0 speed 10g
+set chassis fpc 0 pic 1 port 1 speed 10g
+set chassis fpc 0 pic 1 port 2 speed 10g
+set chassis fpc 0 pic 1 port 3 speed 10g
+set chassis fpc 0 pic 1 port 4 speed 10g
+set chassis fpc 0 pic 1 port 5 speed 10g
+set chassis fpc 0 pic 1 port 6 speed 10g
+set chassis fpc 0 pic 1 port 7 speed 10g
+set services rpm probe DC_WAN_PROBE test DC_WAN_PROBE_M target address 198.18.0.12
+set services rpm probe DC_WAN_PROBE test DC_WAN_PROBE_M probe-count 4
+set services rpm probe DC_WAN_PROBE test DC_WAN_PROBE_M probe-interval 10
+set services rpm probe DC_WAN_PROBE test DC_WAN_PROBE_M test-interval 10
+set services rpm probe DC_WAN_PROBE test DC_WAN_PROBE_M thresholds total-loss 4
+set services rpm probe DC_LAN_PROBE test DC_LAN_PROBE_M target address 198.18.0.14
+set services rpm probe DC_LAN_PROBE test DC_LAN_PROBE_M probe-count 4
+set services rpm probe DC_LAN_PROBE test DC_LAN_PROBE_M probe-interval 10
+set services rpm probe DC_LAN_PROBE test DC_LAN_PROBE_M test-interval 10
+set services rpm probe DC_LAN_PROBE test DC_LAN_PROBE_M thresholds total-loss 4
+set interfaces et-0/0/0 vlan-tagging
+set interfaces et-0/0/0 unit 12 vlan-id 12
+set interfaces et-0/0/0 unit 12 family inet filter input DC_PBR_WAN
+set interfaces et-0/0/0 unit 12 family inet address 198.18.0.208/30
+set interfaces et-0/0/0 unit 1546 description LAB_LINK
+set interfaces et-0/0/0 unit 1546 vlan-id 1546
+set interfaces et-0/0/0 unit 1546 family inet filter input DC_PBR_WAN
+set interfaces et-0/0/0 unit 1546 family inet address 198.18.0.161/30
+set interfaces et-0/0/0 unit 1941 vlan-id 1941
+set interfaces et-0/0/0 unit 1941 family inet filter input DC_PBR_WAN
+set interfaces et-0/0/0 unit 1941 family inet address 198.18.2.16/30
+set interfaces et-0/0/0 unit 1954 description LAB_LINK
+set interfaces et-0/0/0 unit 1954 vlan-id 1954
+set interfaces et-0/0/0 unit 1954 family inet filter input DC_PBR_WAN
+set interfaces et-0/0/0 unit 1954 family inet address 198.18.2.25/30
+set interfaces et-0/0/0 unit 1998 description LAB_LINK
+set interfaces et-0/0/0 unit 1998 vlan-id 1998
+set interfaces et-0/0/0 unit 1998 family inet filter input DC_PBR_WAN
+set interfaces et-0/0/0 unit 1998 family inet address 198.18.1.162/30
+set interfaces et-0/0/0 unit 3490 description LAB_LINK
+set interfaces et-0/0/0 unit 3490 vlan-id 3490
+set interfaces et-0/0/0 unit 3490 family inet filter input DC_PBR_WAN
+set interfaces et-0/0/0 unit 3490 family inet address 198.18.0.24/30
+set interfaces et-0/0/0 unit 3491 description LAB_LINK
+set interfaces et-0/0/0 unit 3491 vlan-id 3491
+set interfaces et-0/0/0 unit 3491 family inet address 198.18.0.22/30
+set interfaces lt-0/0/0 unit 2 encapsulation ethernet
+set interfaces lt-0/0/0 unit 2 peer-unit 3
+set interfaces lt-0/0/0 unit 2 family inet address 198.18.0.209/30
+set interfaces et-0/0/1 gigether-options 802.3ad ae2
+set interfaces et-0/0/2 gigether-options 802.3ad ae2
+set interfaces xe-0/1/0 unit 0 family inet address 198.18.0.11/30
+set interfaces xe-0/1/1 vlan-tagging
+set interfaces xe-0/1/2 vlan-tagging
+set interfaces xe-0/1/2 unit 60 vlan-id 60
+set interfaces xe-0/1/2 unit 60 family inet address 198.18.0.4/30
+set interfaces xe-0/1/3 vlan-tagging
+set interfaces xe-0/1/4 gigether-options 802.3ad ae1
+set interfaces xe-0/1/5 gigether-options 802.3ad ae1
+set interfaces xe-0/1/6 gigether-options 802.3ad ae1
+set interfaces xe-0/1/7 unit 0 family inet address 198.18.0.13/30
+set interfaces ae1 description LAB_LINK
+set interfaces ae1 vlan-tagging
+set interfaces ae1 aggregated-ether-options load-balance adaptive tolerance 10
+set interfaces ae1 aggregated-ether-options minimum-links 1
+set interfaces ae1 aggregated-ether-options lacp active
+set interfaces ae1 unit 216 description LAB_LINK
+set interfaces ae1 unit 216 vlan-id 216
+set interfaces ae1 unit 216 family inet filter input DC_PBR_WAN
+set interfaces ae1 unit 216 family inet address 198.18.1.104/30
+set interfaces ae2 description LAB_LINK
+set interfaces ae2 vlan-tagging
+set interfaces ae2 aggregated-ether-options load-balance adaptive tolerance 10
+set interfaces ae2 aggregated-ether-options minimum-links 1
+set interfaces ae2 aggregated-ether-options lacp active
+set interfaces ae2 unit 50 vlan-id 50
+set interfaces ae2 unit 50 family inet address 198.18.0.3/28
+set interfaces ae2 unit 100 description LAB_LINK
+set interfaces ae2 unit 100 vlan-id 100
+set interfaces ae2 unit 100 family inet address 198.18.0.6/28
+set interfaces ae2 unit 100 family inet address 198.18.0.5/28
+set interfaces ae2 unit 100 family inet address 198.18.0.2/28
+set interfaces ae2 unit 121 description LAB_LINK
+set interfaces ae2 unit 121 vlan-id 121
+set interfaces ae2 unit 121 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 121 family inet address 198.18.0.239/30
+set interfaces ae2 unit 123 vlan-id 123
+set interfaces ae2 unit 123 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 123 family inet address 198.18.1.224/30
+set interfaces ae2 unit 123 family inet address 198.18.1.121/30
+set interfaces ae2 unit 401 description LAB_LINK
+set interfaces ae2 unit 401 vlan-id 401
+set interfaces ae2 unit 401 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 401 family inet policer input BB_ONLINE_INT
+set interfaces ae2 unit 401 family inet policer output BB_ONLINE_INT
+set interfaces ae2 unit 401 family inet address 198.18.0.230/30
+set interfaces ae2 unit 601 description LAB_LINK
+set interfaces ae2 unit 601 vlan-id 601
+set interfaces ae2 unit 601 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 601 family inet address 198.18.0.232/30
+set interfaces ae2 unit 610 description LAB_LINK
+set interfaces ae2 unit 610 vlan-id 610
+set interfaces ae2 unit 610 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 610 family inet policer input SITE_CDN
+set interfaces ae2 unit 610 family inet policer output SITE_CDN
+set interfaces ae2 unit 610 family inet address 198.18.0.134/30
+set interfaces ae2 unit 611 description LAB_LINK
+set interfaces ae2 unit 611 vlan-id 611
+set interfaces ae2 unit 611 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 611 family inet policer input SITE_INT
+set interfaces ae2 unit 611 family inet policer output SITE_INT
+set interfaces ae2 unit 611 family inet address 198.18.1.13/30
+set interfaces ae2 unit 660 vlan-id 660
+set interfaces ae2 unit 660 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 660 family inet policer input SITE_int
+set interfaces ae2 unit 660 family inet policer output SITE_int
+set interfaces ae2 unit 660 family inet address 198.18.0.228/30
+set interfaces ae2 unit 664 description LAB_LINK
+set interfaces ae2 unit 664 vlan-id 664
+set interfaces ae2 unit 664 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 664 family inet policer input SITE_CDN
+set interfaces ae2 unit 664 family inet policer output SITE_CDN
+set interfaces ae2 unit 664 family inet address 198.18.0.212/30
+set interfaces ae2 unit 741 description LAB_LINK
+set interfaces ae2 unit 741 vlan-id 741
+set interfaces ae2 unit 741 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 741 family inet policer input SITE_INT
+set interfaces ae2 unit 741 family inet policer output SITE_INT
+set interfaces ae2 unit 741 family inet address 198.18.1.17/30
+set interfaces ae2 unit 745 description LAB_LINK
+set interfaces ae2 unit 745 vlan-id 745
+set interfaces ae2 unit 745 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 745 family inet policer input SITE_CDN
+set interfaces ae2 unit 745 family inet policer output SITE_CDN
+set interfaces ae2 unit 745 family inet address 198.18.1.99/30
+deactivate interfaces ae2 unit 745
+set interfaces ae2 unit 751 description LAB_LINK
+set interfaces ae2 unit 751 vlan-id 751
+set interfaces ae2 unit 751 family inet policer input SITE_INT
+set interfaces ae2 unit 751 family inet policer output SITE_INT
+set interfaces ae2 unit 751 family inet address 198.18.0.140/30
+set interfaces ae2 unit 805 vlan-id 805
+set interfaces ae2 unit 805 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 805 family inet policer input Mirror_INT
+set interfaces ae2 unit 805 family inet policer output Mirror_INT
+set interfaces ae2 unit 805 family inet address 198.18.1.175/30
+set interfaces ae2 unit 820 description LAB_LINK
+set interfaces ae2 unit 820 vlan-id 820
+set interfaces ae2 unit 820 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 820 family inet policer input SITE_CDN
+set interfaces ae2 unit 820 family inet policer output SITE_CDN
+set interfaces ae2 unit 820 family inet address 198.18.0.214/30
+set interfaces ae2 unit 821 description LAB_LINK
+set interfaces ae2 unit 821 vlan-id 821
+set interfaces ae2 unit 821 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 821 family inet policer input SITE_INT
+set interfaces ae2 unit 821 family inet policer output SITE_INT
+set interfaces ae2 unit 821 family inet address 198.18.0.225/30
+set interfaces ae2 unit 845 description LAB_LINK
+set interfaces ae2 unit 845 vlan-id 845
+set interfaces ae2 unit 845 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 845 family inet policer input SITE_INT
+set interfaces ae2 unit 845 family inet policer output SITE_INT
+set interfaces ae2 unit 845 family inet address 198.18.1.79/30
+set interfaces ae2 unit 914 description LAB_LINK
+set interfaces ae2 unit 914 vlan-id 914
+set interfaces ae2 unit 914 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 914 family inet address 198.18.1.82/30
+set interfaces ae2 unit 926 description LAB_LINK
+set interfaces ae2 unit 926 vlan-id 926
+set interfaces ae2 unit 926 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 926 family inet policer input SITE_Polok_INT
+set interfaces ae2 unit 926 family inet policer output SITE_Polok_INT
+set interfaces ae2 unit 926 family inet address 198.18.1.85/30
+set interfaces ae2 unit 930 description LAB_LINK
+set interfaces ae2 unit 930 vlan-id 930
+set interfaces ae2 unit 930 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 930 family inet policer input SITE_SITE_INT
+set interfaces ae2 unit 930 family inet policer output SITE_SITE_INT
+set interfaces ae2 unit 930 family inet address 198.18.1.86/30
+set interfaces ae2 unit 960 description LAB_LINK
+set interfaces ae2 unit 960 vlan-id 960
+set interfaces ae2 unit 960 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 960 family inet policer input SITE_INT
+set interfaces ae2 unit 960 family inet policer output SITE_INT
+set interfaces ae2 unit 960 family inet address 198.18.0.220/30
+set interfaces ae2 unit 964 description LAB_LINK
+set interfaces ae2 unit 964 vlan-id 964
+set interfaces ae2 unit 964 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 964 family inet policer input SITE_CDN
+set interfaces ae2 unit 964 family inet policer output SITE_CDN
+set interfaces ae2 unit 964 family inet address 198.18.0.241/30
+set interfaces ae2 unit 971 description LAB_LINK
+set interfaces ae2 unit 971 vlan-id 971
+set interfaces ae2 unit 971 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 971 family inet policer input SITE_INT
+set interfaces ae2 unit 971 family inet policer output SITE_INT
+set interfaces ae2 unit 971 family inet address 198.18.0.136/30
+set interfaces ae2 unit 981 description LAB_LINK
+set interfaces ae2 unit 981 vlan-id 981
+set interfaces ae2 unit 981 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 981 family inet policer input SITE_INT
+set interfaces ae2 unit 981 family inet policer output SITE_INT
+set interfaces ae2 unit 981 family inet address 198.18.0.138/30
+set interfaces ae2 unit 990 description LAB_LINK
+set interfaces ae2 unit 990 vlan-id 990
+set interfaces ae2 unit 990 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 990 family inet address 198.18.0.234/30
+set interfaces ae2 unit 994 description LAB_LINK
+set interfaces ae2 unit 994 vlan-id 994
+set interfaces ae2 unit 994 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 994 family inet address 198.18.1.97/30
+set interfaces ae2 unit 995 description LAB_LINK
+set interfaces ae2 unit 995 vlan-id 995
+set interfaces ae2 unit 995 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 995 family inet address 198.18.0.236/30
+set interfaces ae2 unit 999 description LAB_LINK
+set interfaces ae2 unit 999 vlan-id 999
+set interfaces ae2 unit 999 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 999 family inet address 198.18.1.101/30
+set interfaces ae2 unit 1010 description LAB_LINK
+set interfaces ae2 unit 1010 vlan-id 1010
+set interfaces ae2 unit 1010 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 1010 family inet policer input Hexa_INT
+set interfaces ae2 unit 1010 family inet policer output Hexa_INT
+deactivate interfaces ae2 unit 1010 family inet policer
+set interfaces ae2 unit 1010 family inet address 198.18.1.88/30
+set interfaces ae2 unit 1014 description LAB_LINK
+set interfaces ae2 unit 1014 vlan-id 1014
+set interfaces ae2 unit 1014 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 1014 family inet policer input Hexa_INT
+set interfaces ae2 unit 1014 family inet policer output Hexa_INT
+deactivate interfaces ae2 unit 1014 family inet policer
+set interfaces ae2 unit 1014 family inet address 198.18.1.91/30
+set interfaces ae2 unit 2007 description LAB_LINK
+set interfaces ae2 unit 2007 vlan-id 2007
+set interfaces ae2 unit 2007 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 2007 family inet policer input SITE_INT
+set interfaces ae2 unit 2007 family inet policer output SITE_INT
+set interfaces ae2 unit 2007 family inet address 198.18.0.163/30
+set interfaces ae2 unit 2008 description LAB_LINK
+set interfaces ae2 unit 2008 vlan-id 2008
+set interfaces ae2 unit 2008 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 2008 family inet policer input SITE_INT
+set interfaces ae2 unit 2008 family inet policer output SITE_INT
+set interfaces ae2 unit 2008 family inet address 198.18.0.165/30
+set interfaces ae2 unit 2010 description LAB_LINK
+set interfaces ae2 unit 2010 vlan-id 2010
+set interfaces ae2 unit 2010 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 2010 family inet policer input SITE_INT
+set interfaces ae2 unit 2010 family inet policer output SITE_INT
+set interfaces ae2 unit 2010 family inet address 198.18.0.167/30
+set interfaces ae2 unit 2019 description LAB_LINK
+set interfaces ae2 unit 2019 vlan-id 2019
+set interfaces ae2 unit 2019 family inet address 198.18.0.169/30
+set interfaces ae2 unit 2401 description LAB_LINK
+set interfaces ae2 unit 2401 vlan-id 2401
+set interfaces ae2 unit 2401 family inet policer input BB_ONLINE_INT
+set interfaces ae2 unit 2401 family inet policer output BB_ONLINE_INT
+set interfaces ae2 unit 2401 family inet address 198.18.1.80/30
+set interfaces ae2 unit 3001 description LAB_LINK
+set interfaces ae2 unit 3001 vlan-id 3001
+set interfaces ae2 unit 3001 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 3001 family inet address 198.18.0.223/30
+set interfaces ae2 unit 3005 description LAB_LINK
+set interfaces ae2 unit 3005 vlan-id 3005
+set interfaces ae2 unit 3005 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 3005 family inet address 198.18.1.95/30
+set interfaces ae2 unit 3410 description LAB_LINK
+set interfaces ae2 unit 3410 vlan-id 3410
+set interfaces ae2 unit 3410 family inet filter input DC_PBR_LAN
+set interfaces ae2 unit 3410 family inet policer input Lohojong_INT
+set interfaces ae2 unit 3410 family inet policer output Lohojong_INT
+set interfaces ae2 unit 3410 family inet address 198.18.0.216/30
+set interfaces ae2 unit 3410 family inet address 198.18.0.218/30
+deactivate interfaces ae2 unit 3410
+set interfaces fxp0 unit 0 family inet dhcp vendor-id Juniper-mx10001-CP026
+set interfaces lo0 unit 0 family inet filter input protect-router-control-plane
+set interfaces lo0 unit 0 family inet address 198.18.0.211/32
+set interfaces lo0 unit 0 family inet address 198.18.1.209/32
+set event-options policy TRACK_DC_LAN_PROBE_FAILED events ping_test_failed
+set event-options policy TRACK_DC_LAN_PROBE_FAILED within 60 trigger on
+set event-options policy TRACK_DC_LAN_PROBE_FAILED within 60 trigger 1
+set event-options policy TRACK_DC_LAN_PROBE_FAILED attributes-match ping_test_failed.test-name matches DC_LAN_PROBE_M
+set event-options policy TRACK_DC_LAN_PROBE_FAILED then change-configuration commands "deactivate firewall filter DC_PBR_LAN term 1"
+set event-options policy TRACK_DC_LAN_PROBE_FAILED then change-configuration commands "deactivate firewall filter DC_PBR_LAN term 2"
+set event-options policy TRACK_DC_LAN_PROBE_FAILED then change-configuration commands "deactivate firewall filter DC_PBR_LAN term 3"
+set event-options policy TRACK_DC_LAN_PROBE_FAILED then change-configuration commands "deactivate firewall filter DC_PBR_WAN term 1"
+set event-options policy TRACK_DC_LAN_PROBE_FAILED then change-configuration commands "deactivate firewall filter DC_PBR_WAN term 2"
+set event-options policy TRACK_DC_LAN_PROBE_FAILED then change-configuration commands "deactivate firewall filter DC_PBR_WAN term 3"
+set event-options policy TRACK_DC_LAN_PROBE_COMPLETED events ping_test_completed
+set event-options policy TRACK_DC_LAN_PROBE_COMPLETED within 60 trigger on
+set event-options policy TRACK_DC_LAN_PROBE_COMPLETED within 60 trigger 1
+set event-options policy TRACK_DC_LAN_PROBE_COMPLETED attributes-match ping_test_completed.test-name matches DC_LAN_PROBE_M
+set event-options policy TRACK_DC_LAN_PROBE_COMPLETED then change-configuration commands "activate firewall filter DC_PBR_LAN term 1"
+set event-options policy TRACK_DC_LAN_PROBE_COMPLETED then change-configuration commands "activate firewall filter DC_PBR_LAN term 2"
+set event-options policy TRACK_DC_LAN_PROBE_COMPLETED then change-configuration commands "activate firewall filter DC_PBR_LAN term 3"
+set event-options policy TRACK_DC_LAN_PROBE_COMPLETED then change-configuration commands "activate firewall filter DC_PBR_WAN term 1"
+set event-options policy TRACK_DC_LAN_PROBE_COMPLETED then change-configuration commands "activate firewall filter DC_PBR_WAN term 2"
+set event-options policy TRACK_DC_LAN_PROBE_COMPLETED then change-configuration commands "activate firewall filter DC_PBR_WAN term 3"
+set routing-options static route 198.18.2.7/31 next-hop 198.18.1.84
+set routing-options static route 198.18.1.160/24 discard
+set routing-options static route 198.18.1.160/23 discard
+set routing-options static route 198.18.1.128/24 discard
+set routing-options static route 198.18.1.129/31 next-hop 198.18.1.83
+set routing-options static route 198.18.1.116/30 discard
+set routing-options static route 198.18.2.13/27 next-hop 198.18.0.240
+set routing-options static route 198.18.1.127/29 discard
+set routing-options static route 198.18.1.126/29 discard
+set routing-options static route 198.18.1.230/29 discard
+set routing-options static route 198.18.0.222/29 next-hop 198.18.0.240
+set routing-options static route 198.18.0.227/30 next-hop 198.18.0.240
+set routing-options static route 198.18.0.238/29 next-hop 198.18.0.240
+set routing-options static route 198.18.1.209/25 discard
+set routing-options static route 198.18.1.236/25 discard
+set routing-options static route 198.18.1.167/30 next-hop 198.18.0.217
+set routing-options static route 198.18.1.168/30 next-hop 198.18.0.217
+set routing-options static route 198.18.1.222/30 next-hop 198.18.0.240
+set routing-options static route 198.18.1.124/30 next-hop 198.18.0.210
+set routing-options static route 198.18.1.209/24 discard
+set routing-options static route 198.18.1.200/31 next-hop 198.18.0.127
+set routing-options static route 198.18.1.172/30 next-hop 198.18.0.217
+set routing-options static route 198.18.1.173/30 next-hop 198.18.0.219
+set routing-options static route 198.18.1.146/31 next-hop 198.18.0.219
+set routing-options static route 198.18.1.177/30 next-hop 198.18.0.233
+set routing-options static route 198.18.1.248/30 next-hop 198.18.0.233
+set routing-options static route 198.18.1.186/30 next-hop 198.18.0.233
+set routing-options static route 198.18.2.14/16 next-hop 198.18.1.161
+set routing-options static route 198.18.0.8/24 next-hop 198.18.2.15
+set routing-options rib-groups WCL-POLICY import-rib inet.0
+set routing-options rib-groups WCL-POLICY import-rib UPLINK1.inet.0
+set routing-options autonomous-system 64553
+set protocols bgp group UPSTREAM_BGP type external
+set protocols bgp group UPSTREAM_BGP local-address 198.18.2.16
+set protocols bgp group UPSTREAM_BGP import UPSTREAM_IN
+set protocols bgp group UPSTREAM_BGP export UPSTREAM_OUT
+set protocols bgp group UPSTREAM_BGP peer-as 64518
+set protocols bgp group UPSTREAM_BGP local-as 64553
+set protocols bgp group UPSTREAM_BGP neighbor 198.18.2.15
+set protocols bgp group SKY_BGP type internal
+set protocols bgp group SKY_BGP import TRANSIT_A_IN
+set protocols bgp group SKY_BGP export TRANSIT_A_OUT
+set protocols bgp group SKY_BGP peer-as 64553
+set protocols bgp group SKY_BGP local-as 64553
+set protocols bgp group Client_BGP type external
+set protocols bgp group Client_BGP export TRANSIT_A_OUT
+set protocols bgp group Client_BGP export CLIENT_OUT
+set protocols bgp group Client_BGP peer-as 64537
+set protocols bgp group Client_BGP local-as 64553
+set protocols bgp group Client_BGP neighbor 198.18.0.226
+set protocols bgp group Client_BGP neighbor 198.18.1.92
+set protocols bgp group Client_BGP neighbor 198.18.0.221
+set protocols bgp group Client_BGP neighbor 198.18.1.176
+set protocols bgp group Client_BGP neighbor 198.18.1.83
+set protocols bgp group Client_BGP neighbor 198.18.1.89 import Hexa-IN
+set protocols bgp group Client_BGP neighbor 198.18.1.89 export CLIENT_OUT
+set protocols bgp group Client_BGP neighbor 198.18.1.89 export TRANSIT_A_OUT
+set protocols bgp group Client_BGP neighbor 198.18.1.89 peer-as 64537
+set protocols bgp group PEER_INT type external
+set protocols bgp group PEER_INT import PEER_IN
+set protocols bgp group PEER_INT export TRANSIT_A_OUT
+set protocols bgp group PEER_INT peer-as 64537
+set protocols bgp group PEER_INT local-as 64553
+set protocols bgp group CDN_MKT type external
+set protocols bgp group CDN_MKT export ALL_ALLOW
+set protocols bgp group CDN_MKT peer-as 64537
+set protocols bgp group CDN_MKT local-as 64553
+set protocols bgp group CDN_MKT neighbor 198.18.0.240
+set protocols bgp group WCL_BGP import WCL_IN
+set protocols bgp group WCL_BGP export WCL_OUT
+set protocols bgp group WCL_BGP peer-as 64551
+set protocols bgp group WCL_BGP local-as 64553
+set protocols bgp group WCL_BGP neighbor 198.18.1.103
+set protocols bgp group eBGP_INT neighbor 198.18.1.18 description LAB_LINK
+set protocols bgp group eBGP_INT neighbor 198.18.1.18 import SITE
+set protocols bgp group eBGP_INT neighbor 198.18.1.18 export TRANSIT_A_OUT
+set protocols bgp group eBGP_INT neighbor 198.18.1.18 export CLIENT_OUT
+set protocols bgp group eBGP_INT neighbor 198.18.1.18 peer-as 64537
+set protocols bgp group eBGP_INT neighbor 198.18.0.229 import NEW-CL1
+set protocols bgp group eBGP_INT neighbor 198.18.0.229 export TRANSIT_A_OUT
+set protocols bgp group eBGP_INT neighbor 198.18.0.229 export CLIENT_OUT
+set protocols bgp group eBGP_INT neighbor 198.18.0.229 peer-as 64543
+set protocols bgp group eBGP_INT neighbor 198.18.0.235 export CLIENT_OUT
+set protocols bgp group eBGP_INT neighbor 198.18.0.235 peer-as 64529
+set protocols bgp group eBGP_INT neighbor 198.18.0.237 import LAB_Core_IN
+set protocols bgp group eBGP_INT neighbor 198.18.0.237 export CLIENT_OUT
+set protocols bgp group eBGP_INT neighbor 198.18.0.237 peer-as 64529
+set protocols bgp group eBGP_INT neighbor 198.18.0.233 import SITE-IN
+set protocols bgp group eBGP_INT neighbor 198.18.0.233 export TRANSIT_A_OUT
+set protocols bgp group eBGP_INT neighbor 198.18.0.233 peer-as 64530
+set protocols bgp group eBGP_INT neighbor 198.18.0.137 import SITE_IN
+set protocols bgp group eBGP_INT neighbor 198.18.0.137 export TRANSIT_A_OUT
+set protocols bgp group eBGP_INT neighbor 198.18.0.137 export CLIENT_OUT
+set protocols bgp group eBGP_INT neighbor 198.18.0.137 peer-as 64537
+set protocols bgp group eBGP_INT neighbor 198.18.0.139 import SITE_IN
+set protocols bgp group eBGP_INT neighbor 198.18.0.139 export CLIENT_OUT
+set protocols bgp group eBGP_INT neighbor 198.18.0.139 export TRANSIT_A_OUT
+set protocols bgp group eBGP_INT neighbor 198.18.0.139 peer-as 64537
+set protocols bgp group eBGP_INT neighbor 198.18.1.14 import SITE-IN
+set protocols bgp group eBGP_INT neighbor 198.18.1.14 export CLIENT_OUT
+set protocols bgp group eBGP_INT neighbor 198.18.1.14 export TRANSIT_A_OUT
+set protocols bgp group eBGP_INT neighbor 198.18.1.14 peer-as 64537
+set protocols bgp group eBGP_INT neighbor 198.18.0.224 import Sky_Core1_IN
+set protocols bgp group eBGP_INT neighbor 198.18.0.224 export CLIENT_OUT
+set protocols bgp group eBGP_INT neighbor 198.18.0.224 peer-as 64537
+set protocols bgp group eBGP_INT neighbor 198.18.0.141 import SITE_IN
+set protocols bgp group eBGP_INT neighbor 198.18.0.141 export CLIENT_OUT
+set protocols bgp group eBGP_INT neighbor 198.18.0.141 peer-as 64537
+set protocols bgp group eBGP_INT neighbor 198.18.0.231 import BB_ONLINE_IN
+set protocols bgp group eBGP_INT neighbor 198.18.0.231 export TRANSIT_A_OUT
+set protocols bgp group eBGP_INT neighbor 198.18.0.231 peer-as 64537
+set protocols bgp group eBGP_INT neighbor 198.18.1.81 import BB_ONLINE_IN
+set protocols bgp group eBGP_INT neighbor 198.18.1.81 export TRANSIT_A_OUT
+set protocols bgp group eBGP_INT neighbor 198.18.1.81 peer-as 64537
+set protocols bgp group eBGP_INT neighbor 198.18.0.164 import SITE-IN
+set protocols bgp group eBGP_INT neighbor 198.18.0.164 export Default-OUT
+set protocols bgp group eBGP_INT neighbor 198.18.0.164 peer-as 64521
+set protocols bgp group eBGP_INT neighbor 198.18.0.166 import SITE-IN
+set protocols bgp group eBGP_INT neighbor 198.18.0.166 export Default-OUT
+set protocols bgp group eBGP_INT neighbor 198.18.0.166 peer-as 64522
+set protocols bgp group eBGP_INT neighbor 198.18.0.168 import SITE-IN
+set protocols bgp group eBGP_INT neighbor 198.18.0.168 export Default-OUT
+set protocols bgp group eBGP_INT neighbor 198.18.0.168 peer-as 64523
+set protocols bgp group eBGP_INT_TRANSIT_B_RT neighbor 198.18.0.207 import TRANSIT_B_IN
+set protocols bgp group eBGP_INT_TRANSIT_B_RT neighbor 198.18.0.207 export TRANSIT_B_RT_OUT
+set protocols bgp group eBGP_INT_TRANSIT_B_RT neighbor 198.18.0.207 peer-as 64550
+set protocols bgp group CDN_BGP neighbor 198.18.0.23 import CDN_IN
+set protocols bgp group CDN_BGP neighbor 198.18.0.23 export CDN_OUT
+set protocols bgp group CDN_BGP neighbor 198.18.0.23 peer-as 64519
+deactivate protocols bgp group CDN_BGP neighbor 198.18.0.23
+set protocols bgp group CDN_BGP neighbor 198.18.2.24 import UPSTREAM_CDN_IN
+set protocols bgp group CDN_BGP neighbor 198.18.2.24 export UPSTREAM_CDN_OUT
+set protocols bgp group CDN_BGP neighbor 198.18.2.24 peer-as 64518
+set protocols bgp group CDN_BGP neighbor 198.18.0.160 import CDN_IN
+set protocols bgp group CDN_BGP neighbor 198.18.0.160 export Max-CDN-OUT
+set protocols bgp group CDN_BGP neighbor 198.18.0.160 peer-as 64549
+set protocols bgp group eBGP_CDN neighbor 198.18.1.96 import LAB_RT1-IN
+set protocols bgp group eBGP_CDN neighbor 198.18.1.96 export CDN_CLIENT_OUT
+set protocols bgp group eBGP_CDN neighbor 198.18.1.96 peer-as 64526
+set protocols bgp group eBGP_CDN neighbor 198.18.1.98 import LAB_RT2-IN
+set protocols bgp group eBGP_CDN neighbor 198.18.1.98 export CDN_CLIENT_OUT
+set protocols bgp group eBGP_CDN neighbor 198.18.1.98 peer-as 64526
+set protocols bgp group eBGP_CDN neighbor 198.18.1.100 import Noyaoara-IN
+set protocols bgp group eBGP_CDN neighbor 198.18.1.100 export CDN_CLIENT_OUT
+set protocols bgp group eBGP_CDN neighbor 198.18.1.100 peer-as 64526
+set protocols bgp group eBGP_CDN neighbor 198.18.1.102 import LAB_RT3-IN
+set protocols bgp group eBGP_CDN neighbor 198.18.1.102 export CDN_CLIENT_OUT
+set protocols bgp group eBGP_CDN neighbor 198.18.1.102 peer-as 64526
+set protocols bgp group eBGP_CDN neighbor 198.18.0.135 import SITE-CDN-IN
+set protocols bgp group eBGP_CDN neighbor 198.18.0.135 export CDN_CLIENT_OUT
+set protocols bgp group eBGP_CDN neighbor 198.18.0.135 peer-as 64526
+set protocols bgp group eBGP_CDN neighbor 198.18.0.242 import SITE-CDN-IN
+set protocols bgp group eBGP_CDN neighbor 198.18.0.242 export CDN_CLIENT_OUT
+set protocols bgp group eBGP_CDN neighbor 198.18.0.242 peer-as 64526
+set protocols bgp group eBGP_CDN neighbor 198.18.0.213 import SITE-CDN-IN
+set protocols bgp group eBGP_CDN neighbor 198.18.0.213 export CDN_CLIENT_OUT
+set protocols bgp group eBGP_CDN neighbor 198.18.0.213 peer-as 64526
+set protocols bgp group eBGP_CDN neighbor 198.18.0.215 import Chakladar-CDN-IN
+set protocols bgp group eBGP_CDN neighbor 198.18.0.215 export CDN_CLIENT_OUT
+set protocols bgp group eBGP_CDN neighbor 198.18.0.215 peer-as 64526
+set protocols bgp group LOHOJONG_BGP neighbor 198.18.0.217 import Lohojong_IN
+set protocols bgp group LOHOJONG_BGP neighbor 198.18.0.217 export TRANSIT_A_OUT
+set protocols bgp group LOHOJONG_BGP neighbor 198.18.0.217 peer-as 64547
+set policy-options prefix-list ROUTER-ACCESSLIST 0.0.0.0/0
+set policy-options prefix-list ROUTER-ACCESSLIST 198.18.0.1/24
+set policy-options prefix-list ROUTER-ACCESSLIST 198.18.0.10/8
+set policy-options prefix-list ROUTER-ACCESSLIST 198.18.1.118/22
+set policy-options prefix-list ROUTER-ACCESSLIST 198.18.1.118/24
+set policy-options prefix-list ROUTER-ACCESSLIST 198.18.1.119/24
+set policy-options prefix-list ROUTER-ACCESSLIST 198.18.1.120/24
+set policy-options prefix-list ROUTER-ACCESSLIST 198.18.1.123/22
+set policy-options prefix-list ROUTER-ACCESSLIST 198.18.1.125/24
+set policy-options prefix-list ROUTER-ACCESSLIST 198.18.1.158/23
+set policy-options prefix-list ROUTER-ACCESSLIST 198.18.1.160/23
+set policy-options prefix-list ROUTER-ACCESSLIST 198.18.2.8/24
+set policy-options prefix-list ROUTER-ACCESSLIST 198.18.2.9/24
+set policy-options prefix-list ROUTER-ACCESSLIST 198.18.2.10/22
+set policy-options prefix-list ROUTER-ACCESSLIST 198.18.2.11/24
+set policy-options prefix-list ROUTER-ACCESSLIST 198.18.2.26/24
+set policy-options prefix-list ROUTER-ACCESSLIST 198.18.2.27/22
+set policy-options prefix-list UPLINK 198.18.1.87/30
+set policy-options prefix-list UPLINK 198.18.1.90/30
+set policy-options prefix-list UPLINK 198.18.1.136/31
+set policy-options prefix-list SERVICE_LIST 198.18.1.128/24
+set policy-options prefix-list SERVICE_LIST 198.18.1.160/24
+set policy-options prefix-list SERVICE_LIST 198.18.1.209/24
+set policy-options prefix-list SERVICE_LIST 198.18.1.209/27
+set policy-options policy-statement ALL_ALLOW term 1 from protocol static
+set policy-options policy-statement ALL_ALLOW term 1 then accept
+set policy-options policy-statement Abdullahpur-in term 1 from route-filter 198.18.1.194/31 exact
+set policy-options policy-statement Abdullahpur-in term 1 from route-filter 198.18.1.247/31 exact
+set policy-options policy-statement Abdullahpur-in term 1 from route-filter 198.18.1.154/31 exact
+set policy-options policy-statement Abdullahpur-in term 1 then accept
+set policy-options policy-statement Abdullahpur-in term 100 then reject
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.147/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.179/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.236/31 exact
+set policy-options policy-statement SITE-IN term 1 then accept
+set policy-options policy-statement SITE-IN term 100 then reject
+set policy-options policy-statement BB_ONLINE_IN term 1 from route-filter 198.18.1.144/31 exact
+set policy-options policy-statement BB_ONLINE_IN term 1 from route-filter 198.18.1.253/31 exact
+set policy-options policy-statement BB_ONLINE_IN term 1 from route-filter 198.18.1.233/31 exact
+set policy-options policy-statement BB_ONLINE_IN term 1 from route-filter 198.18.1.232/32 exact
+set policy-options policy-statement BB_ONLINE_IN term 1 from route-filter 198.18.1.188/31 exact
+set policy-options policy-statement BB_ONLINE_IN term 1 then accept
+set policy-options policy-statement BB_ONLINE_IN term 100 then reject
+set policy-options policy-statement IX_IN term 1 from route-filter 198.18.1.128/24 exact
+set policy-options policy-statement IX_IN term 1 from route-filter 198.18.1.128/24 upto /32
+set policy-options policy-statement IX_IN term 1 from route-filter 198.18.1.209/25 upto /32
+set policy-options policy-statement IX_IN term 1 from route-filter 198.18.1.160/25 upto /32
+set policy-options policy-statement IX_IN term 1 then reject
+set policy-options policy-statement IX_IN term 100 then accept
+set policy-options policy-statement IX_OUT term 1 then reject
+set policy-options policy-statement BRIGHT-OUT term 1 from route-filter 198.18.1.128/24 exact
+set policy-options policy-statement BRIGHT-OUT term 1 then as-path-prepend "64553 64553 64553 64553"
+set policy-options policy-statement BRIGHT-OUT term 1 then accept
+set policy-options policy-statement BRIGHT-OUT term 100 then reject
+set policy-options policy-statement TRANSIT_B_IN term 1 from route-filter 0.0.0.0/0 exact
+set policy-options policy-statement TRANSIT_B_IN term 1 then accept
+set policy-options policy-statement TRANSIT_B_IN term 100 then reject
+set policy-options policy-statement TRANSIT_B_RT_OUT term 1 from route-filter 198.18.1.209/25 exact
+set policy-options policy-statement TRANSIT_B_RT_OUT term 1 from route-filter 198.18.1.236/25 exact
+set policy-options policy-statement TRANSIT_B_RT_OUT term 1 then accept
+set policy-options policy-statement TRANSIT_B_RT_OUT term 100 then reject
+set policy-options policy-statement SITE-CDN-IN term 1 from route-filter 198.18.1.249/31 exact
+set policy-options policy-statement SITE-CDN-IN term 1 then local-preference 2000
+set policy-options policy-statement SITE-CDN-IN term 1 then accept
+set policy-options policy-statement SITE-CDN-IN term 100 then reject
+set policy-options policy-statement SITE-CDN-IN term 1 from route-filter 198.18.1.214/31 exact
+set policy-options policy-statement SITE-CDN-IN term 1 then local-preference 2000
+set policy-options policy-statement SITE-CDN-IN term 1 then accept
+set policy-options policy-statement SITE-CDN-IN term 100 then reject
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.2.1/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.135/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.191/31 exact
+set policy-options policy-statement SITE-IN term 1 then accept
+set policy-options policy-statement SITE-IN term 100 then reject
+set policy-options policy-statement CDN_CLIENT_OUT term 1 from community CDN_COMM
+set policy-options policy-statement CDN_CLIENT_OUT term 1 then accept
+set policy-options policy-statement CDN_CLIENT_OUT term 100 then reject
+set policy-options policy-statement CDN_IN term 1 from as-path orig-in-64552-Bhisan
+set policy-options policy-statement CDN_IN term 1 then local-preference 2500
+set policy-options policy-statement CDN_IN term 1 then community add CDN_COMM
+set policy-options policy-statement CDN_IN term 1 then accept
+set policy-options policy-statement CDN_IN term 100 then accept
+set policy-options policy-statement CDN_OUT term 1 from route-filter 198.18.1.209/24 exact
+set policy-options policy-statement CDN_OUT term 1 from route-filter 198.18.1.128/24 exact
+set policy-options policy-statement CDN_OUT term 1 then as-path-prepend "64553 64553"
+set policy-options policy-statement CDN_OUT term 1 then accept
+set policy-options policy-statement CDN_OUT term 2 from route-filter 198.18.1.160/24 exact
+set policy-options policy-statement CDN_OUT term 2 then as-path-prepend "64553 64553"
+set policy-options policy-statement CDN_OUT term 2 then accept
+set policy-options policy-statement CDN_OUT term 100 then reject
+set policy-options policy-statement CDN_OUT_SS term 1 from route-filter 198.18.1.160/24 exact
+set policy-options policy-statement CDN_OUT_SS term 1 then as-path-prepend 64553
+set policy-options policy-statement CDN_OUT_SS term 1 then accept
+set policy-options policy-statement CDN_OUT_SS term 100 then reject
+set policy-options policy-statement CLIENT_OUT term 1 from route-filter 0.0.0.0/0 exact
+set policy-options policy-statement CLIENT_OUT term 1 then accept
+set policy-options policy-statement CLIENT_OUT term 100 then reject
+set policy-options policy-statement Chakladar-CDN-IN term 1 from route-filter 198.18.1.231/31 exact
+set policy-options policy-statement Chakladar-CDN-IN term 1 then local-preference 2000
+set policy-options policy-statement Chakladar-CDN-IN term 1 then accept
+set policy-options policy-statement Chakladar-CDN-IN term 100 then reject
+set policy-options policy-statement Default-OUT term 1 from route-filter 0.0.0.0/0 exact
+set policy-options policy-statement Default-OUT term 1 then accept
+set policy-options policy-statement Default-OUT term 100 then reject
+set policy-options policy-statement PARTNER-IN term 1 from route-filter 198.18.1.198/31 exact
+set policy-options policy-statement PARTNER-IN term 1 from route-filter 198.18.1.254/31 exact
+set policy-options policy-statement PARTNER-IN term 1 from route-filter 198.18.2.5/31 exact
+set policy-options policy-statement PARTNER-IN term 1 from route-filter 198.18.1.142/31 exact
+set policy-options policy-statement PARTNER-IN term 1 then accept
+set policy-options policy-statement PARTNER-IN term 100 then reject
+set policy-options policy-statement TRANSIT_A_IN term 1 from route-filter 198.18.1.160/23 upto /24
+set policy-options policy-statement TRANSIT_A_IN term 1 from route-filter 198.18.1.209/27 exact
+set policy-options policy-statement TRANSIT_A_IN term 1 from route-filter 198.18.1.134/31 exact
+set policy-options policy-statement TRANSIT_A_IN term 1 from route-filter 198.18.1.169/31 exact
+set policy-options policy-statement TRANSIT_A_IN term 1 from route-filter 198.18.1.229/30 exact
+set policy-options policy-statement TRANSIT_A_IN term 1 from route-filter 198.18.1.225/30 exact
+set policy-options policy-statement TRANSIT_A_IN term 1 from route-filter 198.18.1.166/30 exact
+set policy-options policy-statement TRANSIT_A_IN term 1 then accept
+set policy-options policy-statement TRANSIT_A_IN term 100 then reject
+set policy-options policy-statement TRANSIT_A_OUT term 1 from route-filter 0.0.0.0/0 exact
+set policy-options policy-statement TRANSIT_A_OUT term 1 then next-hop self
+set policy-options policy-statement TRANSIT_A_OUT term 1 then accept
+set policy-options policy-statement TRANSIT_A_OUT term 100 then reject
+set policy-options policy-statement Hexa-IN term 1 from route-filter 198.18.1.136/31 exact
+set policy-options policy-statement Hexa-IN term 1 from route-filter 198.18.1.164/31 exact
+set policy-options policy-statement Hexa-IN term 1 from route-filter 198.18.2.3/31 exact
+set policy-options policy-statement Hexa-IN term 1 from route-filter 198.18.1.170/32 exact
+set policy-options policy-statement Hexa-IN term 1 from route-filter 198.18.1.216/30 exact
+set policy-options policy-statement Hexa-IN term 1 from route-filter 198.18.1.235/32 exact
+set policy-options policy-statement Hexa-IN term 1 from route-filter 198.18.1.202/31 exact
+set policy-options policy-statement Hexa-IN term 1 from route-filter 198.18.1.205/32 exact
+set policy-options policy-statement Hexa-IN term 1 from route-filter 198.18.1.250/30 exact
+set policy-options policy-statement Hexa-IN term 1 then accept
+set policy-options policy-statement Hexa-IN term 100 then reject
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.148/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.183/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.237/31 exact
+set policy-options policy-statement SITE-IN term 1 then accept
+set policy-options policy-statement SITE-IN term 100 then reject
+set policy-options policy-statement LOHOJOONG-CDN-IN term 1 from route-filter 198.18.1.215/31 exact
+set policy-options policy-statement LOHOJOONG-CDN-IN term 1 then accept
+set policy-options policy-statement LOHOJOONG-CDN-IN term 100 then reject
+deactivate policy-options policy-statement Lohojong_IN term 1 from route-filter 198.18.1.160/26 exact
+set policy-options policy-statement Lohojong_IN term 1 then accept
+set policy-options policy-statement Lohojong_IN term 100 then reject
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.244/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.192/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.141/31 exact
+set policy-options policy-statement Maruf-CDN-IN term 1 from route-filter 198.18.2.6/31 exact
+set policy-options policy-statement Maruf-CDN-IN term 1 then local-preference 2000
+set policy-options policy-statement Maruf-CDN-IN term 1 then accept
+set policy-options policy-statement Maruf-CDN-IN term 100 then reject
+set policy-options policy-statement Max-CDN-OUT term 1 from route-filter 198.18.1.209/24 exact
+set policy-options policy-statement Max-CDN-OUT term 1 from route-filter 198.18.1.128/24 exact
+set policy-options policy-statement Max-CDN-OUT term 1 then accept
+set policy-options policy-statement Max-CDN-OUT term 2 from route-filter 198.18.1.160/24 exact
+set policy-options policy-statement Max-CDN-OUT term 2 then accept
+set policy-options policy-statement Max-CDN-OUT term 100 then reject
+set policy-options policy-statement SITE_IN term 1 from route-filter 198.18.1.190/31 exact
+set policy-options policy-statement SITE_IN term 1 from route-filter 198.18.1.242/31 exact
+set policy-options policy-statement SITE_IN term 1 from route-filter 198.18.1.153/31 exact
+set policy-options policy-statement SITE_IN term 1 then accept
+set policy-options policy-statement SITE_IN term 100 then reject
+set policy-options policy-statement SITE_IN term 1 from route-filter 198.18.1.198/31 exact
+set policy-options policy-statement SITE_IN term 1 from route-filter 198.18.1.252/31 exact
+set policy-options policy-statement SITE_IN term 1 from route-filter 198.18.1.155/31 exact
+set policy-options policy-statement SITE_IN term 1 then accept
+set policy-options policy-statement SITE_IN term 100 then reject
+set policy-options policy-statement SITE-in term 1 from route-filter 198.18.1.218/31 exact
+set policy-options policy-statement SITE-in term 1 from route-filter 198.18.1.137/31 exact
+set policy-options policy-statement SITE-in term 1 from route-filter 198.18.1.201/31 exact
+set policy-options policy-statement SITE-in term 1 then accept
+set policy-options policy-statement SITE-in term 100 then reject
+set policy-options policy-statement NEW-CL1 term 1 from route-filter 198.18.1.246/31 exact
+set policy-options policy-statement NEW-CL1 term 1 from route-filter 198.18.1.193/31 exact
+set policy-options policy-statement NEW-CL1 term 1 from route-filter 198.18.1.140/31 exact
+set policy-options policy-statement NEW-CL1 term 1 then accept
+set policy-options policy-statement NEW-CL1 term 100 then reject
+set policy-options policy-statement NEW_CLient term 1 from route-filter 198.18.1.247/31 exact
+set policy-options policy-statement NEW_CLient term 1 from route-filter 198.18.1.139/31 exact
+set policy-options policy-statement NEW_CLient term 1 then accept
+set policy-options policy-statement NEW_CLient term 100 then reject
+set policy-options policy-statement PEER_IN term 1 then accept
+set policy-options policy-statement PEER_IN term 100 then reject
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.150/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.185/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.239/31 exact
+set policy-options policy-statement SITE-IN term 1 then accept
+set policy-options policy-statement SITE-IN term 100 then reject
+set policy-options policy-statement SITE term 1 from route-filter 198.18.1.138/31 exact
+set policy-options policy-statement SITE term 1 from route-filter 198.18.1.195/31 exact
+set policy-options policy-statement SITE term 1 from route-filter 198.18.2.0/31 exact
+set policy-options policy-statement SITE term 1 from route-filter 198.18.2.4/30 exact
+set policy-options policy-statement SITE term 1 from route-filter 198.18.1.166/31 exact
+set policy-options policy-statement SITE term 1 then accept
+set policy-options policy-statement SITE term 100 then reject
+set policy-options policy-statement Noyaoara-IN term 1 from route-filter 198.18.1.213/31 exact
+set policy-options policy-statement Noyaoara-IN term 1 then local-preference 2000
+set policy-options policy-statement Noyaoara-IN term 1 then accept
+set policy-options policy-statement Noyaoara-IN term 100 then reject
+set policy-options policy-statement SITE term 1 from route-filter 198.18.1.177/30 exact
+set policy-options policy-statement SITE term 1 from route-filter 198.18.1.178/30 exact
+set policy-options policy-statement SITE term 1 then accept
+set policy-options policy-statement SITE term 100 then reject
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.145/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.221/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.171/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.207/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.215/32 exact
+set policy-options policy-statement SITE-IN term 1 then accept
+set policy-options policy-statement SITE-IN term 100 then reject
+set policy-options policy-statement SITE_CDN_IN term 1 from route-filter 198.18.1.210/32 exact
+set policy-options policy-statement SITE_CDN_IN term 1 then accept
+set policy-options policy-statement SITE_CDN_IN term 100 then reject
+set policy-options policy-statement SITE_IN term 1 from route-filter 198.18.1.248/30 exact
+set policy-options policy-statement SITE_IN term 1 from route-filter 198.18.1.177/30 exact
+set policy-options policy-statement SITE_IN term 1 from route-filter 198.18.1.186/30 exact
+set policy-options policy-statement SITE_IN term 1 from route-filter 198.18.1.199/31 exact
+set policy-options policy-statement SITE_IN term 1 from route-filter 198.18.1.255/31 exact
+set policy-options policy-statement SITE_IN term 1 from route-filter 198.18.1.156/31 exact
+set policy-options policy-statement SITE_IN term 1 then accept
+set policy-options policy-statement SITE_IN term 100 then reject
+set policy-options policy-statement UPSTREAM_CDN_IN term 1 then local-preference 1200
+set policy-options policy-statement UPSTREAM_CDN_IN term 1 then community add CDN_COMM
+set policy-options policy-statement UPSTREAM_CDN_IN term 1 then accept
+set policy-options policy-statement UPSTREAM_CDN_IN term 100 then reject
+set policy-options policy-statement UPSTREAM_CDN_OUT term 1 from route-filter 198.18.1.160/24 exact
+set policy-options policy-statement UPSTREAM_CDN_OUT term 1 then accept
+set policy-options policy-statement UPSTREAM_CDN_OUT term 2 from route-filter 198.18.1.128/24 exact
+set policy-options policy-statement UPSTREAM_CDN_OUT term 2 from route-filter 198.18.1.209/24 exact
+set policy-options policy-statement UPSTREAM_CDN_OUT term 2 then accept
+set policy-options policy-statement UPSTREAM_CDN_OUT term 100 then reject
+set policy-options policy-statement UPSTREAM_IN term 1 from route-filter 0.0.0.0/0 exact
+set policy-options policy-statement UPSTREAM_IN term 1 then local-preference 900
+set policy-options policy-statement UPSTREAM_IN term 1 then accept
+set policy-options policy-statement UPSTREAM_IN term 100 then reject
+set policy-options policy-statement UPSTREAM_OUT term 1 from route-filter 198.18.1.160/24 exact
+set policy-options policy-statement UPSTREAM_OUT term 1 then as-path-prepend "64553 64553 64553"
+set policy-options policy-statement UPSTREAM_OUT term 1 then accept
+set policy-options policy-statement UPSTREAM_OUT term 100 then reject
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.149/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.184/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.238/31 exact
+set policy-options policy-statement SITE-IN term 1 then accept
+set policy-options policy-statement SITE-IN term 100 then reject
+set policy-options policy-statement SITE-CDN-IN term 1 from route-filter 198.18.1.245/31 exact
+set policy-options policy-statement SITE-CDN-IN term 1 then local-preference 2000
+set policy-options policy-statement SITE-CDN-IN term 1 then accept
+set policy-options policy-statement SITE-CDN-IN term 100 then reject
+set policy-options policy-statement LAB_RT1-IN term 1 from route-filter 198.18.1.211/31 exact
+set policy-options policy-statement LAB_RT1-IN term 1 from route-filter 198.18.1.206/30 exact
+set policy-options policy-statement LAB_RT1-IN term 1 then local-preference 2000
+set policy-options policy-statement LAB_RT1-IN term 1 then accept
+set policy-options policy-statement LAB_RT1-IN term 100 then reject
+set policy-options policy-statement LAB_RT2-IN term 1 from route-filter 198.18.1.212/31 exact
+set policy-options policy-statement LAB_RT2-IN term 1 from route-filter 198.18.1.247/30 exact
+set policy-options policy-statement LAB_RT2-IN term 1 from route-filter 198.18.1.203/32 exact
+set policy-options policy-statement LAB_RT2-IN term 1 then local-preference 2000
+set policy-options policy-statement LAB_RT2-IN term 1 then accept
+set policy-options policy-statement LAB_RT2-IN term 100 then reject
+set policy-options policy-statement LAB_RT3-IN term 1 from route-filter 198.18.1.165/31 exact
+set policy-options policy-statement LAB_RT3-IN term 1 from route-filter 198.18.1.208/31 exact
+set policy-options policy-statement LAB_RT3-IN term 1 then local-preference 2000
+set policy-options policy-statement LAB_RT3-IN term 1 then accept
+set policy-options policy-statement LAB_RT3-IN term 100 then reject
+set policy-options policy-statement Sky_Core1_IN term 1 from route-filter 198.18.1.220/30 exact
+set policy-options policy-statement Sky_Core1_IN term 1 from route-filter 198.18.1.229/30 exact
+set policy-options policy-statement Sky_Core1_IN term 1 from route-filter 198.18.1.227/32 exact
+set policy-options policy-statement Sky_Core1_IN term 1 from route-filter 198.18.1.130/32 exact
+set policy-options policy-statement Sky_Core1_IN term 1 from route-filter 198.18.1.131/31 exact
+set policy-options policy-statement Sky_Core1_IN term 1 from route-filter 198.18.1.132/31 exact
+set policy-options policy-statement Sky_Core1_IN term 1 from route-filter 198.18.1.197/31 exact
+set policy-options policy-statement Sky_Core1_IN term 1 from route-filter 198.18.1.152/31 exact
+set policy-options policy-statement Sky_Core1_IN term 1 from route-filter 198.18.1.189/31 exact
+set policy-options policy-statement Sky_Core1_IN term 1 from route-filter 198.18.1.241/31 exact
+set policy-options policy-statement Sky_Core1_IN term 1 from route-filter 198.18.1.223/31 exact
+set policy-options policy-statement Sky_Core1_IN term 1 from route-filter 198.18.1.226/32 exact
+set policy-options policy-statement Sky_Core1_IN term 1 from route-filter 198.18.1.228/32 exact
+set policy-options policy-statement Sky_Core1_IN term 1 then accept
+set policy-options policy-statement Sky_Core1_IN term 100 then reject
+set policy-options policy-statement LAB_Core_IN term 1 from route-filter 198.18.1.151/31 exact
+set policy-options policy-statement LAB_Core_IN term 1 from route-filter 198.18.1.187/31 exact
+set policy-options policy-statement LAB_Core_IN term 1 from route-filter 198.18.1.240/31 exact
+set policy-options policy-statement LAB_Core_IN term 1 from route-filter 198.18.1.219/30 exact
+set policy-options policy-statement LAB_Core_IN term 1 from route-filter 198.18.1.251/30 exact
+set policy-options policy-statement LAB_Core_IN term 1 from route-filter 198.18.1.174/30 exact
+set policy-options policy-statement LAB_Core_IN term 1 from route-filter 198.18.1.133/31 exact
+set policy-options policy-statement LAB_Core_IN term 1 from route-filter 198.18.1.200/31 exact
+set policy-options policy-statement LAB_Core_IN term 1 from route-filter 198.18.1.163/30 exact
+set policy-options policy-statement LAB_Core_IN term 1 from route-filter 198.18.1.243/30 exact
+set policy-options policy-statement LAB_Core_IN term 1 then accept
+set policy-options policy-statement LAB_Core_IN term 100 then reject
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.196/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.2.7/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.143/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.127/31 exact
+set policy-options policy-statement SITE-IN term 1 from route-filter 198.18.1.204/32 exact
+set policy-options policy-statement SITE-IN term 1 then accept
+set policy-options policy-statement SITE-IN term 100 then reject
+set policy-options policy-statement Tunshar_SITE term 1 then accept
+set policy-options policy-statement Tunshar_SITE term 100 then reject
+set policy-options policy-statement WCL_IN term 3 from route-filter 198.18.0.7/12 exact
+set policy-options policy-statement WCL_IN term 3 from route-filter 198.18.0.7/8 upto /12
+set policy-options policy-statement WCL_IN term 3 then reject
+set policy-options policy-statement WCL_IN term 5 from as-path orig-in-64516-google
+set policy-options policy-statement WCL_IN term 5 then accept
+deactivate policy-options policy-statement WCL_IN term 5
+set policy-options policy-statement WCL_IN term 2 from as-path orig-in-64512-Level-3-Parent
+set policy-options policy-statement WCL_IN term 2 then accept
+deactivate policy-options policy-statement WCL_IN term 2
+set policy-options policy-statement WCL_IN term 4 from as-path orig-in-64517
+set policy-options policy-statement WCL_IN term 4 then accept
+deactivate policy-options policy-statement WCL_IN term 4
+set policy-options policy-statement WCL_IN term 1 from route-filter 0.0.0.0/0 exact
+set policy-options policy-statement WCL_IN term 1 then local-preference 800
+set policy-options policy-statement WCL_IN term 1 then accept
+set policy-options policy-statement WCL_IN term 100 then reject
+set policy-options policy-statement WCL_OUT term 1 from route-filter 198.18.1.128/24 exact
+set policy-options policy-statement WCL_OUT term 1 from route-filter 198.18.1.116/30 exact
+set policy-options policy-statement WCL_OUT term 1 then as-path-prepend "64553 64553 64553"
+set policy-options policy-statement WCL_OUT term 1 then accept
+set policy-options policy-statement WCL_OUT term 100 then reject
+set policy-options community CDN_COMM members 900:90
+set policy-options as-path orig-in-64513-BIGO ".* 64513  .*"
+set policy-options as-path orig-in-64512-Level-3-Parent ".* 64512  .*"
+set policy-options as-path orig-in-64515-CLOUDE ".* 64515  .*"
+set policy-options as-path orig-in-64552-Bhisan ".* 64552  .*"
+set policy-options as-path orig-in-64516-google ". * 64516. *"
+set policy-options as-path orig-in-64517 ".* 64517  .*"
+set firewall family inet filter 105MB interface-specific
+set firewall family inet filter protect-router-control-plane term ROUTER-ACCESS from source-prefix-list ROUTER-ACCESSLIST
+set firewall family inet filter protect-router-control-plane term ROUTER-ACCESS from protocol tcp
+set firewall family inet filter protect-router-control-plane term ROUTER-ACCESS from port 2022
+set firewall family inet filter protect-router-control-plane term ROUTER-ACCESS from port 161
+set firewall family inet filter protect-router-control-plane term ROUTER-ACCESS from port 162
+set firewall family inet filter protect-router-control-plane term ROUTER-ACCESS then accept
+set firewall family inet filter protect-router-control-plane term ROUTER-ACCESS-telnet-deny from protocol tcp
+set firewall family inet filter protect-router-control-plane term ROUTER-ACCESS-telnet-deny from port telnet
+set firewall family inet filter protect-router-control-plane term ROUTER-ACCESS-telnet-deny then discard
+set firewall family inet filter protect-router-control-plane term ROUTER-ACCESS-ssh from source-prefix-list ROUTER-ACCESSLIST
+set firewall family inet filter protect-router-control-plane term ROUTER-ACCESS-ssh from protocol tcp
+set firewall family inet filter protect-router-control-plane term ROUTER-ACCESS-ssh from port 2022
+set firewall family inet filter protect-router-control-plane term ROUTER-ACCESS-ssh then accept
+set firewall family inet filter protect-router-control-plane term ROUTER-ACCESS-ssh-deny from protocol tcp
+set firewall family inet filter protect-router-control-plane term ROUTER-ACCESS-ssh-deny from port ssh
+set firewall family inet filter protect-router-control-plane term ROUTER-ACCESS-ssh-deny from port 2022
+set firewall family inet filter protect-router-control-plane term ROUTER-ACCESS-ssh-deny then discard
+set firewall family inet filter protect-router-control-plane term default-term then log
+set firewall family inet filter protect-router-control-plane term default-term then accept
+set firewall policer SITE_INT if-exceeding bandwidth-limit 620m
+set firewall policer SITE_INT if-exceeding burst-size-limit 256k
+set firewall policer SITE_INT then discard
+set firewall policer Mirror_INT if-exceeding bandwidth-limit 370m
+set firewall policer Mirror_INT if-exceeding burst-size-limit 1m
+set firewall policer Mirror_INT then discard
+set firewall policer BB_ONLINE_INT if-exceeding bandwidth-limit 1150000000
+set firewall policer BB_ONLINE_INT if-exceeding burst-size-limit 256k
+set firewall policer BB_ONLINE_INT then discard
+set firewall policer SITE_Polok_INT if-exceeding bandwidth-limit 20m
+set firewall policer SITE_Polok_INT if-exceeding burst-size-limit 256k
+set firewall policer SITE_Polok_INT then discard
+set firewall policer SITE_SITE_INT if-exceeding bandwidth-limit 100m
+set firewall policer SITE_SITE_INT if-exceeding burst-size-limit 256k
+set firewall policer SITE_SITE_INT then discard
+set firewall policer SITE_INT if-exceeding bandwidth-limit 350m
+set firewall policer SITE_INT if-exceeding burst-size-limit 256k
+set firewall policer SITE_INT then discard
+set firewall policer SITE_INT if-exceeding bandwidth-limit 310m
+set firewall policer SITE_INT if-exceeding burst-size-limit 1m
+set firewall policer SITE_INT then discard
+set firewall policer SITE_INT if-exceeding bandwidth-limit 300m
+set firewall policer SITE_INT if-exceeding burst-size-limit 256k
+set firewall policer SITE_INT then discard
+set firewall policer SITE_INT if-exceeding bandwidth-limit 255m
+set firewall policer SITE_INT if-exceeding burst-size-limit 256k
+set firewall policer SITE_INT then discard
+set firewall policer SITE_INT if-exceeding bandwidth-limit 430m
+set firewall policer SITE_INT if-exceeding burst-size-limit 256k
+set firewall policer SITE_INT then discard
+set firewall policer Lohojong_INT if-exceeding bandwidth-limit 1700000000
+set firewall policer Lohojong_INT if-exceeding burst-size-limit 256k
+set firewall policer Lohojong_INT then discard
+set firewall policer PARTNER_INT if-exceeding bandwidth-limit 120m
+set firewall policer PARTNER_INT if-exceeding burst-size-limit 256k
+set firewall policer PARTNER_INT then discard
+set firewall policer SITE-INT if-exceeding bandwidth-limit 250m
+set firewall policer SITE-INT if-exceeding burst-size-limit 256k
+set firewall policer SITE-INT then discard
+set firewall policer SITE-INT if-exceeding bandwidth-limit 180m
+set firewall policer SITE-INT if-exceeding burst-size-limit 256k
+set firewall policer SITE-INT then discard
+set firewall policer SITE-INT if-exceeding bandwidth-limit 100m
+set firewall policer SITE-INT if-exceeding burst-size-limit 1m
+set firewall policer SITE-INT then discard
+set firewall policer SITE-INT if-exceeding bandwidth-limit 150m
+set firewall policer SITE-INT if-exceeding burst-size-limit 2m
+set firewall policer SITE-INT then discard
+set firewall policer SITE-INT if-exceeding bandwidth-limit 103m
+set firewall policer SITE-INT if-exceeding burst-size-limit 2m
+set firewall policer SITE-INT then discard
+set firewall policer SITE_INT if-exceeding bandwidth-limit 200m
+set firewall policer SITE_INT if-exceeding burst-size-limit 256k
+set firewall policer SITE_INT then discard
+set firewall policer PEER-INT if-exceeding bandwidth-limit 95m
+set firewall policer PEER-INT if-exceeding burst-size-limit 1m
+set firewall policer PEER-INT then discard
+set firewall policer Hexa_INT if-exceeding bandwidth-limit 200m
+set firewall policer Hexa_INT if-exceeding burst-size-limit 1m
+set firewall policer Hexa_INT then discard
+set firewall policer SITE_INT if-exceeding bandwidth-limit 230m
+set firewall policer SITE_INT if-exceeding burst-size-limit 256k
+set firewall policer SITE_INT then discard
+set firewall policer SITE_sub_int if-exceeding bandwidth-limit 50m
+set firewall policer SITE_sub_int if-exceeding burst-size-limit 1m
+set firewall policer SITE_sub_int then discard
+set firewall policer SITE_int if-exceeding bandwidth-limit 75m
+set firewall policer SITE_int if-exceeding burst-size-limit 256k
+set firewall policer SITE_int then discard
+set firewall policer Teghoria_INT if-exceeding bandwidth-limit 500m
+set firewall policer Teghoria_INT if-exceeding burst-size-limit 1m
+set firewall policer Teghoria_INT then discard
+set firewall policer SITE_int if-exceeding bandwidth-limit 170m
+set firewall policer SITE_int if-exceeding burst-size-limit 1m
+set firewall policer SITE_int then discard
+set firewall policer SITE_INT if-exceeding bandwidth-limit 80m
+set firewall policer SITE_INT if-exceeding burst-size-limit 256k
+set firewall policer SITE_INT then discard
+set firewall policer Siddessori_INT if-exceeding bandwidth-limit 60m
+set firewall policer Siddessori_INT if-exceeding burst-size-limit 256k
+set firewall policer Siddessori_INT then discard
+set firewall policer SITE_INT if-exceeding bandwidth-limit 88m
+set firewall policer SITE_INT if-exceeding burst-size-limit 256k
+set firewall policer SITE_INT then discard
+set firewall policer SITE_CDN if-exceeding bandwidth-limit 80m
+set firewall policer SITE_CDN if-exceeding burst-size-limit 256k
+set firewall policer SITE_CDN then discard
+set firewall policer Maruf_CDN if-exceeding bandwidth-limit 100m
+set firewall policer Maruf_CDN if-exceeding burst-size-limit 256k
+set firewall policer Maruf_CDN then discard
+set firewall policer SITE_CDN if-exceeding bandwidth-limit 100m
+set firewall policer SITE_CDN if-exceeding burst-size-limit 256k
+set firewall policer SITE_CDN then discard
+set firewall policer SITE_CDN if-exceeding bandwidth-limit 70m
+set firewall policer SITE_CDN if-exceeding burst-size-limit 256k
+set firewall policer SITE_CDN then discard
+set firewall policer SITE_CDN if-exceeding bandwidth-limit 200m
+set firewall policer SITE_CDN if-exceeding burst-size-limit 256k
+set firewall policer SITE_CDN then discard
+set firewall policer SITE_CDN if-exceeding bandwidth-limit 170m
+set firewall policer SITE_CDN if-exceeding burst-size-limit 256k
+set firewall policer SITE_CDN then discard
+set firewall policer SITE_INT if-exceeding bandwidth-limit 160m
+set firewall policer SITE_INT if-exceeding burst-size-limit 256k
+set firewall policer SITE_INT then discard
+set firewall policer SITE_INT if-exceeding bandwidth-limit 550m
+set firewall policer SITE_INT if-exceeding burst-size-limit 256k
+set firewall policer SITE_INT then discard
+set firewall policer SITE_INT if-exceeding bandwidth-limit 240m
+set firewall policer SITE_INT if-exceeding burst-size-limit 256k
+set firewall policer SITE_INT then discard
+set firewall policer SITE_INT if-exceeding bandwidth-limit 150m
+set firewall policer SITE_INT if-exceeding burst-size-limit 256k
+set firewall policer SITE_INT then discard
+set firewall filter WCL_POLICY term UPLINK1 from destination-address 0.0.0.0/0
+set firewall filter WCL_POLICY term UPLINK1 from source-prefix-list UPLINK
+set firewall filter WCL_POLICY term UPLINK1 then routing-instance UPLINK1
+set firewall filter WCL_POLICY term default then accept
+set firewall filter DC_PBR_LAN term 1 from source-prefix-list SERVICE_LIST
+set firewall filter DC_PBR_LAN term 1 from protocol tcp
+set firewall filter DC_PBR_LAN term 1 from destination-port 80-80
+set firewall filter DC_PBR_LAN term 1 then next-ip 198.18.0.14/32
+set firewall filter DC_PBR_LAN term 2 from source-prefix-list SERVICE_LIST
+set firewall filter DC_PBR_LAN term 2 from protocol tcp
+set firewall filter DC_PBR_LAN term 2 from source-port 1024-65535
+set firewall filter DC_PBR_LAN term 2 from destination-port 1024-65535
+set firewall filter DC_PBR_LAN term 2 then next-ip 198.18.0.14/32
+set firewall filter DC_PBR_LAN term 3 from source-prefix-list SERVICE_LIST
+set firewall filter DC_PBR_LAN term 3 from protocol tcp
+set firewall filter DC_PBR_LAN term 3 from destination-port 443-443
+set firewall filter DC_PBR_LAN term 3 then next-ip 198.18.0.14/32
+set firewall filter DC_PBR_LAN term 5 then accept
+set firewall filter DC_PBR_WAN term 1 from destination-prefix-list SERVICE_LIST
+set firewall filter DC_PBR_WAN term 1 from protocol tcp
+set firewall filter DC_PBR_WAN term 1 from source-port 80-80
+set firewall filter DC_PBR_WAN term 1 then next-ip 198.18.0.12/32
+set firewall filter DC_PBR_WAN term 2 from destination-prefix-list SERVICE_LIST
+set firewall filter DC_PBR_WAN term 2 from protocol tcp
+set firewall filter DC_PBR_WAN term 2 from source-port 1024-65535
+set firewall filter DC_PBR_WAN term 2 from destination-port 1024-65535
+set firewall filter DC_PBR_WAN term 2 then next-ip 198.18.0.12/32
+set firewall filter DC_PBR_WAN term 3 from destination-prefix-list SERVICE_LIST
+set firewall filter DC_PBR_WAN term 3 from protocol tcp
+set firewall filter DC_PBR_WAN term 3 from source-port 443-443
+set firewall filter DC_PBR_WAN term 3 then next-ip 198.18.0.12/32
+set firewall filter DC_PBR_WAN term 5 then accept
+set routing-instances UPLINK1 instance-type forwarding
+set routing-instances UPLINK1 routing-options static route 0.0.0.0/0 next-hop 198.18.1.103
