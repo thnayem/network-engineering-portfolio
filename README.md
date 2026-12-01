@@ -30,6 +30,7 @@ I cannot publish company configurations, customer details or internal network di
 ## Platforms and examples
 
 ### Juniper
+- [MX80](./platforms/juniper/mx80/) - sanitized architecture review covering logical systems, logical tunnels, multi-context BGP, route policy, PBR and operational review findings.
 - [MX204](./platforms/juniper/mx204/) - logical systems, firewall filters, routing policy and service forwarding.
 - [MX240](./platforms/juniper/mx240/) - logical systems, logical tunnels, BGP policy and chassis patterns.
 - [MX480](./platforms/juniper/mx480/) - sanitized Junos 18.2R3-S5.3 configuration reference with logical systems, BGP, routing policy and chassis settings.
@@ -95,5 +96,3 @@ I do not publish raw backups, passwords, keys, customer/provider information, re
 The technical work and experience described here are mine. I sometimes use AI to edit wording or organize documentation, but not to replace hands-on work or technical judgement. I review what I publish and take responsibility for it.
 
 Maintained by [Md. Tanvir Hossain](https://github.com/thnayem) · [LinkedIn](https://www.linkedin.com/in/thnayem/)
-
-
