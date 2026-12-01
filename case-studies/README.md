@@ -9,6 +9,8 @@ This section brings together selected examples of network work, troubleshooting 
 - [OSPF over GRE for multi-site connectivity](ospf-over-gre-multisite-routing.md) — a sanitized summary of the work area, underlay/overlay architecture, operational checks and risks.
 - [OSPF over GRE - Complete Lab Walkthrough](ospf-over-gre-lab-walkthrough.md) — a fictional two-router lab with IOS-style configuration, verification commands, troubleshooting, MTU and rollback.
 
+- [Dedicated LanCache bare-metal server](dedicated-lancache-server.md) — 128 GB RAM, separate NVMe OS drive and hot-swap RAID-backed SSD cache storage, with Docker Compose and DNS integration.
+
 ## Architecture references
 
 - [Enterprise multi-site overlay architecture](../network-architecture/enterprise-multisite-overlay-reference.md) — an illustrative underlay, GRE overlay, OSPF, resilience and operations reference.
