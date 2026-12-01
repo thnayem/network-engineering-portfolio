@@ -4,7 +4,7 @@
 
 I built a dedicated bare-metal LanCache server to keep supported game and software downloads closer to the local network and reduce repeated upstream downloads.
 
-The deployment used the official [LanCache Docker Compose stack](https://github.com/lancachenet/docker-compose). The workflow was to clone the compose repository, configure the local `.env`, and start the stack with Docker Compose.
+The server ran **CentOS 8** and used the official [LanCache Docker Compose stack](https://github.com/lancachenet/docker-compose). The workflow was to clone the compose repository, configure the local `.env`, and start the stack with Docker Compose.
 
 The network integration is DNS-based: clients use the LanCache DNS service for name resolution. Supported cache-domain lookups resolve to the cache host; other queries are forwarded to the configured upstream resolver.
 
@@ -15,14 +15,16 @@ This page documents the hardware layout and deployment approach. It does not pub
 | Component | Deployed specification |
 |---|---|
 | Deployment type | Dedicated bare-metal server |
+| Operating system | CentOS 8 |
+| Network uplink | 2 × 10 GbE links in an LACP port-channel |
 | Operating system drive | 512 GB NVMe SSD |
 | Cache storage | 16 × 4 TB SSD |
 | Raw cache-drive capacity | 64 TB before RAID/filesystem overhead |
 | Storage arrangement | Hot-swap SSD bays with RAID |
-| RAID level | Not recorded; not inferred |
+| RAID level | Intentionally not disclosed |
 | Memory | 128 GB RAM |
 
-The cache SSDs were separate from the NVMe operating-system drive. The 64 TB figure is raw installed capacity, not confirmed usable filesystem capacity. Usable space depends on RAID level, filesystem metadata and reserved/free-space policy.
+The cache SSDs were separate from the NVMe operating-system drive. The 64 TB figure is raw installed capacity, not confirmed usable filesystem capacity. The RAID implementation is intentionally not disclosed. Usable space therefore is not stated.
 
 ## Deployment workflow
 
@@ -39,7 +41,7 @@ No real `.env` file, IP address, mount path, DNS resolver or secret is included 
 
 ## Storage and capacity planning
 
-The upstream compose stack uses a cache root for persistent cache data and logs. Its documentation recommends placing this on a separate partition or separate storage devices from the system root where practical.
+The upstream compose stack uses a cache root for persistent cache data and logs. Its documentation recommends placing this on a separate partition or separate storage devices from the system root where practical. The server's operating system was CentOS 8.
 
 For this server design:
 
@@ -55,6 +57,8 @@ Do not set the cache limit to the raw 64 TB drive total. The RAID level was not 
 
 ## DNS and router integration
 
+The deployment included a custom LanCache DNS setup, including editing DNS A records to point supported cache-domain answers to the cache service address. The exact records, hostnames and addresses are intentionally omitted.
+
 The intended client-side integration is DNS-based:
 
 - Provide the LanCache DNS service address to clients through the network's DHCP/DNS configuration.
@@ -62,7 +66,7 @@ The intended client-side integration is DNS-based:
 - Non-matching DNS requests are forwarded to the configured upstream resolver.
 - Clients then connect to the cache service when requested content is supported and available.
 
-The router should not redirect all client traffic to the cache server. The integration is to make clients use the LanCache DNS service for name resolution; normal routing remains in place for other destinations.
+The router/DHCP configuration should direct clients to use the LanCache DNS service for name resolution; it should not redirect all client traffic to the cache server. Normal routing remains in place for other destinations.
 
 Before enabling this network-wide, validate DNS reachability, upstream DNS forwarding, cache host reachability, TCP 80/443 access to the cache service, and normal resolution for non-cached domains. Avoid creating a DNS loop by pointing the cache's upstream resolver back to itself.
 
@@ -85,6 +89,7 @@ Use the service names in the compose file version actually deployed. The upstrea
 Suggested operational checks:
 
 - Confirm the RAID virtual disk/array is healthy using the relevant controller or software RAID tools.
+- Confirm both 10 GbE member links and the LACP port-channel are up, correctly bundled and free of errors.
 - Monitor SSD health, temperature, wear indicators and predictive failure alerts.
 - Monitor filesystem capacity and inode usage.
 - Confirm the cache root is mounted before starting containers.
@@ -96,6 +101,7 @@ Suggested operational checks:
 ## Design considerations
 
 - **Separate OS and cache storage:** keeps the operating-system volume independent of the large cache data volume.
+- **Redundant high-speed uplinks:** two 10 GbE links were combined using LACP. The aggregate link capacity is nominally 20 Gbps, subject to switch configuration, hashing distribution and link health; a single flow is not guaranteed to reach 20 Gbps.
 - **High memory capacity:** 128 GB RAM provides memory headroom for the host and filesystem page cache; actual performance still depends on workload, storage, network and software configuration.
 - **Hot-swap storage:** supports serviceable drive replacement when the chassis/controller and RAID arrangement are designed for it. Hot-swap capability does not remove the need for tested rebuild and recovery procedures.
 - **RAID is not a backup:** RAID does not protect against deletion, corruption, controller failure, ransomware or site loss.
@@ -106,8 +112,11 @@ Suggested operational checks:
 - **Experience type:** Bare-metal infrastructure deployment I built.
 - **Software reference:** Official LanCache Docker Compose repository.
 - **Hardware:** Specifications listed above were supplied for this project.
-- **RAID level and usable capacity:** Not recorded; intentionally not guessed.
-- **Exact OS distribution/version, RAID controller, filesystem, mount point, IP plan and compose revision:** Not recorded in this public summary.
+- **RAID level:** Intentionally not disclosed.
+- **Usable cache capacity:** Not stated because the RAID layout is private.
+- **Exact RAID controller, filesystem, mount point, IP plan, DNS A records and compose revision:** Not recorded in this public summary.
+- **Operating system:** CentOS 8.
+- **Network:** 2 × 10 GbE LACP uplink.
 - **Live validation:** No current server or router was accessed during preparation of this portfolio page.
 - **Configuration status:** This page records the supplied deployment workflow; it is not a complete reproducible build or a tested configuration export.
 
