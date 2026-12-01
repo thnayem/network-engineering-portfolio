@@ -22,7 +22,7 @@ I cannot publish company configurations, customer details or internal network di
 | [IKEv2 Site-to-Site IPsec Lab](./tunnels/ipsec-site-to-site-ikev2-lab.md) | IKEv2, ESP, traffic selectors, NAT-T and troubleshooting |
 | [Connectivity and DC/DR operations](./connectivity-operations/) | NTTN transport, provider coordination and DC/DR connectivity |
 | [Case studies](./case-studies/) | Sanitized operational examples and lessons |
-| [Dedicated LanCache server](./case-studies/dedicated-lancache-server.md) | Bare-metal cache server, Docker Compose, DNS integration and RAID-backed SSD storage |
+| [Dedicated LanCache server](./case-studies/dedicated-lancache-server.md) | CentOS 8 bare-metal cache server, custom DNS, 2 × 10 GbE LACP and RAID-backed SSD storage |
 | [Troubleshooting scenarios](./case-studies/troubleshooting-scenarios.md) | Fault isolation, incident updates and change safety |
 | [Network architecture](./network-architecture/) | Logical topology and segmentation examples |
 | [GPON/OLT operations](./gpon-olt/) | Access-network troubleshooting |
