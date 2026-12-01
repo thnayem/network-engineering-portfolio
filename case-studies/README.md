@@ -9,7 +9,7 @@ This section brings together selected examples of network work, troubleshooting 
 - [OSPF over GRE for multi-site connectivity](ospf-over-gre-multisite-routing.md) — a sanitized summary of the work area, underlay/overlay architecture, operational checks and risks.
 - [OSPF over GRE - Complete Lab Walkthrough](ospf-over-gre-lab-walkthrough.md) — a fictional two-router lab with IOS-style configuration, verification commands, troubleshooting, MTU and rollback.
 
-- [Dedicated LanCache bare-metal server](dedicated-lancache-server.md) — 128 GB RAM, separate NVMe OS drive and hot-swap RAID-backed SSD cache storage, with Docker Compose and DNS integration.
+- [Dedicated LanCache bare-metal server](dedicated-lancache-server.md) — CentOS 8, 128 GB RAM, 16 × 4 TB hot-swap SSDs, custom DNS A records, and 2 × 10 GbE LACP uplinks.
 
 ## Architecture references
 
