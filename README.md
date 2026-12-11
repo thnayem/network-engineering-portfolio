@@ -1,7 +1,9 @@
-# Network Engineering Portfolio
+# Network Engineering Portfolio | Tanvir Nayem
 
-**Md. Tanvir Hossain**  
-Network & Infrastructure Administrator | Enterprise and ISP Networks
+**Tanvir Nayem (Md. Tanvir Hossain)**  
+Network & Infrastructure Administration | Enterprise Networking | ISP Networks | Bangladesh
+
+This is the network engineering portfolio of Tanvir Nayem (GitHub: `thnayem`), also known as Md. Tanvir Hossain. I work in IT infrastructure and operations, with 6+ years across enterprise IT and ISP environments. My networking experience includes routing and switching, BGP, OSPF, VLANs, VRF, PBR, GRE, IPsec VPN, WAN connectivity and troubleshooting.
 
 I use this repository to keep practical network notes from work, troubleshooting, study and lab exercises. My experience includes live network operations, remote configuration, maintenance, upgrades and support across enterprise and ISP environments.
 
