@@ -61,7 +61,7 @@ I cannot publish company configurations, customer details or internal network di
 
 ## Production work
 
-My practical work has included remote administration and troubleshooting of production routers, switches and servers; routing and switching support; multi-site connectivity over NTTN links; OSPF routing over GRE; VPN and tunnel support; and DC/DR connectivity coordination.
+My practical work has included remote administration and troubleshooting of production routers, switches and servers; routing and switching support; multi-site connectivity over NTTN links; OSPF routing over GRE; VPN and tunnel support; and DC/DR connectivity coordination. Earlier ISP operations involved up to 100+ Gbps of managed traffic across service environments covering 47+ bandwidth resellers, 15K+ home users and 100+ corporate clients. These are aggregate experience figures; commercial and client-specific details are withheld under NDA.
 
 Depending on the issue, I may be checking interface state and counters, tracing a routing problem, reviewing VLAN or trunk settings, checking tunnel health, coordinating with a provider or arranging a maintenance window. I try to capture a baseline, keep a backup and agree on a recovery plan before a risky change.
 
