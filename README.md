@@ -3,9 +3,7 @@
 **Tanvir Nayem (Md. Tanvir Hossain)**  
 IT Infrastructure & Operations | Network Engineering | ISP Operations | Bangladesh
 
-This is the network engineering portfolio of Tanvir Nayem (GitHub: `thnayem`), also known as Md. Tanvir Hossain. I work in IT infrastructure and operations, with 6+ years across enterprise IT and ISP environments. My networking experience includes multi-vendor environments using Cisco, Juniper, Huawei, Nexus and Arista; routing and switching, BGP, OSPF, VLANs, VRF, PBR, GRE, IPsec VPN, WAN connectivity and troubleshooting.
-
-I use this repository to keep practical network notes from work, troubleshooting, study and lab exercises. My experience includes live network operations, remote configuration and troubleshooting, maintenance, upgrades and support across multi-site enterprise and ISP environments. Earlier ISP operations involved up to 100+ Gbps of managed traffic, 47+ bandwidth resellers, 15K+ home users and 100+ corporate clients; commercial and client-specific details are withheld under NDA.
+This repository is a technical documentation space for enterprise and ISP networking. It contains selected multi-vendor references, routing and switching notes, troubleshooting approaches, sanitized operational examples and independent labs. Topics include Cisco, Juniper, Huawei, Nexus and Arista environments; BGP, OSPF, VLANs, VRF, PBR, GRE, IPsec VPN, WAN connectivity, remote troubleshooting and multi-site connectivity.
 
 I cannot publish company configurations, customer details or internal network diagrams. The pages here are selected, sanitized references and independent examples. They are not all production configurations.
 
