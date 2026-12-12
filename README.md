@@ -1,7 +1,7 @@
 # Network Engineering Portfolio | Tanvir Nayem
 
 **Tanvir Nayem (Md. Tanvir Hossain)**  
-Network & Infrastructure Administration | Enterprise Networking | ISP Networks | Bangladesh
+IT Infrastructure & Operations | Network Engineering | ISP Operations | Bangladesh
 
 This is the network engineering portfolio of Tanvir Nayem (GitHub: `thnayem`), also known as Md. Tanvir Hossain. I work in IT infrastructure and operations, with 6+ years across enterprise IT and ISP environments. My networking experience includes routing and switching, BGP, OSPF, VLANs, VRF, PBR, GRE, IPsec VPN, WAN connectivity and troubleshooting.
 
@@ -61,7 +61,7 @@ I cannot publish company configurations, customer details or internal network di
 
 ## Production work
 
-My practical work has included remote administration and troubleshooting of production routers, switches and servers; routing and switching support; multi-site connectivity over NTTN links; OSPF routing over GRE; VPN and tunnel support; and DC/DR connectivity coordination. Earlier ISP operations involved up to 100+ Gbps of managed traffic across service environments covering 47+ bandwidth resellers, 15K+ home users and 100+ corporate clients. These are aggregate experience figures; commercial and client-specific details are withheld under NDA.
+My practical work has included remote administration and troubleshooting of production routers, switches and servers; routing and switching support; multi-site connectivity over NTTN links; OSPF routing over GRE; VPN and tunnel support; and DC/DR connectivity coordination. Earlier ISP operations involved up to 100+ Gbps of managed traffic, 47+ bandwidth resellers, 15K+ home users and 100+ corporate clients. These are aggregate experience figures; commercial and client-specific details are withheld under NDA.
 
 Depending on the issue, I may be checking interface state and counters, tracing a routing problem, reviewing VLAN or trunk settings, checking tunnel health, coordinating with a provider or arranging a maintenance window. I try to capture a baseline, keep a backup and agree on a recovery plan before a risky change.
 
