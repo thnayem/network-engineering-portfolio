@@ -1707,3 +1707,195 @@ IPsec Encaps/Decaps Counter বাড়ছে কি না, দুই দিক�
 প্রতিটি Case-এ প্রথমে Problem Statement পড়ুন। Sample Output দেখে সম্ভাব্য কারণ লিখুন। তারপর নিজে Command চালিয়ে Evidence সংগ্রহ করুন। Root Cause নিশ্চিত না হওয়া পর্যন্ত Production Fix প্রয়োগ করবেন না।
 
 **NOC Engineering Principle:** Neighbor State একটি Signal, Routing Table একটি Clue, Packet Flow হলো Evidence; আর End-to-End Service Test বলে দেয় ব্যবহারকারী আসলে Service পাচ্ছেন কি না।
+
+
+---
+
+# Appendix C — Router ID Auto-selection: Loopback নাকি Interface IP?
+
+## ১. Router ID নিজে Configure না করলে কী হয়?
+
+OSPF চালানোর জন্য প্রতিটি Router-এর একটি 32-bit Router ID প্রয়োজন। Administrator যদি Router ID manually Configure না করেন, তাহলে Operating System Router-এর Interface Address থেকে একটি IP নির্বাচন করে Router ID হিসেবে ব্যবহার করতে পারে।
+
+কিন্তু গুরুত্বপূর্ণ বিষয় হলো, **সব Vendor একই নিয়মে Router ID নির্বাচন করে না।** কেউ Loopback-কে অগ্রাধিকার দেয়, কেউ Loopback-এর মধ্যে সর্বোচ্চ IP নেয়, আবার কেউ সর্বনিম্ন IP নির্বাচন করে।
+
+Router ID দেখতে IPv4 Address-এর মতো হলেও এটি মূলত একটি Identifier। এটি অবশ্যই Reachable Interface IP হতে হবে এমন নয়। Enterprise Network-এ সাধারণত একটি Dedicated Loopback Address তৈরি করে সেটিকে Router ID হিসেবে manually Configure করা হয়।
+
+## ২. Vendor অনুযায়ী Auto-selection Rules
+
+| Platform | Router ID manually Configure না করলে |
+|---|---|
+| Cisco IOS / IOS XE | আগে Loopback Interface-এর IP বিবেচনা করে। একাধিক Loopback থাকলে সর্বোচ্চ Loopback IP নেয়। Loopback না থাকলে eligible Interface IP-গুলোর মধ্যে সর্বোচ্চ IP নেয়। OSPF Process Initialize হওয়ার সময় ID নির্বাচন হয়। |
+| Juniper Junos | Default-এ সর্বনিম্ন configured physical Interface IP নির্বাচন করে। Loopback Configure থাকলে Loopback IP ব্যবহার করে; একাধিক Loopback থাকলে সর্বনিম্ন Loopback IP নেয়। routing-options router-id manually Configure করলে Auto-selection কার্যকর থাকে না। |
+| Huawei VRP | Loopback Interface-গুলোর মধ্যে সর্বোচ্চ IP নির্বাচন করে। Loopback না থাকলে অন্য Interface-গুলোর মধ্যে সর্বোচ্চ IP নেয়। OSPF একবার Router ID নির্বাচন করার পর Interface Down হলেও সাধারণত সেটি ধরে রাখে। নতুন ID নিতে Router ID reconfigure এবং OSPF Process restart প্রয়োজন হতে পারে। |
+| MikroTik RouterOS 7 | Default OSPF Instance সাধারণত main Routing Identity ব্যবহার করে। RouterOS /routing/id থেকে IP নির্বাচন করে। Default main Dynamic Selection-এ Main Routing Context-এর সর্বোচ্চ eligible IP নির্বাচিত হতে পারে। lowest, only-active, only-loopback ইত্যাদি Selection Policy-ও Configure করা যায়। |
+| MikroTik RouterOS 6 | OSPF Instance-এ Router ID না দিলে RouterOS Router-এর Local IP Address থেকে একটি ID নির্বাচন করে। Cisco-এর মতো Loopback-first নিয়ম ধরে নেওয়া ঠিক নয়। RouterOS 6 ও 7-এর Configuration Model আলাদা। Predictable Result-এর জন্য Router ID manually Configure করুন। |
+
+**মনে রাখবেন:** এটি OSPF Protocol-এর universal rule নয়; এটি Vendor Operating System-এর selection behavior। নির্দিষ্ট Device Model ও Software Release অনুযায়ী Documentation যাচাই করুন।
+
+## ৩. একটি উদাহরণ দিয়ে বুঝি
+
+ধরুন, একটি Router-এ নিচের IP Address-গুলো Configure করা আছে:
+
+| Interface | IP Address |
+|---|---|
+| Loopback0 | 10.10.10.10/32 |
+| Loopback1 | 10.10.10.20/32 |
+| Ethernet0/0 | 192.0.2.2/30 |
+| Ethernet0/1 | 198.51.100.2/30 |
+
+এখন কোনো Router ID manually Configure করা হয়নি। Vendor অনুযায়ী সম্ভাব্য Selection হবে:
+
+- **Cisco IOS:** 10.10.10.20 — Loopback-এর মধ্যে সর্বোচ্চ IP।
+- **Juniper Junos:** 10.10.10.10 — Loopback-এর মধ্যে সর্বনিম্ন IP।
+- **Huawei VRP:** 10.10.10.20 — Loopback-এর মধ্যে সর্বোচ্চ IP।
+- **MikroTik RouterOS 7:** /routing/id-এর Selection Policy অনুযায়ী ID নির্বাচন হবে। Default main Dynamic Selection-এ সর্বোচ্চ eligible IP নির্বাচিত হতে পারে; Loopback-কে আলাদা অগ্রাধিকার ধরে নেওয়া যাবে না।
+- **MikroTik RouterOS 6:** OSPF Instance-এ নির্বাচিত Router ID যাচাই করুন। নির্দিষ্ট Loopback Preference ধরে না নিয়ে manually Configure করাই ভালো।
+
+এই উদাহরণ থেকে বোঝা যায়, Cisco-এর নিয়ম Juniper বা MikroTik-এ একইভাবে প্রয়োগ করা যাবে না।
+
+## ৪. Manually Stable Router ID Configure করার পদ্ধতি
+
+Enterprise Network-এ প্রতিটি Router-এর জন্য Unique ও Stable Router ID নির্ধারণ করা ভালো। সাধারণত একটি Dedicated Loopback Address ব্যবহার করা হয়। শুধু Loopback তৈরি করলেই হবে না; OSPF Process/Instance-এ সেটি Router ID হিসেবে manually Configure করতে হবে।
+
+### Cisco IOS / IOS XE
+
+Configuration:
+
+    interface Loopback0
+     ip address 10.10.10.10 255.255.255.255
+    !
+    router ospf 1
+     router-id 10.10.10.10
+
+Verification:
+
+    show ip ospf
+    show ip interface brief
+
+ব্যাখ্যা:
+
+- Loopback0: একটি Logical Interface।
+- 10.10.10.10/32: Dedicated Loopback Address।
+- router-id 10.10.10.10: OSPF Process-এর Router ID নির্দিষ্ট করে।
+- show ip ospf: OSPF Process-এর নির্বাচিত Router ID যাচাই করে।
+
+### Juniper Junos
+
+Configuration:
+
+    set interfaces lo0 unit 0 family inet address 10.10.10.10/32
+    set routing-options router-id 10.10.10.10
+
+Verification:
+
+    show configuration routing-options router-id
+    show ospf overview
+
+ব্যাখ্যা:
+
+- lo0: Juniper-এর Loopback Interface।
+- routing-options router-id: Routing Engine-এর Router ID নির্ধারণ করে।
+- show ospf overview: OSPF-এর Status ও Router ID যাচাই করতে সাহায্য করে।
+
+### MikroTik RouterOS 6
+
+Configuration:
+
+    /interface bridge
+    add name=loopback
+    /ip address
+    add address=10.10.10.10/32 interface=loopback
+    /routing ospf instance
+    set [find default=yes] router-id=10.10.10.10
+
+Verification:
+
+    /routing ospf instance print detail
+    /routing ospf neighbor print detail
+
+ব্যাখ্যা:
+
+- RouterOS 6-এ সাধারণত একটি Empty Bridge-কে Logical Loopback হিসেবে ব্যবহার করা যায়।
+- /32 Address-টি Loopback-এর জন্য ব্যবহার করা হয়েছে।
+- OSPF Instance-এ Router ID manually নির্ধারণ করা হয়েছে।
+- আপনার Router-এ Default Instance না থাকলে সঠিক Instance নির্বাচন করুন।
+
+### MikroTik RouterOS 7
+
+Configuration:
+
+    /interface bridge
+    add name=loopback
+    /ip address
+    add address=10.10.10.10/32 interface=loopback
+    /routing ospf instance
+    set [find name=ospf-v2] router-id=10.10.10.10
+
+Verification:
+
+    /routing/id/print detail
+    /routing ospf instance print detail
+    /routing ospf neighbor print detail
+
+ব্যাখ্যা:
+
+- RouterOS 7-এ /routing/id Dynamic Router Identity নির্বাচন নিয়ন্ত্রণ করে।
+- OSPF Instance-এ সরাসরি একটি IP অথবা Routing Identity Name ব্যবহার করা যায়।
+- ospf-v2-এর জায়গায় আপনার Configured OSPF Instance Name ব্যবহার করুন।
+- Default Dynamic Identity ব্যবহার করলে /routing/id/print detail থেকে কোন IP নির্বাচিত হয়েছে যাচাই করুন।
+
+### Huawei VRP
+
+Configuration:
+
+    system-view
+    interface LoopBack0
+     ip address 10.10.10.10 255.255.255.255
+    quit
+    ospf 1 router-id 10.10.10.10
+
+Verification:
+
+    display ospf brief
+    display current-configuration | include ospf
+
+ব্যাখ্যা:
+
+- LoopBack0: Logical Loopback Interface।
+- ospf 1: OSPF Process 1।
+- router-id 10.10.10.10: OSPF Process-এর Router ID নির্দিষ্ট করে।
+- Huawei VRP-এর Product ও Release অনুযায়ী Command/Output ভিন্ন হতে পারে। Target Device-এ Syntax যাচাই করুন।
+
+## ৫. Production Network-এ কী কী বিষয় মনে রাখবেন?
+
+১. **Unique Router ID:** একই OSPF Domain-এ দুইটি Router-এর Router ID একই হওয়া যাবে না।
+
+২. **Stable Identity:** Transit Interface-এর IP-কে Router ID হিসেবে ব্যবহার না করে Dedicated Loopback ব্যবহার করা ভালো।
+
+৩. **Loopback মানেই Auto Router ID নয়:** সব Vendor Loopback-কে একইভাবে অগ্রাধিকার দেয় না। তাই Loopback তৈরি করার পাশাপাশি OSPF-এ Router ID manually Configure করুন।
+
+৪. **Router ID Change:** Running Network-এ Router ID পরিবর্তন করলে OSPF Process Restart বা Platform-specific Refresh প্রয়োজন হতে পারে। এতে Neighbor Adjacency Reset, LSA Update এবং সাময়িক Routing Interruption হতে পারে। Change Window, Impact Assessment ও Rollback Plan ছাড়া করবেন না।
+
+৫. **Router ID বনাম Interface IP:** Router ID হলো Router-এর OSPF Identity। Neighbor-এর সঙ্গে Hello Packet আদান-প্রদানের Interface Address আলাদা হতে পারে।
+
+৬. **Router ID বনাম DR/BDR:** DR/BDR Election-এ প্রথমে OSPF Interface Priority বিবেচনা করা হয়। Priority সমান হলে Router ID Tie-breaker হিসেবে কাজ করে।
+
+## ৬. NOC Engineer-এর Verification Checklist
+
+- [ ] OSPF Process/Instance থেকে বর্তমান Router ID দেখুন।
+- [ ] Router ID manually Configure করা হয়েছে, নাকি Dynamic Selection হয়েছে তা যাচাই করুন।
+- [ ] Dynamic হলে Vendor-এর Selection Policy এবং Interface IP-গুলো পরীক্ষা করুন।
+- [ ] OSPF Domain-এ Duplicate Router ID আছে কি না দেখুন।
+- [ ] Router ID Stable ও Documentation-এ নথিভুক্ত আছে কি না নিশ্চিত করুন।
+- [ ] Router ID পরিবর্তনের আগে Neighbor Impact, Maintenance Window ও Rollback Plan প্রস্তুত রাখুন।
+
+**Engineering Recommendation:** Enterprise Network-এ Unique Router ID manually Configure করুন। সম্ভব হলে Dedicated Loopback Address ব্যবহার করুন। Auto-selection Lab বা Learning-এর জন্য সুবিধাজনক, কিন্তু Interface Address বা Platform Configuration পরিবর্তন হলে অপ্রত্যাশিত Router Identity তৈরি হতে পারে।
+
+### Official Documentation
+
+- Cisco: https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/23862-duplicate-router-id-ospf.html
+- Juniper: https://www.juniper.net/documentation/us/en/software/junos/ospf/ospf.pdf
+- Huawei: https://info.support.huawei.com/info-finder/encyclopedia/en/detail?action=queryEntityDetail&keyword=OSPF
+- MikroTik OSPF: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/
+- MikroTik Routing Identity: https://help.mikrotik.com/docs/spaces/ROS/pages/59965506/routing%2Bid
