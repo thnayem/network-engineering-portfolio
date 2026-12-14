@@ -1,0 +1,920 @@
+# OSPF: শূন্য থেকে Enterprise Networking
+## Beginner-to-Advanced বাংলা Learning Guide
+
+**বাংলা ব্যাখ্যা | NOC Fundamentals | Multi-vendor Configuration | Troubleshooting | Enterprise Design**
+
+এই গাইডটি এমনভাবে সাজানো হয়েছে, যেন Networking-এর প্রাথমিক ধারণা জানা একজন নতুন NOC Engineer-ও OSPF প্রথমবার শিখতে পারে। প্রতিটি অধ্যায়ে সহজ ব্যাখ্যা, বাস্তব উদাহরণ, গুরুত্বপূর্ণ Technical Term, প্রয়োজনীয় Command এবং Troubleshooting-এর দৃষ্টিভঙ্গি দেওয়া হয়েছে।
+
+> **গুরুত্বপূর্ণ:** এখানে ব্যবহৃত IP, Router ID, Interface ও Topology উদাহরণগুলো Lab-এর জন্য। এগুলো সরাসরি Production Network-এ ব্যবহার করবেন না। Vendor, device model এবং software release অনুযায়ী command ও feature support যাচাই করতে হবে। Live network-এ পরিবর্তনের আগে backup, impact assessment এবং rollback plan রাখুন।
+
+![OSPF Down মানেই Branch Down? - NOC troubleshooting cover](./ospf-down-branch-down-cover.webp)
+
+---
+
+## এই গাইড কীভাবে পড়বেন
+
+- একেবারে নতুন হলে Chapter 1 থেকে ধারাবাহিকভাবে পড়ুন।
+- আগে OSPF configure করে থাকলে Neighbor State, LSA, Area Type এবং Troubleshooting অংশে বেশি সময় দিন।
+- Command মুখস্থ করার আগে প্রতিটি command কী তথ্য দেখায় এবং সেই তথ্য দিয়ে পরের সিদ্ধান্ত কীভাবে নেবেন, তা বোঝার চেষ্টা করুন।
+- Cisco IOS, Juniper Junos, MikroTik RouterOS 6/7 এবং Huawei VRP-এর উদাহরণগুলো আলাদা আলাদা Router-এর জন্য। সব Configuration এক Router-এ একসঙ্গে প্রয়োগ করবেন না।
+
+## সূচিপত্র
+
+1. Networking ও Routing-এর ভিত্তি
+2. OSPF কী এবং কেন ব্যবহার করা হয়
+3. OSPF কীভাবে কাজ করে
+4. OSPF Packet Types
+5. Neighbor States
+6. Router ID, Area ও Router Roles
+7. DR ও BDR Election
+8. LSA Type 1–7
+9. OSPF Area Types
+10. Virtual Link
+11. Cost, Path Selection ও ECMP
+12. OSPF Network Types
+13. OSPFv2 ও OSPFv3
+14. Redistribution, Default Route ও Summarization
+15. Authentication ও Operational Security
+16. Multi-vendor Configuration
+17. NOC Troubleshooting Playbook
+18. OSPF over GRE এবং GRE over IPsec
+19. Enterprise Design ও Change Management
+20. Lab Practice ও Learning Checklist
+21. গুরুত্বপূর্ণ Glossary
+
+---
+
+# 1. Networking ও Routing-এর ভিত্তি
+
+OSPF বোঝার আগে কয়েকটি বিষয় পরিষ্কার থাকা দরকার।
+
+### 1.1 Network কী?
+
+Network হলো একাধিক Device-এর মধ্যে যোগাযোগের ব্যবস্থা। যেমন একটি Office-এ Computer, Printer, Server, IP Phone এবং Router পরস্পরের সঙ্গে যোগাযোগ করে।
+
+### 1.2 IP Address কী?
+
+IP Address হলো Network-এ একটি Interface-এর Logical Address। যেমন:
+
+- Router A: 192.168.10.1/24
+- PC: 192.168.10.10/24
+- Server: 192.168.20.10/24
+
+এখানে /24 হলো Prefix Length। এর অর্থ প্রথম ২৪ Bit Network অংশ নির্দেশ করে।
+
+### 1.3 Router কী করে?
+
+একটি Router এক Network থেকে অন্য Network-এ Packet পাঠানোর জন্য উপযুক্ত পথ নির্বাচন করে। এই সিদ্ধান্ত নেওয়ার জন্য Router তার Routing Table ব্যবহার করে।
+
+### 1.4 Routing Table কী?
+
+Routing Table হলো Router-এর জানা Destination Network এবং সেগুলোতে পৌঁছানোর পথের তালিকা।
+
+উদাহরণ:
+
+| Destination | Next Hop | Interface |
+|---|---|---|
+| 192.168.10.0/24 | Connected | LAN |
+| 192.168.20.0/24 | 10.10.10.2 | WAN |
+
+অর্থাৎ 192.168.20.0/24 Network-এ Packet পাঠাতে Router 10.10.10.2 Next Hop ব্যবহার করবে।
+
+### 1.5 Static ও Dynamic Routing
+
+**Static Routing:** Network Engineer নিজে Route Configure করেন। ছোট ও স্থিতিশীল Network-এ এটি কার্যকর। কিন্তু Branch ও Link বাড়লে প্রতিটি Router-এ Route Maintain করা কঠিন হতে পারে।
+
+**Dynamic Routing:** Router-গুলো Routing Protocol ব্যবহার করে একে অপরের কাছ থেকে Network সম্পর্কে তথ্য শেখে। Topology পরিবর্তন হলে Protocol অনুযায়ী Route পুনরায় হিসাব হতে পারে।
+
+OSPF একটি Dynamic Routing Protocol।
+
+---
+
+# 2. OSPF কী এবং কেন ব্যবহার করা হয়?
+
+OSPF-এর পূর্ণরূপ **Open Shortest Path First**। এটি একটি Open-standard Link-State Interior Gateway Protocol (IGP)। সাধারণত একটি Organization বা Autonomous System-এর অভ্যন্তরীণ Network-এ Router-গুলোর মধ্যে Routing Information বিনিময়ের জন্য ব্যবহার করা হয়।
+
+সহজভাবে বললে, OSPF Router-গুলোকে শেখায় কোন Network কোথায় আছে এবং সেখানে পৌঁছানোর সম্ভাব্য পথগুলোর মধ্যে কোনটি ভালো।
+
+### 2.1 একটি বাস্তব উদাহরণ
+
+ধরুন একটি প্রতিষ্ঠানের তিনটি Site আছে:
+
+- Head Office
+- Branch Office A
+- Branch Office B
+
+প্রতিটি Site-এ Router রয়েছে এবং Router-গুলোর মধ্যে WAN Link আছে। Head Office-এর Server-এ Branch থেকে পৌঁছাতে হবে।
+
+Static Routing হলে প্রতিটি Router-এ প্রয়োজনীয় Remote Network-এর Route হাতে Configure করতে হবে। Link বা Topology বদলালে Route Update করতে হবে।
+
+OSPF ব্যবহার করলে Router-গুলো OSPF-এর মাধ্যমে Topology Information বিনিময় করে এবং নিজেরা Best Path হিসাব করে।
+
+### 2.2 Enterprise Network-এ OSPF কেন ব্যবহৃত হয়?
+
+- Network বড় হলে প্রতিটি Remote Prefix হাতে Configure করার প্রয়োজন কমায়।
+- Link বা Topology পরিবর্তন হলে Routing Information স্বয়ংক্রিয়ভাবে Update করতে পারে।
+- একাধিক Path থাকলে Cost অনুযায়ী উপযুক্ত Path নির্বাচন করতে পারে।
+- Cisco, Juniper, MikroTik ও Huawei-এর মতো বিভিন্ন Vendor-এর Device-এ OSPF পাওয়া যায়।
+- Area ব্যবহার করে বড় Routing Domain-কে ভাগ করা যায়।
+
+### 2.3 OSPF বনাম BGP
+
+OSPF সাধারণত Organization-এর Internal Routing-এর জন্য ব্যবহৃত হয়। BGP সাধারণত Inter-domain Routing, ISP Edge এবং Policy-driven Routing-এর জন্য ব্যবহৃত হয়। দুটো Protocol আলাদা সমস্যা সমাধান করে এবং একই Network-এ পাশাপাশি চলতে পারে।
+
+### মনে রাখুন
+
+OSPF নিজে Internet Connection তৈরি করে না। এটি Router-গুলোর মধ্যে Route শেখা ও নির্বাচন করার একটি পদ্ধতি।
+
+---
+
+# 3. OSPF কীভাবে কাজ করে?
+
+একটি OSPF Router সাধারণত নিচের ধাপগুলো অনুসরণ করে:
+
+1. OSPF চালু থাকা Interface দিয়ে Hello Packet পাঠায়।
+2. Compatible Router-কে Neighbor হিসেবে আবিষ্কার করে।
+3. প্রয়োজন অনুযায়ী Database Information বিনিময় করে।
+4. LSA (Link-State Advertisement) আদান-প্রদান করে।
+5. নিজের Area-এর LSDB (Link-State Database) তৈরি বা Synchronize করে।
+6. SPF Algorithm চালিয়ে Best Path হিসাব করে।
+7. উপযুক্ত OSPF Route Routing Table-এ Install করার জন্য দেয়।
+
+### 3.1 LSDB কী?
+
+LSDB হলো একটি Area-এর Topology সম্পর্কে OSPF Router-এর সংরক্ষিত তথ্যভান্ডার। এতে Router, Link এবং Network সম্পর্কিত LSA থাকে।
+
+একই Area-এর Router-গুলোর LSDB সাধারণত Synchronize হওয়া উচিত। তবে Router-এর নিজের অবস্থান ও Role অনুযায়ী LSDB-এর Scope আলাদা হতে পারে।
+
+### 3.2 SPF Algorithm কী?
+
+SPF-এর পূর্ণরূপ Shortest Path First। OSPF এই Algorithm ব্যবহার করে Topology Information থেকে নিজের জন্য সবচেয়ে কম Total Cost-এর Path হিসাব করে।
+
+এটি শুধু Hop Count গুনে না; OSPF Cost বিবেচনা করে।
+
+---
+
+# 4. OSPF Packet Types
+
+OSPF সরাসরি IP-এর ওপর কাজ করে। এর IP Protocol Number হলো **89**। এটি TCP Port 89 বা UDP Port 89 ব্যবহার করে না।
+
+OSPF-এর পাঁচ ধরনের Packet রয়েছে:
+
+| Type | Packet | সহজ ব্যাখ্যা |
+|---|---|---|
+| 1 | Hello | Neighbor খুঁজে বের করা ও সম্পর্ক বজায় রাখা |
+| 2 | DBD | নিজের LSDB-তে কী কী তথ্য আছে তার Summary দেওয়া |
+| 3 | LSR | নির্দিষ্ট LSA চেয়ে Request করা |
+| 4 | LSU | এক বা একাধিক LSA পাঠানো |
+| 5 | LSAck | LSA পাওয়ার Acknowledgment দেওয়া |
+
+### একটি সহজ Scenario
+
+Router A ও Router B প্রথমবার OSPF Neighbor হচ্ছে।
+
+- Hello: “আমি OSPF চালাচ্ছি, তুমি কে?”
+- DBD: “আমার Database-এ এই তথ্যগুলো আছে।”
+- LSR: “তোমার এই LSA-টি আমার দরকার।”
+- LSU: “এই নাও চাওয়া LSA।”
+- LSAck: “তথ্য পেয়েছি।”
+
+এটি শেখার সুবিধার জন্য সরলীকৃত ব্যাখ্যা। বাস্তবে Packet Exchange-এর ক্রম ও সংখ্যা পরিস্থিতি অনুযায়ী ভিন্ন হতে পারে।
+
+---
+
+# 5. OSPF Neighbor States
+
+OSPF Neighbor State দেখে বোঝা যায় দুটি Router-এর OSPF সম্পর্ক কোন পর্যায়ে আছে।
+
+| State | সহজ অর্থ | NOC Engineer কী বুঝবে |
+|---|---|---|
+| Down | Neighbor-এর Hello পাওয়া যায়নি | Interface, Link, OSPF enable, ACL ও multicast পরীক্ষা করুন |
+| Init | Hello পাওয়া গেছে, কিন্তু Hello-তে নিজের Router ID দেখা যায়নি | একমুখী Hello বা Return Communication সমস্যা হতে পারে |
+| 2-Way | দুই Router একে অপরের Hello দেখতে পাচ্ছে | Broadcast Network-এ DROTHER-to-DROTHER হলে স্বাভাবিক হতে পারে |
+| ExStart | Database Exchange-এর Master/Slave Negotiation হচ্ছে | MTU, Duplicate Router ID ও DBD Negotiation পরীক্ষা করুন |
+| Exchange | DBD Packet বিনিময় হচ্ছে | DBD/MTU/Packet Loss সমস্যা খুঁজুন |
+| Loading | প্রয়োজনীয় LSA Request ও Receive হচ্ছে | LSR/LSU, LSDB ও Packet Loss পরীক্ষা করুন |
+| Full | Neighbor Database Synchronize হয়েছে | এরপর Route, RIB, FIB ও Application Reachability যাচাই করুন |
+
+### Full মানেই কি সব ঠিক?
+
+না। OSPF Neighbor Full মানে OSPF Database Synchronize হয়েছে। এর অর্থ এই নয় যে User Traffic অবশ্যই Destination-এ পৌঁছাবে।
+
+Route Install না হওয়া, ভুল Next Hop, Firewall, NAT, Return Route, MTU বা Application সমস্যা থাকতে পারে।
+
+### 2-Way কি সবসময় সমস্যা?
+
+না। Broadcast Segment-এ দুটি DROTHER Router একে অপরের সঙ্গে 2-Way অবস্থায় থাকতে পারে। তারা সাধারণত DR ও BDR-এর সঙ্গে Full Adjacency তৈরি করে। তাই DROTHER-to-DROTHER 2-Way দেখেই Fault ঘোষণা করবেন না।
+
+---
+
+# 6. Router ID, Area ও Router Roles
+
+### 6.1 Router ID কী?
+
+Router ID হলো OSPF Router-কে চিহ্নিত করার জন্য ব্যবহৃত 32-bit Identifier। এটি দেখতে IPv4 Address-এর মতো, যেমন 1.1.1.1।
+
+এটি অবশ্যই Reachable Interface IP হতে হবে এমন নয়। তবে প্রতিটি Router-এর Router ID Unique হওয়া উচিত এবং সম্ভব হলে স্থিতিশীলভাবে Configure করা উচিত।
+
+Duplicate Router ID হলে Neighbor ও LSDB-তে অস্বাভাবিক আচরণ দেখা দিতে পারে।
+
+### 6.2 Area কেন প্রয়োজন?
+
+বড় Network-এ সব Router যদি একই বিশাল OSPF Area-তে থাকে, তাহলে Topology Information ও SPF Calculation-এর পরিমাণ বাড়তে পারে।
+
+OSPF Area ব্যবহার করে Network-কে ছোট Logical অংশে ভাগ করা যায়। এতে LSA Flooding ও SPF Calculation-এর Scope নিয়ন্ত্রণ করা যায়।
+
+### 6.3 Area 0 কী?
+
+Area 0 হলো OSPF Backbone Area। সাধারণ Non-backbone Area-গুলো সাধারণত Area 0-এর সঙ্গে সরাসরি যুক্ত থাকে। বিশেষ ক্ষেত্রে Virtual Link ব্যবহার করা যেতে পারে, তবে সেটি সাধারণ Design-এর বিকল্প নয়।
+
+### 6.4 Router Roles
+
+| Role | সহজ ব্যাখ্যা |
+|---|---|
+| Internal Router | সব OSPF Interface একই Area-তে |
+| Backbone Router | অন্তত একটি Interface Area 0-তে |
+| ABR | একাধিক Area-কে সংযুক্ত করে |
+| ASBR | অন্য Routing Source থেকে Route এনে OSPF-এ Redistribute করে |
+
+একটি Router একাধিক Role পালন করতে পারে।
+
+---
+
+# 7. DR ও BDR Election
+
+Broadcast এবং NBMA Network Type-এ OSPF Designated Router (DR) ও Backup Designated Router (BDR) নির্বাচন করে। এতে সব Router-এর মধ্যে আলাদা আলাদা Full Adjacency তৈরি করার প্রয়োজন কমে।
+
+### Election কীভাবে হয়?
+
+1. Eligible Interface-এর মধ্যে সর্বোচ্চ OSPF Priority পাওয়া Router DR হয়।
+2. Priority সমান হলে সর্বোচ্চ Router ID জয়ী হয়।
+3. পরবর্তী উপযুক্ত Router BDR হয়।
+4. Priority 0 হলে সেই Interface DR/BDR Election-এ অংশ নেয় না।
+
+সাধারণ Default Priority 1, তবে Platform অনুযায়ী যাচাই করতে হবে।
+
+### Non-preemptive Election
+
+একবার DR নির্বাচিত হওয়ার পর পরে বেশি Priority-র Router এলেই পুরোনো DR স্বয়ংক্রিয়ভাবে সরে যায় না। DR ব্যর্থ হলে BDR সাধারণত দায়িত্ব নেয় এবং নতুন BDR নির্বাচন হয়।
+
+DR Election পুনরায় ঘটাতে Interface বা OSPF Process Reset করলে Adjacency Interrupt হতে পারে। Production Network-এ সতর্কতা ছাড়া Reset করবেন না।
+
+Cisco উদাহরণ:
+
+```text
+interface GigabitEthernet0/0
+ ip ospf priority 100
+```
+
+---
+
+# 8. LSA Type 1–7
+
+LSA-এর পূর্ণরূপ Link-State Advertisement। OSPF Router-গুলো LSA ব্যবহার করে Topology ও Reachability Information বিনিময় করে।
+
+| Type | নাম | সহজ ব্যাখ্যা |
+|---|---|---|
+| 1 | Router LSA | একটি Router তার Area-এর Link সম্পর্কে জানায় |
+| 2 | Network LSA | Multi-access Segment-এ DR Segment-এর Router-গুলো সম্পর্কে জানায় |
+| 3 | Summary LSA | ABR অন্য Area-এর Network Reachability জানায় |
+| 4 | ASBR Summary LSA | অন্য Area-তে থাকা ASBR-এ পৌঁছানোর তথ্য দেয় |
+| 5 | AS External LSA | OSPF-এর বাইরে থেকে আসা External Route জানায় |
+| 6 | Group Membership LSA | MOSPF-এর সঙ্গে সম্পর্কিত; সাধারণ OSPF Deployment-এ ব্যবহৃত হয় না |
+| 7 | NSSA External LSA | NSSA-এর ভেতর থেকে Originated External Route বহন করে |
+
+### Type 3 ও Type 4-এর পার্থক্য
+
+ধরুন Area 10-এ 192.168.20.0/24 Network আছে। Area 20-এর Router-কে এই Network-এ পৌঁছানোর তথ্য দিতে ABR Type 3 LSA ব্যবহার করে।
+
+অন্যদিকে Area 10-এ একটি ASBR আছে, যেটি External Route Redistribute করছে। অন্য Area-এর Router-কে সেই ASBR-এ পৌঁছানোর তথ্য দিতে Type 4 LSA প্রয়োজন হতে পারে।
+
+**মনে রাখুন:** Type 3 হলো Inter-area Network Reachability; Type 4 হলো ASBR-এ পৌঁছানোর তথ্য।
+
+### Type 7 থেকে Type 5
+
+NSSA-এর ভেতরে ASBR External Route-কে Type 7 LSA হিসেবে প্রকাশ করে। NSSA ABR উপযুক্ত Type 7 LSA-কে Type 5 LSA-তে Translate করতে পারে, যাতে OSPF Domain-এর অন্যান্য Eligible Area সেই External Route জানতে পারে।
+
+---
+
+# 9. OSPF Area Types
+
+Area Type নির্ধারণ করে কোন ধরনের LSA Area-তে প্রবেশ করতে পারবে বা কীভাবে External Route Handle হবে। একই Area-এর Router-গুলোর Area Type Compatible হতে হবে।
+
+### Normal Area
+সাধারণ Intra-area, Inter-area এবং External Routing Information গ্রহণ করতে পারে।
+
+### Stub Area
+বাইরের Type 5 External LSA গ্রহণ করে না। সাধারণত ABR একটি Default Route দেয়, যাতে Stub Area-এর Router বাইরের Network-এ যেতে পারে। Stub Area-তে এমন ASBR রাখা যায় না, যা ওই Area-তে External Route Redistribute করে।
+
+**উদাহরণ:** একটি Branch Office-এর শুধু Corporate Core-এর দিকে Default Path দরকার; সব External LSA দরকার নেই।
+
+### Totally Stubby Area
+এটি Vendor Extension। সাধারণত Inter-area Summary Information-ও সীমিত করে এবং Default Route-কে প্রধান Exit Path হিসেবে রাখে। Cisco-তে ABR-side Configuration-এ `no-summary` ব্যবহার করা হয়। অন্য Vendor-এর Syntax ও Behavior এক নাও হতে পারে।
+
+### NSSA (Not-So-Stubby Area)
+Stub-এর মতো বাইরের Type 5 LSA প্রবেশ করতে দেয় না, কিন্তু Area-এর ভেতরের ASBR-কে External Route Introduce করতে দেয়। এই Route Type 7 LSA হিসেবে থাকে।
+
+### Totally NSSA
+NSSA-এর সঙ্গে আরও কিছু Inter-area Summary Suppression যুক্ত করে। সাধারণত Default Route ব্যবহৃত হয়। এটি Vendor-specific Extension; Target Platform-এ Behavior যাচাই করতে হবে।
+
+### Area Type Comparison
+
+| Area | বাইরের Type 5 | Local External Redistribution | Inter-area Summary |
+|---|---|---|---|
+| Normal | অনুমোদিত | অনুমোদিত | অনুমোদিত |
+| Stub | Blocked | Area ASBR হিসেবে সমর্থিত নয় | অনুমোদিত |
+| Totally Stubby | Blocked | সমর্থিত নয় | সাধারণত Suppressed |
+| NSSA | Blocked | Type 7 | অনুমোদিত |
+| Totally NSSA | Blocked | Type 7 | সাধারণত Suppressed |
+
+---
+
+# 10. OSPF Virtual Link
+
+Virtual Link হলো একটি Logical OSPF Connection, যা একটি Transit Area-এর মধ্য দিয়ে Backbone Area 0-এর বিচ্ছিন্ন অংশকে যুক্ত করতে ব্যবহৃত হতে পারে।
+
+মূল শর্ত:
+
+- দুই প্রান্তে ABR থাকতে হবে।
+- দুই ABR-এর মধ্যে একই Transit Area দিয়ে OSPF Reachability থাকতে হবে।
+- Transit Area Stub হতে পারবে না।
+- Transit Area-এর মধ্য দিয়ে দুই ABR-এর কার্যকর Route থাকতে হবে।
+- Virtual Link Area 0-কে Logicalভাবে Extend করে; এটি GRE-এর মতো সাধারণ IP Tunnel নয়।
+
+Virtual Link খুব প্রয়োজন ছাড়া ব্যবহার করবেন না। Long-term Design-এ পরিষ্কার ও সরাসরি Area 0 Connectivity সাধারণত সহজে পরিচালনা করা যায়।
+
+---
+
+# 11. Cost, Path Selection ও ECMP
+
+OSPF Best Path নির্ধারণে Cost ব্যবহার করে। সাধারণভাবে Total Path Cost কম হলে সেই Path বেশি পছন্দ করা হয়।
+
+Cost Calculation-এর পদ্ধতি Vendor অনুযায়ী আলাদা হতে পারে। অনেক ক্ষেত্রে Reference Bandwidth এবং Interface Bandwidth থেকে Cost নির্ধারিত হয়।
+
+### Cisco Reference Bandwidth Gotcha
+
+Cisco IOS-এ প্রচলিত Default Reference Bandwidth 100 Mbps। এই Default-এ 100 Mbps, 1 Gbps ও 10 Gbps Interface-এর Cost একই 1 হয়ে যেতে পারে। ফলে Bandwidth অনেক আলাদা হলেও OSPF তাদের সমান Cost হিসেবে দেখতে পারে।
+
+Cisco উদাহরণ:
+
+```text
+router ospf 1
+ auto-cost reference-bandwidth 100000
+```
+
+এখানে Reference Bandwidth 100,000 Mbps বা 100 Gbps করা হয়েছে। Common Cisco Calculation অনুযায়ী 1 Gbps-এর Cost 100 এবং 10 Gbps-এর Cost 10 হবে। OSPF Domain-এ Reference Bandwidth Consistent রাখতে হবে।
+
+Manual Cost:
+
+```text
+interface GigabitEthernet0/0
+ ip ospf cost 50
+```
+
+### ECMP কী?
+
+একই Destination-এর জন্য একাধিক Path-এর OSPF Cost সমান হলে Router একাধিক Equal-Cost Route Install করতে পারে। একে Equal-Cost Multi-Path (ECMP) বলে। Platform Limit, Configuration এবং Forwarding Hashing অনুযায়ী বাস্তব Traffic Distribution নির্ভর করে।
+
+---
+
+# 12. OSPF Network Types
+
+| Type | সাধারণ ব্যবহার | DR/BDR |
+|---|---|---|
+| Broadcast | Ethernet Multi-access | আছে |
+| Point-to-Point | সরাসরি Router-to-Router Link | নেই |
+| NBMA | Non-broadcast Multi-access | সাধারণত আছে; Platform অনুযায়ী |
+| Point-to-Multipoint | Hub-and-Spoke বা Multi-point Link | নেই |
+
+Link-এর দুই প্রান্তে Network Type ও Timer Compatible হতে হবে। Neighbor উঠছে না বলে অন্ধভাবে Network Type পরিবর্তন করবেন না। আগে আসল Layer 2 ও Layer 3 Topology বুঝুন।
+
+---
+
+# 13. OSPFv2 ও OSPFv3
+
+| বিষয় | OSPFv2 | OSPFv3 |
+|---|---|---|
+| মূল Address Family | IPv4 | IPv6 |
+| IP Protocol | 89 | 89 |
+| Router ID | 32-bit | 32-bit |
+| Neighbor Discovery | IPv4 Multicast | IPv6 Link-local Multicast |
+| Multicast | 224.0.0.5 / 224.0.0.6 | FF02::5 / FF02::6 |
+
+OSPFv3 মূলত IPv6-এর জন্য তৈরি হয়েছিল। পরবর্তীতে Address Family Extension-এর মাধ্যমে IPv4-ও সমর্থন করতে পারে।
+
+OSPFv3 Neighbor Communication-এ একটি Link-এর IPv6 Link-local Address ব্যবহৃত হয়। Router ID এখনও Dotted Decimal Format-এ 32-bit Identifier।
+
+### Multicast Address
+
+- 224.0.0.5: All OSPF Routers
+- 224.0.0.6: OSPF DR ও BDR
+- FF02::5: All OSPFv3 Routers
+- FF02::6: OSPFv3 DR ও BDR
+
+OSPFv3 Authentication/Security Mechanism OSPFv2 থেকে আলাদা হতে পারে এবং Implementation ও Extension অনুযায়ী নির্ভর করে। Platform Documentation যাচাই করুন।
+
+---
+
+# 14. Redistribution, Default Route ও Summarization
+
+### Redistribution কী?
+
+ধরুন Router-এ Static Route বা BGP Route আছে। সেই Route OSPF Domain-এ Share করতে চাইলে Redistribution ব্যবহার করা যায়।
+
+Common Source:
+
+- Connected
+- Static
+- BGP
+- অন্য IGP
+
+সতর্কতা:
+
+- শুধু প্রয়োজনীয় Prefix Redistribute করুন।
+- Prefix Filter বা Route Policy ব্যবহার করুন।
+- Metric এবং External Route Type E1/E2 বুঝে নির্ধারণ করুন।
+- Mutual Redistribution থেকে Routing Loop তৈরি হতে পারে।
+- Route Tag, Policy এবং Ownership পরিষ্কার রাখুন।
+- LSDB ও Routing Table-এ ফলাফল যাচাই করুন।
+
+### Default Route
+
+Default Route হলো এমন Route, যা নির্দিষ্ট Match পাওয়া না গেলে ব্যবহার করা হয়। Cisco IOS উদাহরণ:
+
+```text
+router ospf 1
+ default-information originate
+```
+
+সাধারণত Routing Table-এ Default Route থাকতে হয়; Platform-specific `always` Option ভিন্ন আচরণ দিতে পারে। Default Route Advertise করার আগে তার Operational Impact বুঝুন।
+
+### Summarization
+
+একাধিক ছোট Prefix-কে একটি বড় Summary Prefix হিসেবে প্রকাশ করা যায়। এতে Routing Information কমতে পারে। তবে ভুল Summary বাস্তব Reachability Failure আড়াল করতে পারে। Address Plan সমর্থন না করলে Summarization করবেন না।
+
+---
+
+# 15. Authentication ও Operational Security
+
+OSPF Neighbor-এর দুই প্রান্তে Compatible Authentication Method ও Settings থাকতে হবে। Platform ও Software Release অনুযায়ী সমর্থিত Method যাচাই করুন।
+
+নিরাপত্তার জন্য:
+
+- Routing Protocol শুধু Trusted Link-এ চালু রাখুন।
+- Management Access Restrict করুন।
+- Control Plane Protection থাকলে Design অনুযায়ী ব্যবহার করুন।
+- Real Router ID, Internal IP Plan, Customer Prefix, Provider Details, Password, Shared Secret বা Unredacted Topology Public Repository-তে দেবেন না।
+
+---
+
+# 16. Multi-vendor Configuration
+
+নিচের Configuration-গুলো আলাদা Lab Router-এর উদাহরণ। প্রতিটি Router-এ Unique Router ID ও উপযুক্ত IP Address দিতে হবে। Interface Name আপনার Device অনুযায়ী বদলাতে হবে।
+
+**উদাহরণ Lab Plan:**
+
+- Router-to-Router Link: 10.10.10.0/30
+- Local LAN: 192.168.10.0/24
+- Area: 0
+- Router Link: Point-to-Point
+- LAN Interface: Passive
+
+### 16.1 Cisco IOS
+
+```text
+interface GigabitEthernet0/0
+ description ROUTER-TO-ROUTER
+ ip address 10.10.10.1 255.255.255.252
+ ip ospf 1 area 0
+ ip ospf network point-to-point
+
+interface GigabitEthernet0/1
+ description LOCAL-LAN
+ ip address 192.168.10.1 255.255.255.0
+ ip ospf 1 area 0
+
+router ospf 1
+ router-id 1.1.1.1
+ passive-interface GigabitEthernet0/1
+```
+
+এখানে LAN Interface Passive হলেও তার Connected Prefix OSPF-এ Advertise হতে পারে। Passive করার অর্থ OSPF Hello বন্ধ করা; Prefix Advertisement স্বয়ংক্রিয়ভাবে বন্ধ করা নয়।
+
+Alternative Network Statement:
+
+```text
+router ospf 1
+ router-id 1.1.1.1
+ network 10.10.10.0 0.0.0.3 area 0
+ network 192.168.10.0 0.0.0.255 area 0
+ passive-interface GigabitEthernet0/1
+```
+
+Cisco `network` Command Interface IP-কে Wildcard Range-এর সঙ্গে Match করে OSPF Enable ও Area Assign করে। এটি আলাদা Static Route Advertisement Command নয়।
+
+Wildcard Mask হলো Subnet Mask-এর Inverse:
+
+- /30: 255.255.255.252 → 0.0.0.3
+- /24: 255.255.255.0 → 0.0.0.255
+
+### 16.2 Juniper Junos
+
+```text
+set interfaces ge-0/0/0 unit 0 family inet address 10.10.10.2/30
+set interfaces ge-0/0/1 unit 0 family inet address 192.168.10.1/24
+
+set routing-options router-id 1.1.1.2
+set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p
+set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 passive
+```
+
+Junos-এ Candidate Configuration Review, Commit Check এবং Rollback সম্পর্কে ধারণা রাখুন। Interface Naming Platform অনুযায়ী ভিন্ন হতে পারে।
+
+### 16.3 MikroTik RouterOS 6
+
+```routeros
+/routing ospf instance
+set [find default=yes] router-id=1.1.1.3
+
+/routing ospf network
+add network=10.10.10.0/30 area=backbone
+add network=192.168.10.0/24 area=backbone
+
+/routing ospf interface
+add interface=ether1 network-type=point-to-point
+add interface=bridge-lan passive=yes
+```
+
+RouterOS 6-এ OSPF Network Menu দিয়ে Network Select এবং Interface Menu দিয়ে Interface-specific Behavior Configure করা হয়। Existing Instance ও Area অনুযায়ী পরিবর্তন প্রয়োজন হতে পারে।
+
+### 16.4 MikroTik RouterOS 7
+
+```routeros
+/routing ospf instance
+add name=ospf-v2 version=2 router-id=1.1.1.4
+
+/routing ospf area
+add name=backbone instance=ospf-v2 area-id=0.0.0.0
+
+/routing ospf interface-template
+add interfaces=ether1 area=backbone type=ptp
+add interfaces=bridge-lan area=backbone passive
+```
+
+RouterOS 7-এ Interface Template ব্যবহৃত হয়। RouterOS 6 ও 7-এর Configuration Syntax এক নয়।
+
+### 16.5 Huawei VRP
+
+```text
+system-view
+
+ospf 1 router-id 1.1.1.5
+ area 0.0.0.0
+  network 10.10.10.0 0.0.0.3
+  network 192.168.10.0 0.0.0.255
+ silent-interface GigabitEthernet0/0/1
+
+interface GigabitEthernet0/0/0
+ description ROUTER-TO-ROUTER
+ ip address 10.10.10.2 255.255.255.252
+ ospf network-type p2p
+
+interface GigabitEthernet0/0/1
+ description LOCAL-LAN
+ ip address 192.168.10.1 255.255.255.0
+```
+
+এটি Illustrative VRP Syntax। Huawei Product Family ও VRP Release অনুযায়ী Feature ও Command Hierarchy বদলাতে পারে। Target Device-এ যাচাই করুন।
+
+---
+
+# 17. NOC Troubleshooting Playbook
+
+NOC-তে কাজের সময় শুধু Neighbor Down দেখেই Configuration Change করবেন না। ধাপে ধাপে Layer ও Evidence যাচাই করুন।
+
+## 17.1 Troubleshooting-এর সঠিক ক্রম
+
+1. Physical Link ও Layer 2
+2. IP Address, Subnet ও Underlay Connectivity
+3. Interface-এ OSPF Enabled কি না
+4. Hello Packet দুই পাশে যাচ্ছে কি না
+5. Area, Timer, Authentication ও Network Type Compatible কি না
+6. Neighbor State কোথায় আটকে আছে
+7. LSDB Synchronize হয়েছে কি না
+8. প্রয়োজনীয় Prefix RIB-এ আছে কি না
+9. FIB/Forwarding সঠিক কি না
+10. Application ও End-to-end Connectivity
+
+## 17.2 কোন Parameter Match করতে হবে?
+
+| Parameter | কী খেয়াল করবেন |
+|---|---|
+| Area ID | দুই প্রান্তে একই হতে হবে |
+| Hello/Dead Timer | Compatible হতে হবে |
+| Authentication | Method ও Credential Compatible হতে হবে |
+| Area Options | Area Type ও Options Compatible হতে হবে |
+| Network Type | Compatible হতে হবে |
+| Router ID | Unique হতে হবে; দুই Router-এ একই নয় |
+| DR Priority | একই হওয়া বাধ্যতামূলক নয় |
+| Interface Cost | একই হওয়া বাধ্যতামূলক নয় |
+| MTU | Database Description Exchange-এর জন্য সামঞ্জস্য জরুরি |
+
+## 17.3 Neighbor Down হলে
+
+সম্ভাব্য কারণ:
+
+- Interface Down বা Physical Link Problem
+- ভুল IP বা Subnet
+- OSPF Interface-এ Enable করা হয়নি
+- Area Mismatch
+- Hello/Dead Timer Mismatch
+- Authentication Mismatch
+- ACL বা Firewall OSPF IP Protocol 89 Block করছে
+- Multicast Packet Drop হচ্ছে
+
+প্রথমে Interface Status, IP Configuration, OSPF Interface এবং Packet Capture যাচাই করুন।
+
+## 17.4 Init State-এ আটকে থাকলে
+
+এক Router অন্য Router-এর Hello পাচ্ছে, কিন্তু সেই Hello-তে নিজের Router ID দেখতে পাচ্ছে না।
+
+সম্ভাব্য কারণ One-way Communication, Multicast Filtering, ACL, Layer 2 বা Interface/Network Problem। দুই দিকের Hello Packet যাচাই করুন।
+
+## 17.5 ExStart বা Exchange-এ আটকে থাকলে
+
+সম্ভাব্য কারণ:
+
+- MTU Mismatch
+- Duplicate Router ID
+- DBD Negotiation Problem
+- Packet Loss
+- Interface বা Network Type সমস্যা
+
+MTU পরীক্ষা করুন। শুধু MTU Ignore করে Neighbor Full করাই সবসময় সঠিক সমাধান নয়; প্রকৃত Data Plane MTU সমস্যা থেকে যেতে পারে।
+
+## 17.6 Full কিন্তু Prefix নেই
+
+যাচাই করুন:
+
+- Expected Prefix LSDB-তে আছে কি না
+- Prefix সঠিক Area-তে Advertise হয়েছে কি না
+- Stub/NSSA Restriction আছে কি না
+- ABR/ASBR LSA Translation বা Redistribution ঠিক আছে কি না
+- Route Filtering বা Summarization Prefix আড়াল করছে কি না
+- Route অন্য Protocol-এর কারণে RIB-এ নির্বাচিত হয়নি কি না
+
+## 17.7 Route আছে কিন্তু Traffic যাচ্ছে না
+
+যাচাই করুন:
+
+1. RIB-এ সঠিক Next Hop আছে কি না।
+2. FIB/Forwarding Entry সঠিক কি না।
+3. Return Route আছে কি না।
+4. Firewall, ACL, NAT ও Policy Routing।
+5. VRF ও Interface Binding।
+6. MTU, Fragmentation ও PMTUD।
+7. DNS, Server Firewall ও Application Service।
+
+OSPF Reachability মানেই Application Reachability নয়।
+
+## 17.8 Neighbor Flapping
+
+যাচাই করুন:
+
+- Interface Error, Optic Level, Cable ও Link Reset
+- Hello/Dead Timer
+- CPU/Control Plane Utilization
+- Multicast Loss, Congestion ও Policing
+- BFD State (যদি ব্যবহার হয়)
+- দুই পাশের Log ও Timestamp
+
+একটি শেষের Neighbor Down Log নয়, প্রথম যে Event থেকে সমস্যা শুরু হয়েছে সেটি খুঁজুন।
+
+## 17.9 Packet-level Verification
+
+OSPFv2 Multicast:
+
+- 224.0.0.5: All OSPF Routers
+- 224.0.0.6: DR ও BDR-এর জন্য
+
+OSPFv3 Multicast:
+
+- FF02::5: All OSPFv3 Routers
+- FF02::6: OSPFv3 DR ও BDR-এর জন্য
+
+Packet Capture-এ Hello, DBD, LSR, LSU ও LSAck দেখা যায় কি না পরীক্ষা করুন। এক পাশে Hello দেখা যাচ্ছে কিন্তু অন্য পাশে যাচ্ছে না, তাহলে Layer 2, Multicast, ACL বা Underlay সমস্যা খুঁজুন।
+
+## 17.10 Change ও Rollback Checklist
+
+**Change-এর আগে:**
+
+- দুই পাশের Interface, OSPF, Neighbor ও Route Output সংরক্ষণ করুন।
+- Configuration Backup নিন।
+- কোন Adjacency/Area প্রভাবিত হবে বুঝুন।
+- Maintenance Scope ও Dependency নিশ্চিত করুন।
+- Rollback Command/Plan প্রস্তুত রাখুন।
+- একবারে একটি Parameter পরিবর্তন করুন।
+
+**Change-এর পরে:**
+
+- Expected Neighbor State নিশ্চিত করুন।
+- LSDB ও Expected LSA যাচাই করুন।
+- Route Installation, Next Hop ও Forwarding Path যাচাই করুন।
+- Application Connectivity পরীক্ষা করুন।
+- Failover ও Restoration পরীক্ষা করুন।
+- Root Cause, Evidence ও Corrective Action Document করুন।
+
+---
+
+# 18. OSPF over GRE এবং GRE over IPsec
+
+GRE একটি Logical Tunnel তৈরি করে। এই Tunnel-এর ভেতর দিয়ে OSPF Packet চলতে পারে।
+
+- OSPF হলো IP Protocol 89।
+- GRE হলো IP Protocol 47।
+- GRE-এর কোনো TCP/UDP Port নেই।
+- IPsec GRE Traffic-কে Encrypt ও Protect করতে পারে।
+
+### 18.1 একটি উদাহরণ Topology
+
+| Item | Site A | Site B |
+|---|---|---|
+| Underlay Endpoint | 198.51.100.10 | 203.0.113.20 |
+| GRE Tunnel IP | 10.255.0.1/30 | 10.255.0.2/30 |
+| OSPF Router ID | 1.1.1.10 | 2.2.2.20 |
+| OSPF Area | 0.0.0.0 | 0.0.0.0 |
+
+এখানে Public Endpoint হলো Underlay Address এবং 10.255.0.0/30 হলো Tunnel Subnet। Documentation Range-গুলো বাস্তব Public Endpoint হিসেবে ব্যবহার করবেন না।
+
+### 18.2 Deployment Sequence
+
+1. Underlay: Remote Public Endpoint Reachable কি না পরীক্ষা করুন।
+2. GRE: Tunnel Source, Destination ও Tunnel IP Configure করুন।
+3. IPsec: সঠিক Endpoint Pair-এর GRE Traffic Protect করুন।
+4. MTU/MSS: GRE, IPsec, NAT-T ও Outer IP Header-এর Overhead বিবেচনা করুন।
+5. OSPF: Tunnel Interface-এ OSPF Enable করুন; প্রকৃত দুই-প্রান্তের GRE Link হলে সাধারণত Point-to-Point ব্যবহার করা হয়।
+6. Route: Neighbor, LSDB, RIB, FIB ও Return Path যাচাই করুন।
+7. Resilience: Tunnel Loss, IPsec Rekey ও Underlay Failover পরীক্ষা করুন।
+
+Public WAN Interface-এ OSPF চালু করার প্রয়োজন নেই, যদি Design-এ তা নির্দিষ্ট না থাকে। এই উদাহরণে OSPF Adjacency Tunnel Subnet-এর ওপর তৈরি হবে।
+
+### 18.3 NAT ও Tunnel-এর ভুল
+
+সম্ভাব্য সমস্যা:
+
+- Tunnel IP বা Prefix ভুল।
+- দুই প্রান্তের Tunnel IP একই Subnet-এ নেই।
+- OSPF Tunnel Interface-এর বদলে Physical WAN-এ Enable করা।
+- Area, Authentication বা Timer Mismatch।
+- Tunnel Source/Destination Route ভুল।
+- NAT GRE Outer Packet বা IPsec Traffic পরিবর্তন করছে।
+- Branch-to-HQ Traffic-এর Source NAT হয়ে Return Route বা Security Policy Match করছে না।
+
+**গুরুত্বপূর্ণ:** Interface IP Address নিজে NAT নয়। NAT হলো Packet Translation Function। Router নিজের Directly Connected Neighbor-এর জন্য OSPF Control Packet তৈরি করে; সাধারণ Transit Source-NAT Rule সাধারণত এই Control Packet Translate করে না। কিন্তু GRE/IPsec Endpoint-এর মাঝখানে NAT Device থাকলে Outer Traffic Translate হতে পারে। ভুল বা Broad NAT Rule User Traffic-ও Translate করতে পারে।
+
+IPsec-এর ক্ষেত্রে IKE সাধারণত UDP 500 এবং NAT-T সাধারণত UDP 4500 ব্যবহার করে। GRE হলো IP Protocol 47, কোনো Port নয়।
+
+### 18.4 Tunnel Up, OSPF Full, কিন্তু Traffic যাচ্ছে না
+
+Tunnel Up ও OSPF Full শুধু Tunnel Interface এবং OSPF Adjacency-এর অবস্থা প্রমাণ করে। এগুলো IPsec Data Plane বা Application Reachability নিশ্চিত করে না।
+
+এই ক্রমে পরীক্ষা করুন:
+
+1. IPsec Encapsulation/Decapsulation Counter বাড়ছে কি না।
+2. Destination Prefix LSDB, RIB ও FIB-এ আছে কি না।
+3. Remote Side-এ Return Route আছে কি না।
+4. NAT Inter-site Traffic Translate করছে কি না।
+5. Firewall/ACL দুই দিকের Traffic Allow করছে কি না।
+6. MTU, Fragmentation ও PMTUD সমস্যা আছে কি না।
+7. DNS, Server Firewall ও Application Service ঠিক আছে কি না।
+
+Small Ping কাজ করলেও বড় Packet বা Application Traffic ব্যর্থ হতে পারে। দুই দিকেই Test করুন।
+
+### 18.5 Remote Access হারানোর ঝুঁকি
+
+ভুল Default Route, Broad NAT Rule, Redistribution বা Firewall Change করলে OSPF Neighbor Full থাকা সত্ত্বেও Management Access বিচ্ছিন্ন হতে পারে।
+
+Remote Change-এর আগে:
+
+- Backup/Export নিন।
+- Console বা Out-of-band Access নিশ্চিত করুন।
+- Rollback Timer/Safe Mode থাকলে ব্যবহার করুন।
+- Existing NAT Rule Order ও Route Preference সংরক্ষণ করুন।
+- Underlay Route Tunnel-এর ভেতর দিয়ে Recursive হচ্ছে কি না দেখুন।
+- একবারে একটি Layer পরিবর্তন করুন।
+- Application ও Management Access দুটোই যাচাই করুন।
+
+Live Branch-এ Recovery Path ছাড়া Broad NAT, Default Route বা Redistribution Change করবেন না।
+
+---
+
+# 19. Enterprise Design ও Change Management
+
+- Area 0 Contiguous রাখার চেষ্টা করুন।
+- Area Boundary পরিকল্পনা করে নির্ধারণ করুন।
+- Stub/NSSA শুধু Routing Requirement উপযুক্ত হলে ব্যবহার করুন।
+- Virtual Link-কে সাধারণ Design Solution হিসেবে ব্যবহার করবেন না।
+- Address Plan সমর্থন করলে Summarization করুন।
+- Redistribution-এ Explicit Route Policy ও Prefix Filter ব্যবহার করুন।
+- Reference Bandwidth ও Metric Policy Standardize করুন।
+- Stable ও Unique Router ID ব্যবহার করুন।
+- Neighbor Change, Route Churn, CPU, Interface Error ও Convergence Monitor করুন।
+- Change-এর আগে Baseline, Backup, Scope, Dependency ও Rollback প্রস্তুত রাখুন।
+- Change-এর পরে Neighbor, LSDB, Routing Table, Forwarding Path এবং Application Reachability যাচাই করুন।
+
+## Static Routing, OSPF ও BGP: কখন কোনটি?
+
+| Method | সাধারণ ব্যবহার | শক্তি |
+|---|---|---|
+| Static Routing | ছোট বা নিয়ন্ত্রিত Path | সহজ ও Predictable |
+| OSPF | Internal Enterprise Routing | Dynamic Topology Learning |
+| BGP | Inter-domain ও Policy-driven Routing | Scalable Policy Control |
+
+একটি Enterprise Network-এ Static Routing, OSPF ও BGP একসঙ্গে থাকতে পারে।
+
+---
+
+# 20. Lab Practice ও Learning Checklist
+
+প্রতিটি Lab নিজে Configure করে Output Document করুন।
+
+- [ ] দুই Router-এর মধ্যে OSPFv2 Point-to-Point Adjacency তৈরি করুন।
+- [ ] একটি Passive LAN যোগ করে Prefix Advertise হচ্ছে কি না দেখুন।
+- [ ] Hello, DBD, LSR, LSU ও LSAck Packet পর্যবেক্ষণ করুন।
+- [ ] তিন Router-এর Broadcast Segment তৈরি করে DR, BDR ও DROTHER চিহ্নিত করুন।
+- [ ] Area 0-এর সঙ্গে আরেকটি Area যুক্ত করুন।
+- [ ] Normal, Stub, Totally Stubby, NSSA ও Totally NSSA তুলনা করুন।
+- [ ] LSDB-তে Type 3, 4, 5 ও 7 LSA দেখুন।
+- [ ] Isolated Lab-এ Virtual Link তৈরি করুন।
+- [ ] Cost পরিবর্তন করে Path Selection ও ECMP পরীক্ষা করুন।
+- [ ] IPv6-এর জন্য OSPFv3 Configure করুন।
+- [ ] একটি Controlled Prefix Redistribute করে Filter করুন।
+- [ ] ইচ্ছাকৃতভাবে Timer, Network Type ও MTU Mismatch তৈরি করে Symptoms Document করুন।
+- [ ] GRE এবং GRE over IPsec-এর ওপর OSPF চালান।
+- [ ] ভুল GRE Point-to-Point IP/Prefix দিয়ে সমস্যা পর্যবেক্ষণ করুন।
+- [ ] NAT Exemption ও Broad NAT Rule-এর প্রভাব Lab-এ পরীক্ষা করুন।
+- [ ] GRE ও OSPF Up/Full হলেও IPsec Counter, Route, Return Path, Firewall বা MTU-এর কারণে Application Failure তৈরি করে Troubleshoot করুন।
+- [ ] Remote Management Access হারানোর ঝুঁকিসহ Route/NAT Change-এর Rollback অনুশীলন করুন।
+
+---
+
+# 21. গুরুত্বপূর্ণ Glossary
+
+| Term | সহজ বাংলা অর্থ |
+|---|---|
+| Routing | এক Network থেকে অন্য Network-এ Packet পাঠানোর পথ নির্ধারণ |
+| IGP | একই Organization/Autonomous System-এর ভেতরের Routing Protocol |
+| Link-State | Router-এর Link ও Topology সম্পর্কিত তথ্যভিত্তিক Routing পদ্ধতি |
+| Neighbor | OSPF-এ আবিষ্কৃত অন্য Router |
+| Adjacency | OSPF Router-এর মধ্যে Database Synchronization সম্পর্ক |
+| LSDB | Link-State Database; Topology Information-এর সংগ্রহ |
+| LSA | Link-State Advertisement; OSPF Topology/Reachability তথ্য |
+| SPF | Shortest Path First Algorithm |
+| Area | OSPF Domain-এর Logical ভাগ |
+| ABR | Area Border Router |
+| ASBR | Autonomous System Boundary Router |
+| DR | Designated Router |
+| BDR | Backup Designated Router |
+| ECMP | একাধিক Equal-Cost Path ব্যবহার |
+| Redistribution | অন্য Routing Source থেকে Route OSPF-এ আনা |
+| RIB | Routing Information Base; Routing Table-এর তথ্য |
+| FIB | Forwarding Information Base; Packet Forwarding-এর জন্য ব্যবহৃত তথ্য |
+| MTU | একটি Interface/Path-এ বহনযোগ্য Packet-এর সর্বোচ্চ Size |
+| GRE | Generic Routing Encapsulation Tunnel |
+| IPsec | IP Traffic Protect করার Security Framework |
+| NAT | Network Address Translation |
+| Return Route | Destination থেকে Source-এ ফেরার পথ |
+| Convergence | Topology Change-এর পর Routing State স্থিতিশীল হওয়া |
+
+---
+
+## একজন NOC Engineer-এর জন্য শেষ কথা
+
+OSPF Troubleshooting মানে শুধু Neighbor Full করানো নয়।
+
+একজন ভালো Network Engineer জানেন:
+
+- Route কোথা থেকে এসেছে।
+- কোন LSA সেটিকে সমর্থন করছে।
+- কোন Area দিয়ে Prefix এসেছে।
+- Router কেন একটি Path নির্বাচন করেছে।
+- Route RIB-এ থাকলেও Traffic কেন ব্যর্থ হতে পারে।
+- Change করলে কোন Service বা Remote Access প্রভাবিত হতে পারে।
+
+**Command মুখস্থ করলে Configuration করা যায়। কিন্তু Protocol-এর Logic বুঝলে Root Cause বের করা যায়।**
+
+---
+
+## Authorship
+
+এই গাইডের Technical Knowledge, Configuration Pattern এবং Troubleshooting Approach আমার নিজস্ব অভিজ্ঞতা, অধ্যয়ন এবং Vendor Documentation ও Engineering Guideline বোঝার ভিত্তিতে প্রস্তুত। প্রকাশিত কনটেন্টের দায়িত্ব আমি নিজেই গ্রহণ করছি।
+
+## Reference
+
+- [English: OSPF Fundamentals to Advanced Enterprise Routing](./ospf-fundamentals-enterprise-reference.md)
+- [Cisco OSPF Documentation](https://www.cisco.com/)
+- [Juniper OSPF Documentation](https://www.juniper.net/documentation/)
+- [MikroTik RouterOS Documentation](https://help.mikrotik.com/docs/)
+- [Huawei Documentation](https://support.huawei.com/)
+
+> **Documentation Note:** Command ও Feature Support Platform, Model এবং Software Release অনুযায়ী পরিবর্তিত হতে পারে। কোনো উদাহরণ Lab-tested বা Production-verified বলা যাবে না, যতক্ষণ না সেটি নির্দিষ্ট Platform ও Release-এ বাস্তবে পরীক্ষা করা হয়েছে।
