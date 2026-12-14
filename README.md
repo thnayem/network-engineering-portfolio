@@ -16,6 +16,7 @@ Company configurations, customer details and internal network diagrams are not p
 |---|---|
 | [Platforms](./platforms/) | Vendor and device-family notes |
 | [Routing](./routing/) | BGP, OSPF, PBR, routing policy and static routing |
+| [OSPF Fundamentals to Advanced Enterprise Routing](./routing/ospf/ospf-fundamentals-enterprise-reference.md) | OSPF architecture, Areas, Stub/NSSA, Virtual Links, OSPFv2/v3, multi-vendor configuration and troubleshooting |
 | [Dual-ISP BGP lab](./routing/bgp/dual-isp-traffic-engineering-lab.md) | eBGP, Local Preference, AS-PATH prepending, filtering and failover |
 | [Switching](./switching/) | VLANs, trunks, RSTP, ACLs and Nexus references |
 | [VPN](./vpn/) | Site-to-site, remote access and IPsec |
