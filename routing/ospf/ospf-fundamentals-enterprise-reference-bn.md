@@ -1,13 +1,15 @@
 # OSPF: শূন্য থেকে Enterprise Networking
-## Beginner-to-Advanced বাংলা Learning Guide
+## Beginner-to-Advanced এবং Advanced বাংলা Learning Guide
 
 **বাংলা ব্যাখ্যা | NOC Fundamentals | Multi-vendor Configuration | Troubleshooting | Enterprise Design**
 
-এই গাইডটি এমনভাবে সাজানো হয়েছে, যেন Networking-এর প্রাথমিক ধারণা জানা একজন নতুন NOC Engineer-ও OSPF প্রথমবার শিখতে পারে। প্রতিটি অধ্যায়ে সহজ ব্যাখ্যা, বাস্তব উদাহরণ, গুরুত্বপূর্ণ Technical Term, প্রয়োজনীয় Command এবং Troubleshooting-এর দৃষ্টিভঙ্গি দেওয়া হয়েছে।
+এই Markdown Guide-টি দুইটি বড় Learning Section-এ সাজানো: **Section A: Beginner to Advanced** এবং **Section B: Advanced OSPF & Enterprise Engineering**। প্রথম Section একেবারে নতুন NOC Engineer-এর জন্য ভিত্তি থেকে ধাপে ধাপে OSPF শেখাবে। দ্বিতীয় Section-এ থাকবে Multi-vendor Deployment, Route Control, GRE/IPsec, গভীর Troubleshooting এবং Enterprise Design। প্রতিটি গুরুত্বপূর্ণ বিষয়ের সঙ্গে সহজ ব্যাখ্যা, বাস্তব উদাহরণ, Configuration, Command এবং Output কীভাবে বুঝতে হবে তা আলোচনা করা হয়েছে।
 
 > **গুরুত্বপূর্ণ:** এখানে ব্যবহৃত IP, Router ID, Interface ও Topology উদাহরণগুলো Lab-এর জন্য। এগুলো সরাসরি Production Network-এ ব্যবহার করবেন না। Vendor, device model এবং software release অনুযায়ী command ও feature support যাচাই করতে হবে। Live network-এ পরিবর্তনের আগে backup, impact assessment এবং rollback plan রাখুন।
 
-![OSPF Down মানেই Branch Down? - NOC troubleshooting cover](./ospf-down-branch-down-cover.webp)
+![A4 OSPF topology: Head Office connected to three branches](./ospf-three-branch-a4-topology.svg)
+
+**Topology বুঝুন:** একটি Head Office Router এবং তিনটি Branch Router-এর উদাহরণ। প্রতিটি Router-এর আলাদা Router ID ও LAN Prefix রয়েছে। এই Learning Diagram-এ সব Router Link Area 0-তে দেখানো হয়েছে।
 
 ---
 
@@ -19,6 +21,8 @@
 - Cisco IOS, Juniper Junos, MikroTik RouterOS 6/7 এবং Huawei VRP-এর উদাহরণগুলো আলাদা আলাদা Router-এর জন্য। সব Configuration এক Router-এ একসঙ্গে প্রয়োগ করবেন না।
 
 ## সূচিপত্র
+
+### Section A — Beginner to Advanced
 
 1. Networking ও Routing-এর ভিত্তি
 2. OSPF কী এবং কেন ব্যবহার করা হয়
@@ -33,6 +37,8 @@
 11. Cost, Path Selection ও ECMP
 12. OSPF Network Types
 13. OSPFv2 ও OSPFv3
+### Section B — Advanced OSPF & Enterprise Engineering
+
 14. Redistribution, Default Route ও Summarization
 15. Authentication ও Operational Security
 16. Multi-vendor Configuration
@@ -43,6 +49,10 @@
 21. গুরুত্বপূর্ণ Glossary
 
 ---
+
+# Section A — Beginner to Advanced
+
+এই অংশটি তাদের জন্য, যারা Networking-এর Basic জানেন অথবা NOC-তে নতুন কাজ শুরু করেছেন। এখানে Routing-এর ভিত্তি থেকে OSPF Neighbor, LSA, Area এবং Multi-vendor Configuration পর্যন্ত ধাপে ধাপে এগোনো হবে।
 
 # 1. Networking ও Routing-এর ভিত্তি
 
@@ -414,6 +424,10 @@ OSPFv3 Neighbor Communication-এ একটি Link-এর IPv6 Link-local Addre
 OSPFv3 Authentication/Security Mechanism OSPFv2 থেকে আলাদা হতে পারে এবং Implementation ও Extension অনুযায়ী নির্ভর করে। Platform Documentation যাচাই করুন।
 
 ---
+
+# Section B — Advanced OSPF & Enterprise Engineering
+
+এই অংশে OSPF-এর Advanced Operation, Route Control, Multi-vendor Troubleshooting, GRE/IPsec এবং Enterprise-level Design ও Change Management আলোচনা করা হয়েছে। Section A-এর মৌলিক বিষয়গুলো বুঝে নিয়ে এই অংশ পড়ুন।
 
 # 14. Redistribution, Default Route ও Summarization
 
