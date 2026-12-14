@@ -260,6 +260,108 @@ Do not publish:
 - Authentication keys, passwords, shared secrets or raw device backups.
 - Unredacted topology diagrams or screenshots.
 
+
+### 12.1 Authentication types and what the password does
+
+OSPF authentication is a shared-key mechanism used to reject OSPF packets that do not pass the configured authentication check. It helps prevent an unauthorized device on a link from forming an adjacency or injecting routing information. It does **not** encrypt OSPF packets or replace interface filtering, control-plane protection, or secure management access.
+
+For OSPFv2, the commonly encountered authentication modes are:
+
+| Mode | What it does | Security note |
+|---|---|---|
+| Null (Type 0) | No authentication | Default on many platforms unless configured otherwise |
+| Simple / Plain-text (Type 1) | Carries the password in the OSPF packet | Not secure; a packet capture can expose the password |
+| Cryptographic (Type 2) | Uses a keyed digest to validate the packet | Prefer a modern supported HMAC algorithm; legacy MD5 should not be the first choice |
+
+**MD5 is not encryption.** It is a legacy keyed-digest mechanism and should be treated as compatibility support where stronger algorithms are unavailable. Prefer HMAC-SHA-256 or another currently supported strong algorithm when both peers and the platform release support it. Algorithm availability is vendor-, model-, and release-dependent.
+
+Authentication can be configured at area or interface level depending on the vendor. The effective authentication type, key/secret and key identifier must be compatible on the two ends of each OSPF link. On shared multi-access segments, every participating router must use compatible settings.
+
+### 12.2 Multi-vendor configuration examples
+
+The following examples use illustrative secrets only. Replace the interface, key ID and secret with your approved values. Configure the matching method and secret on the peer before enabling authentication on a live adjacency. These examples are for OSPFv2; OSPFv3 authentication is implementation-dependent and is covered separately below.
+
+**Cisco IOS / IOS XE — MD5 (legacy compatibility example)**
+
+```cisco
+interface GigabitEthernet0/0
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 LabOnly-ChangeMe
+```
+
+Where supported, Cisco IOS/IOS XE can use a key chain with a cryptographic algorithm instead of the legacy MD5 interface key. Check the exact platform and release command reference before deploying HMAC-SHA authentication.
+
+**Juniper Junos — MD5**
+
+```junos
+set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 authentication md5 1 key "LabOnly-ChangeMe"
+```
+
+Commit the configuration and apply the matching key ID and secret to the peer. Junos also supports key-chain-based options on supported releases; HMAC-SHA2 support is platform/release-specific.
+
+**MikroTik RouterOS 6 — MD5**
+
+```routeros
+/routing ospf interface
+add interface=ether1 authentication=md5 authentication-key="LabOnly-ChangeMe" authentication-key-id=1
+```
+
+RouterOS 6 uses the legacy `/routing ospf interface` menu and property names. Check the exact 6.x release and existing interface entries before adding or changing a row.
+
+**MikroTik RouterOS 7 — HMAC-SHA-256**
+
+```routeros
+/routing ospf interface-template
+add interfaces=ether1 area=backbone auth=sha256 auth-id=1 auth-key="LabOnly-ChangeMe"
+```
+
+RouterOS 7 uses interface templates. The current RouterOS documentation lists SHA-1 and SHA-2 HMAC options as well as MD5; choose a supported modern option and match `auth`, `auth-id` and `auth-key` on the peer.
+
+**Huawei VRP — HMAC-SHA-256**
+
+Interface-level example:
+
+```text
+system-view
+interface 10GE1/0/1
+ ospf authentication-mode hmac-sha256 1 cipher LabOnly-ChangeMe
+commit
+```
+
+Huawei command support and syntax vary by product family and VRP release. Some platforms support the same authentication at OSPF area level; use the command reference for the exact device. Prefer `cipher` rather than storing a plain-text secret where the platform supports it.
+
+### 12.3 Verification and troubleshooting
+
+| Platform | Useful verification |
+|---|---|
+| Cisco IOS / IOS XE | `show ip ospf interface GigabitEthernet0/0` |
+| Juniper Junos | `show ospf interface` and `show configuration protocols ospf` |
+| MikroTik RouterOS 6 | `/routing ospf interface print detail` |
+| MikroTik RouterOS 7 | `/routing ospf interface print detail` and `/routing ospf interface-template print detail` |
+| Huawei VRP | `display ospf interface` and `display current-configuration` |
+
+If a neighbor does not form after enabling authentication, check:
+
+1. Both ends use the same authentication family/mode (for example, MD5 is not interchangeable with HMAC-SHA-256).
+2. The shared secret is identical and has not been mistyped or truncated.
+3. The key ID matches where the selected method uses a key ID.
+4. Authentication is enabled at the intended scope (area or interface), with no conflicting override.
+5. The interface is actually participating in the expected OSPF process, area and address family.
+6. Logs and interface-level OSPF details show no authentication failure.
+
+A mismatch can cause OSPF packets to be discarded and the adjacency to fail or expire. Do not troubleshoot it by disabling authentication on a production link without an approved change and rollback plan.
+
+### 12.4 Key handling and OSPFv3 notes
+
+- Use a unique, strong secret for each routing domain or link group; do not reuse administrator passwords.
+- Store secrets in an approved password/secret manager and restrict who can read device configurations and backups.
+- Never publish real keys in GitHub, screenshots, support tickets or chat. Use placeholders in documentation.
+- Plan key rotation. If the platform supports overlapping keys/key chains, coordinate key IDs and activation times on all peers to avoid an adjacency outage.
+- OSPF authentication provides packet authentication/integrity, not confidentiality. Use IPsec or another appropriate secure transport when confidentiality is required.
+- OSPFv3 security is not identical across vendors. Depending on the implementation and feature set, authentication may use IPsec or OSPFv3 Authentication Trailer mechanisms. Do not copy OSPFv2 commands into OSPFv3; verify the exact platform and release documentation.
+
+**References:** [Cisco OSPF authentication command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-cr-book/m_ospf-a1.html) · [Juniper: Configuring OSPF Authentication](https://www.juniper.net/documentation/us/en/software/junos/ospf/topics/topic-map/configuring-ospf-authentication.html) · [MikroTik: OSPF](https://help.mikrotik.com/docs/spaces/ROS/pages/331612216/routing%20ospf) · [Huawei: OSPF authentication troubleshooting and configuration](https://info.support.huawei.com/network/ptmngsys/Web/tsrev_ce/en/content/ce/12_edesk_dc_fail_to_establish_ospf_peer/edesk_dc_fail_to_establish_ospf_peer_edesk004.html)
+
 ## 13. Multi-vendor configuration examples
 
 These examples use a simple lab:
