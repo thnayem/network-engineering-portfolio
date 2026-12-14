@@ -1,5 +1,7 @@
 # OSPF Fundamentals to Advanced Enterprise Routing
 
+**বাংলায় পড়তে চাইলে:** [বাংলা Beginner-to-Advanced ও Advanced Learning Guide পড়ুন](./ospf-fundamentals-enterprise-reference-bn.md)। বাংলা সংস্করণে সহজ ব্যাখ্যা, ধাপে ধাপে শেখার পথ এবং A4 তিনটি Branch-সহ OSPF Topology Diagram রয়েছে।
+
 **Technical reference | Multi-vendor configuration | Design | Verification | Troubleshooting**
 
 This guide explains OSPF from first principles through enterprise design and fault isolation. It is written as a platform-aware reference for Cisco IOS, Juniper Junos, MikroTik RouterOS 6 and 7, and Huawei VRP.
