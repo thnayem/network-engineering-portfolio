@@ -370,89 +370,256 @@ RouterOS 7 uses interface templates. Here, `ether1` is the point-to-point router
 - Compatible address family and interface addressing.
 - No ACL/firewall rule unintentionally blocking IP protocol 89 or required multicast.
 
-## 14. Verification and troubleshooting workflow
+## 14. Multi-Vendor OSPF Troubleshooting Playbook
 
-Troubleshoot from the lower layers upward. Do not start by changing OSPF timers or resetting the process without evidence.
+This section is an operational fault-isolation guide for Cisco IOS, Juniper Junos, MikroTik RouterOS 6 and RouterOS 7. The goal is to identify the failed stage before changing configuration. Use the same sequence on both ends of a link and compare the actual operational values, not only the saved configuration.
 
-### Step 1: Physical and interface state
-- Is the interface up/up?
-- Are speed, duplex, optics, errors and drops healthy?
-- Is the expected VLAN or bridge membership present?
-- Is the correct IP address and mask configured?
+> **Troubleshooting discipline:** Capture interface state, neighbor output, OSPF interface details, LSDB and routing-table evidence before making a change. Change one variable at a time. Avoid clearing the OSPF process as a first response because it can interrupt every adjacency on that device.
 
-### Step 2: IP reachability
-- Can the neighbor's interface address be reached where the network type requires it?
-- Are routes to the peer correct?
-- Are ACLs or firewalls permitting IP protocol 89?
-- Is multicast forwarding/filtering appropriate for the segment?
+### 14.1 Layered troubleshooting sequence
 
-### Step 3: OSPF parameters
-Compare both ends:
-- Area ID and Area type.
-- Network type.
-- Hello/Dead timers.
-- Authentication.
-- Stub flags and NSSA options.
-- MTU and interface state.
-- Router ID uniqueness.
+1. **Physical / L2:** Interface up, correct VLAN or bridge, no excessive errors, drops or flaps.
+2. **IP / underlay:** Correct address and prefix, expected peer reachability, correct VRF/routing instance, no unintended ACL or firewall block.
+3. **OSPF enabled:** The intended interface is actually participating in the correct OSPF process and Area. Check passive-interface settings.
+4. **Hello compatibility:** Compare Area ID, Area type/options, Hello and Dead intervals, authentication, network type, subnet/mask where applicable, and address family.
+5. **Neighbor state:** Identify the exact state and the packet-exchange stage where progress stops.
+6. **Database synchronization:** Inspect DBD exchange, LSDB contents, LSA age/sequence and retransmissions.
+7. **Route calculation / RIB:** Confirm the required LSA exists, the prefix is eligible, and OSPF wins route selection.
+8. **Forwarding / application:** Verify next hop, outgoing interface, recursive resolution, firewall policy and end-to-end application reachability.
 
-### Step 4: Neighbor state clues
+### 14.2 OSPF parameters: what they mean and what to compare
 
-| State / symptom | Common areas to investigate |
-|---|---|
-| Down | Link, addressing, OSPF enabled, protocol 89, multicast, interface/network match |
-| Init | One-way Hello reception, return path, multicast or filtering |
-| 2-Way | May be normal between DROTHERs; otherwise inspect network type and election expectations |
-| ExStart / Exchange | MTU mismatch, duplicate Router ID, DBD negotiation, unstable link |
-| Loading | LSA requests/retransmissions, packet loss, database synchronization |
-| Full but no route | Area design, LSA scope, route filtering, summarization, route preference, RIB/FIB |
+| Parameter | What it controls | Must it match? | Typical mismatch symptom / diagnostic clue |
+|---|---|---|---|
+| Router ID | Unique 32-bit identity of an OSPF router | Must be unique in the OSPF domain | Duplicate IDs can cause ignored Hellos, unstable or confusing LSDB/neighbor behavior |
+| Area ID | Area in which the interface participates | Yes, on the shared link | Neighbor does not progress beyond discovery; inspect interface Area on both ends |
+| Area type / Options | Normal, Stub, NSSA capability flags and permitted LSA behavior | Compatible Area-wide | Hello/options mismatch, adjacency rejection, or missing external/inter-area routes |
+| Address family | OSPFv2 IPv4 or OSPFv3 address-family context | Must be compatible | No expected neighbor or route even though another OSPF family is active |
+| Hello interval | How often Hello packets are sent | Yes, on a shared network | Neighbor is not accepted; Hello/dead mismatch indication or no stable adjacency |
+| Dead interval | How long without valid Hellos before declaring neighbor down | Yes, on a shared network | Neighbor repeatedly expires; dead timer mismatch or missed Hellos |
+| Authentication type / key / key ID | Validates OSPF packets | Authentication mode and credentials must be compatible; key-ID behavior is implementation-specific | Authentication errors, dropped Hellos, or no adjacency |
+| Network type | Defines OSPF behavior: broadcast, P2P, NBMA, P2MP | Must be behaviorally compatible | Unexpected DR/BDR election, 2-Way state, or no adjacency |
+| Subnet / mask | Identifies the shared IPv4 network on network types that check the mask | Normally same shared subnet/mask for broadcast/NBMA; P2P behavior differs | Hello rejected or neighbor absent due to network/mask mismatch |
+| Interface MTU | Maximum IP packet size supported by the interface | Must permit successful DBD exchange; exact equality is not a universal Hello requirement | Common cause of ExStart/Exchange stuck state |
+| Interface priority | DR/BDR election preference on broadcast/NBMA | No; it is an election input | Unexpected DR/BDR role; priority 0 means ineligible |
+| Interface cost | OSPF metric contributed by an interface | No; values influence path selection | Neighbor is Full but traffic follows an unexpected path |
+| Passive interface | Advertises eligible connected network without sending OSPF Hellos on that interface | Must reflect the intended topology | LAN prefix missing if not included; no neighbor if transit interface is passive |
+| Retransmit interval | Wait before retransmitting an unacknowledged LSA | Not generally required to match as a Hello parameter | Repeated LSA retransmissions can indicate loss, congestion or MTU/adjacency issues |
+| SPF / LSA throttling | Controls calculation and LSA origination pacing | Not a neighbor-forming parameter | Delayed convergence or repeated topology-change processing |
+| BFD | Faster failure detection independent of normal Hello timer | Must be configured compatibly on both peers | BFD session down can bring OSPF adjacency down even when interface remains up |
+| IP protocol 89 / multicast | Carries OSPF directly over IP and supports Hello discovery | Must be permitted by the underlay/security policy | No Hellos received; packet capture or counters show protocol/multicast filtering |
 
-### Useful Cisco IOS commands
+**Important distinctions**
+
+- Hello and Dead intervals must match on a shared network. Defaults are commonly 10/40 seconds on broadcast and point-to-point links, but NBMA defaults and platform behavior can differ.
+- Network type is not a text string that must be identical in every conceivable topology; the two ends must have compatible OSPF network behavior. For a normal Ethernet multi-access segment, use a consistent broadcast design. For a direct router-to-router link, point-to-point is often appropriate.
+- MTU mismatch is most visibly associated with neighbors stuck in ExStart or Exchange during DBD negotiation. Do not reflexively configure an MTU-ignore workaround; first confirm the real path MTU and encapsulation overhead.
+- DR/BDR priority is not expected to match. It is an election preference, not a neighbor compatibility parameter.
+- Cost is not expected to match between ends. It is a local metric input and can intentionally be asymmetric.
+- Router IDs must be unique, but they do not need to be in the same subnet as the OSPF interface.
+- A passive LAN interface should normally still contribute its connected prefix to OSPF when included in the process/Area, but it will not form neighbors on that interface.
+
+### 14.3 Neighbor state: symptom-to-cause map
+
+| Observed state | What has happened | What to investigate next |
+|---|---|---|
+| No neighbor / Down | No valid Hello relationship is visible | OSPF enabled on correct interface, link/VLAN, IP protocol 89, multicast, ACL/firewall, interface address, Area and passive setting |
+| Init | A Hello was received, but the local Router ID is not listed in the neighbor's Hello | One-way traffic, return path, multicast filtering, peer interface or control-plane filtering |
+| 2-Way | Bidirectional Hello exchange exists | Normal between DROTHER routers on broadcast networks; otherwise check DR/BDR and network-type expectations |
+| ExStart | Routers are negotiating DBD master/slave and initial sequence | MTU, duplicate Router ID, DBD negotiation, packet loss, unstable link |
+| Exchange | DBD summaries are being exchanged | MTU, DBD retransmissions/sequence, packet loss, CPU/control-plane load |
+| Loading | Missing LSAs are being requested | LSR/LSU delivery, missing or stale LSAs, retransmission queue, packet loss |
+| Full | LSDB synchronization is complete | If route is missing, inspect LSA scope/type, Area boundaries, filters, summarization, route preference and RIB/FIB |
+
+A Full adjacency proves database synchronization with that neighbor; it does **not** prove that every expected prefix is being originated, flooded, accepted into the routing table or forwarded correctly.
+
+### 14.4 Cross-vendor command map
+
+Use these commands to perform equivalent checks. Some command keywords and output fields vary by hardware family and software release.
+
+| Diagnostic task | Cisco IOS | Juniper Junos | RouterOS 6 | RouterOS 7 |
+|---|---|---|---|---|
+| OSPF process / router ID | `show ip ospf` | `show ospf overview` | `/routing ospf instance print detail` | `/routing ospf instance print detail` |
+| OSPF interface parameters | `show ip ospf interface` | `show ospf interface detail` | `/routing ospf interface print detail` | `/routing ospf interface print detail` |
+| Neighbor state | `show ip ospf neighbor detail` | `show ospf neighbor detail` | `/routing ospf neighbor print detail` | `/routing ospf neighbor print detail` |
+| LSDB / LSA | `show ip ospf database` | `show ospf database` | `/routing ospf lsa print detail` | `/routing ospf lsa print detail` |
+| OSPF routes | `show ip route ospf` | `show route protocol ospf` | `/ip route print where ospf` | `/routing route print where protocol=ospf` |
+| Interface state / counters | `show interfaces <interface>` | `show interfaces <interface> extensive` | `/interface print stats` | `/interface print stats` |
+| Routing protocol configuration | `show running-config | section router ospf` | `show configuration protocols ospf` | `/routing ospf export` | `/routing ospf export` |
+| Logs | `show logging` | `show log messages` | `/log print` | `/log print` |
+
+RouterOS route filters and print selectors can differ by release. If a filtered route command returns no result, inspect the full route table and confirm the route's protocol/flags instead of assuming OSPF has no route.
+
+### 14.5 Cisco IOS: focused diagnostic sequence
 
 ```text
+show ip interface brief
+show interfaces <interface>
 show ip ospf
-show ip ospf interface brief
-show ip ospf interface
+show ip ospf interface <interface>
 show ip ospf neighbor detail
 show ip ospf database
 show ip route ospf
 show ip protocols
+show access-lists
+show logging
 ```
 
-### Useful Juniper Junos commands
+Interpretation:
+- `show ip ospf interface`: confirm process, Area, network type, cost, timers, authentication, priority and interface state.
+- `show ip ospf neighbor detail`: confirm neighbor Router ID, state, dead timer and adjacency details.
+- `show ip ospf database`: confirm the expected Router/Network/Summary/External LSAs exist.
+- `show ip route ospf`: confirm OSPF routes are installed; compare administrative distance and competing routes if an expected prefix is absent.
+- `show interfaces`: inspect MTU, errors, drops and link transitions.
+
+### 14.6 Juniper Junos: focused diagnostic sequence
 
 ```text
+show interfaces terse
+show interfaces <interface> extensive
 show ospf overview
-show ospf interface
+show ospf interface detail
 show ospf neighbor detail
-show ospf database
+show ospf database extensive
 show route protocol ospf
-show log messages
+show configuration protocols ospf | display set
+show log messages | match OSPF
 ```
 
-### Useful MikroTik RouterOS 6 commands
+Interpretation:
+- `show ospf interface detail`: check Area, interface type, timers, state, DR/BDR and interface parameters.
+- `show ospf neighbor detail`: check neighbor state and adjacency progress.
+- `show ospf database extensive`: inspect LSA origin, type, sequence, age and contents.
+- `show route protocol ospf`: check routes learned through OSPF; use `show route <prefix> detail` to inspect route preference and next-hop resolution.
+- Junos uses candidate configuration and commit semantics. Validate changes with `commit check`; use a planned confirmed commit/rollback strategy where appropriate.
+
+### 14.7 MikroTik RouterOS 6: focused diagnostic sequence
 
 ```routeros
+/interface print detail
+/interface ethernet print stats
+/ip address print detail
+/ip firewall filter print
 /routing ospf instance print detail
 /routing ospf area print detail
 /routing ospf network print detail
 /routing ospf interface print detail
 /routing ospf neighbor print detail
-/ip route print where ospf
+/routing ospf lsa print detail
+/ip route print detail
+/log print where topics~"ospf"
 ```
 
-### Useful MikroTik RouterOS 7 commands
+Interpretation:
+- RouterOS 6 selects participating interfaces through `/routing ospf network` entries. Confirm the network statement covers the intended interface address and Area.
+- Inspect `/routing ospf interface print detail` for interface-specific network type, timers, cost, priority, authentication and passive behavior.
+- Inspect neighbor state and LSA output before changing the OSPF instance.
+- Check firewall input rules for IP protocol 89 and the required OSPF multicast traffic on the relevant interfaces.
+
+### 14.8 MikroTik RouterOS 7: focused diagnostic sequence
 
 ```routeros
+/interface print detail
+/interface ethernet print stats
+/ip address print detail
+/ip firewall filter print
 /routing ospf instance print detail
 /routing ospf area print detail
 /routing ospf interface-template print detail
 /routing ospf interface print detail
 /routing ospf neighbor print detail
-/routing route print where protocol=ospf
+/routing ospf lsa print detail
+/routing route print detail
+/log print where topics~"ospf"
 ```
 
-Command availability and output fields can vary by software release. Use the platform's command help and release documentation when a command is unavailable.
+Interpretation:
+- RouterOS 7 uses `/routing ospf interface-template` to select interfaces and apply Area/interface behavior. Confirm the correct instance and Area are referenced.
+- Check the dynamically created OSPF interface and neighbor state, not only the template.
+- Verify the OSPF route in the routing table and confirm it is active/selected. A learned route may exist but lose selection to a route with a better preference.
+- Review firewall input policy for IP protocol 89 and multicast handling.
+
+### 14.9 Common fault scenarios and practical isolation
+
+**Case A: No neighbor appears**
+
+1. Confirm both interfaces are operational and in the intended VLAN/L2 segment.
+2. Verify IP address/prefix and OSPF is enabled on the correct interface.
+3. Confirm the interface is not passive.
+4. Check Area ID, address family, authentication, Hello/Dead intervals and Area-type options.
+5. Check firewall/ACL and packet counters for IP protocol 89.
+6. On broadcast networks, verify multicast to 224.0.0.5 is not being blocked.
+
+**Case B: Neighbor stuck in Init**
+
+1. Confirm Hellos are received in both directions.
+2. Verify the peer's Hello lists the local Router ID.
+3. Inspect ACLs, multicast filtering, asymmetric L2 paths and control-plane policing.
+4. Check for duplicate Router IDs and unexpected interface selection.
+
+**Case C: Neighbor stuck in ExStart / Exchange**
+
+1. Compare interface MTU and actual encapsulation/path MTU.
+2. Inspect DBD retransmissions and interface packet drops.
+3. Check duplicate Router IDs.
+4. Confirm stable link and compatible network type.
+5. Do not apply an MTU-ignore option until the real MTU issue and its impact are understood.
+
+**Case D: Neighbor is Full, but a prefix is missing**
+
+1. Confirm the origin router has the prefix in its routing table and the correct interface is participating in OSPF.
+2. Confirm passive-interface behavior is intentional and the prefix is included.
+3. Inspect the LSDB on the origin router and downstream router.
+4. Identify the expected LSA type: Type 1/2 intra-area, Type 3 inter-area, Type 5 external or Type 7 NSSA external.
+5. Check ABR/ASBR role, Area type, summarization, route filters and redistribution policy.
+6. Check route preference/administrative distance, competing static/BGP routes and next-hop resolution.
+
+**Case E: Route exists, but traffic fails**
+
+1. Confirm the selected route and next hop in the RIB.
+2. Verify recursive next-hop resolution and the actual FIB/forwarding entry.
+3. Test each hop in both directions; check asymmetric routing.
+4. Inspect ACL/firewall, NAT, policy routing, VRF, MTU/fragmentation and return path.
+5. OSPF reachability does not automatically guarantee application reachability.
+
+**Case F: Adjacency flaps intermittently**
+
+1. Check physical errors, optic levels, interface resets and L2 events.
+2. Compare Hello/Dead timers and CPU/control-plane utilization.
+3. Inspect multicast loss, congestion, policing and firewall counters.
+4. Check BFD state if BFD is enabled.
+5. Review logs and timestamps across both peers; correlate the first event rather than only the final neighbor-down message.
+
+### 14.10 Packet-level verification
+
+OSPF runs directly over IP as protocol 89. It does not use TCP/UDP port 89.
+
+Common OSPFv2 multicast destinations:
+- `224.0.0.5`: All OSPF routers.
+- `224.0.0.6`: All DR routers.
+
+Common OSPFv3 multicast destinations:
+- `FF02::5`: All OSPFv3 routers.
+- `FF02::6`: All OSPFv3 DR routers.
+
+A packet capture can establish whether Hellos are sent, whether they arrive at the peer, and whether DBD/LSR/LSU/LSAck exchange progresses. Capture on both ends when possible. A Hello visible on one side but absent on the other points toward an L2, multicast, ACL or underlay issue; a Hello received but rejected points toward parameter compatibility or protocol validation.
+
+### 14.11 Change, validation and rollback checklist
+
+Before change:
+- Record both ends' interface, OSPF, neighbor and route outputs.
+- Save configuration and identify the exact affected adjacency/Area.
+- Confirm the maintenance scope, dependencies and rollback command/plan.
+- Change one parameter at a time; avoid simultaneous timer, network-type and MTU changes.
+
+After change:
+- Confirm neighbor reaches the expected state (normally Full, except expected DROTHER-to-DROTHER 2-Way).
+- Confirm LSDB synchronization and expected LSA presence.
+- Confirm route installation, next hop and forwarding path.
+- Test application reachability and failover/restoration.
+- Record the root cause, evidence, corrective action and software versions.
+
+**Never mark a command sequence as lab-tested or production-verified unless it has actually been executed on the stated platform and release.**
 
 ## 15. OSPF over GRE and GRE over IPsec
 
