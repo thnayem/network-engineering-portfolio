@@ -1,0 +1,528 @@
+# OSPF Fundamentals to Advanced Enterprise Routing
+
+**Technical reference | Multi-vendor configuration | Design | Verification | Troubleshooting**
+
+This guide explains OSPF from first principles through enterprise design and fault isolation. It is written as a platform-aware reference for Cisco IOS, Juniper Junos, MikroTik RouterOS 6 and MikroTik RouterOS 7.
+
+> **Scope and safety:** All addresses, interface names, router IDs and topologies in this document are illustrative lab values. This is not a production configuration or a substitute for checking the exact device model, software release and feature support. Do not paste examples into a live network without reviewing dependencies, route policy, authentication, filtering and rollback.
+
+## 1. OSPF at a glance
+
+Open Shortest Path First (OSPF) is an open-standard link-state Interior Gateway Protocol (IGP). Routers in an OSPF domain exchange link-state information, build a Link-State Database (LSDB), and independently run the Shortest Path First (SPF) algorithm to calculate routes.
+
+- OSPF runs directly over IP using **IP protocol 89**. It does not use TCP or UDP ports.
+- OSPFv2 is commonly used for IPv4. OSPFv3 was designed for IPv6 and has address-family extensions that can also support IPv4.
+- OSPF is classless and supports VLSM and CIDR.
+- OSPF uses a cost metric; lower total path cost is preferred.
+- OSPF supports hierarchical design using Areas, with Area 0 as the backbone.
+
+### Why enterprises use OSPF
+
+In a multi-site network, static routes can become difficult to maintain as links, branches and paths change. OSPF can learn topology changes dynamically, calculate alternate paths, support multi-vendor routing and reduce the need to maintain every remote prefix manually.
+
+OSPF is an IGP, generally used within an organization or autonomous system. BGP is commonly used for inter-domain routing, ISP edge policy and larger-scale routing-policy control. The protocols solve different problems and can coexist.
+
+## 2. How OSPF works
+
+A simplified sequence:
+
+1. Routers send Hello packets on OSPF-enabled interfaces.
+2. Compatible routers discover one another and form neighbor relationships.
+3. On links that require adjacency, routers synchronize database information.
+4. LSAs are flooded within their defined scope.
+5. Each router builds an LSDB for its Area.
+6. SPF calculates the shortest-path tree.
+7. Best OSPF routes are offered to the routing table, subject to route preference and other routing sources.
+
+### OSPF packet types
+
+| Type | Name | Purpose |
+|---|---|---|
+| 1 | Hello | Discover and maintain neighbors; support DR/BDR election |
+| 2 | Database Description (DBD) | Summarize LSDB contents during synchronization |
+| 3 | Link-State Request (LSR) | Request specific LSAs |
+| 4 | Link-State Update (LSU) | Carry LSAs |
+| 5 | Link-State Acknowledgment (LSAck) | Acknowledge reliable LSA flooding |
+
+### Neighbor states
+
+| State | Meaning |
+|---|---|
+| Down | No Hello has been received from the neighbor |
+| Init | A Hello has been received, but it does not list this router's Router ID |
+| 2-Way | Bidirectional Hello communication is confirmed |
+| ExStart | Master/slave relationship and initial database exchange are negotiated |
+| Exchange | DBD packets are exchanged |
+| Loading | Missing or newer LSAs are requested and received |
+| Full | Neighbor databases are synchronized |
+
+On broadcast networks, two DROTHER routers can remain in **2-Way** with each other. This is normal; they generally form full adjacency with the DR and BDR, not with every other DROTHER.
+
+### Router ID
+
+The Router ID is a 32-bit identifier written in IPv4-address format. It identifies an OSPF router; it does not have to be a reachable interface address. Configure a unique, stable Router ID where possible. Duplicate Router IDs can cause confusing adjacency and LSDB behavior.
+
+## 3. Areas and OSPF router roles
+
+OSPF divides a large routing domain into Areas to limit LSA flooding and SPF scope. **Area 0** is the backbone. Normal non-backbone Areas should connect to Area 0, directly or through a valid virtual-link design.
+
+| Role | Meaning |
+|---|---|
+| Internal Router | All OSPF interfaces belong to the same Area |
+| Backbone Router | Has at least one interface in Area 0 |
+| ABR | Connects multiple Areas and maintains Area-specific LSDBs |
+| ASBR | Redistributes routes from another source into OSPF |
+
+An ABR summarizes inter-area reachability using Type 3 LSAs. An ASBR introduces external routes into OSPF, commonly represented by Type 5 LSAs or Type 7 LSAs inside an NSSA.
+
+## 4. DR and BDR election
+
+On broadcast and NBMA network types, OSPF elects a Designated Router (DR) and Backup Designated Router (BDR) to reduce the number of adjacencies and organize LSA exchange.
+
+Election order:
+1. Highest eligible interface priority wins. The common default is 1; verify platform defaults.
+2. If priorities tie, the highest Router ID wins.
+3. The next eligible router becomes BDR.
+4. Priority 0 makes an interface ineligible for DR/BDR election.
+
+The election is non-preemptive: a router joining later with a higher priority does not automatically replace an existing DR. If the DR fails, the BDR normally takes over and a new BDR is elected. An OSPF process/interface reset or another event that restarts the election can also lead to a new election. Plan any reset carefully because it can interrupt adjacencies.
+
+Cisco example:
+
+```text
+interface GigabitEthernet0/0
+ ip ospf priority 100
+```
+
+DROTHER-to-DROTHER 2-Way state on a broadcast segment is expected and is not, by itself, a fault.
+
+## 5. LSA types: what information is carried?
+
+| Type | Name | High-level purpose |
+|---|---|---|
+| 1 | Router LSA | Describes a router's links within its Area |
+| 2 | Network LSA | Describes routers attached to a multi-access segment; originated by the DR |
+| 3 | Summary LSA | Advertises inter-area network reachability, originated by an ABR |
+| 4 | ASBR Summary LSA | Describes how to reach an ASBR in another Area |
+| 5 | AS External LSA | Advertises external routes throughout eligible areas |
+| 6 | Group Membership LSA | MOSPF-related; not used in ordinary OSPF deployments |
+| 7 | NSSA External LSA | Carries external routes originated inside an NSSA; may be translated to Type 5 by an ABR |
+
+**Type 3 vs Type 4 example**
+
+Suppose Area 10 contains network 192.168.20.0/24 and Area 20 needs to learn reachability to that network through Area 0. An ABR advertises inter-area network reachability using a Type 3 LSA.
+
+Separately, suppose an ASBR is located in Area 10 and redistributes external routes. An Area 20 router may need reachability information toward that ASBR. The ABR uses a Type 4 LSA to describe how to reach the ASBR. Type 3 is about inter-area network reachability; Type 4 is about reachability to an ASBR.
+
+## 6. OSPF Area types: Normal, Stub, NSSA and variants
+
+Area types control which LSA types are allowed or originated. Exact configuration syntax and some behaviors vary by vendor and release. All routers in an Area must have compatible Area-type settings.
+
+### Normal Area
+Supports ordinary intra-area and inter-area routing and can receive external Type 5 LSAs.
+
+### Stub Area
+A Stub Area does not receive Type 5 external LSAs. The ABR normally injects a default route so routers inside the Stub Area can reach destinations outside it. Stub Areas cannot contain an ASBR that redistributes external routes into that Area.
+
+**Use case:** A branch has a simple path toward the corporate core and does not need the full external routing table.
+
+### Totally Stubby Area
+A vendor extension that suppresses more inter-area summary information, typically leaving a default route as the principal path out of the Area. Totally Stubby Area configuration differs by vendor; for example, Cisco uses the `no-summary` keyword on the ABR-side Area configuration. Do not assume every vendor implements the exact same behavior or terminology.
+
+### NSSA (Not-So-Stubby Area)
+An NSSA combines Stub-like external-LSA restrictions with the ability to introduce external routes locally.
+
+- External routes redistributed by an ASBR inside the NSSA are represented as Type 7 LSAs.
+- An NSSA ABR can translate eligible Type 7 LSAs into Type 5 LSAs for the rest of the OSPF domain.
+- Type 5 LSAs from outside are not flooded into the NSSA.
+- Default-route behavior and Type 7 translation controls should be checked against the platform implementation.
+
+**Use case:** A branch or regional site should not receive all external LSAs, but a local router still needs to redistribute a limited external route into OSPF.
+
+### Totally NSSA
+A vendor-specific extension of NSSA behavior that also suppresses inter-area summaries and typically uses a default route for destinations outside the Area. Cisco commonly uses `no-summary` with NSSA configuration. Validate exact behavior and syntax on the target platform.
+
+### Quick comparison
+
+| Area type | Type 5 from outside | Local external redistribution | Inter-area summaries |
+|---|---|---|---|
+| Normal | Allowed | Allowed | Allowed |
+| Stub | Blocked | Not supported as an Area ASBR | Allowed |
+| Totally Stubby | Blocked | Not supported | Generally suppressed; default route used |
+| NSSA | Blocked | Type 7 | Allowed |
+| Totally NSSA | Blocked | Type 7 | Generally suppressed; default-route behavior |
+
+## 7. OSPF Virtual Link
+
+A virtual link is a logical OSPF connection used to connect a partitioned backbone through a transit Area. It can also connect an Area that is not directly attached to Area 0 to the backbone, when the design meets OSPF requirements.
+
+Key conditions:
+- The virtual link is configured between two ABRs.
+- Both ABRs must have OSPF reachability through the same transit Area.
+- The transit Area cannot be a Stub Area.
+- The transit Area must have a working route between the ABRs.
+- The virtual link logically extends Area 0; it is not a generic IP tunnel.
+
+Use virtual links sparingly. They can help restore backbone continuity during migration or repair, but a clean topology with direct Area 0 connectivity is usually easier to operate.
+
+## 8. OSPF cost and path selection
+
+OSPF selects the path with the lowest cumulative cost. Cost is often derived from reference bandwidth divided by interface bandwidth, but the exact default and calculation are platform-specific.
+
+### Cisco reference-bandwidth gotcha
+
+Cisco IOS commonly uses a 100 Mbps default reference bandwidth. With that default, fast interfaces such as 100 Mbps, 1 Gbps and 10 Gbps can all end up with cost 1. This can make links with very different capacities appear equal from OSPF's perspective.
+
+Example adjustment:
+
+```text
+router ospf 1
+ auto-cost reference-bandwidth 100000
+```
+
+This sets the reference bandwidth to 100,000 Mbps (100 Gbps). Under the common Cisco calculation, 1 Gbps then has cost 100 and 10 Gbps cost 10. Apply a consistent reference bandwidth across the OSPF domain. This is Cisco-specific behavior; Juniper and MikroTik defaults and configuration methods differ.
+
+Manual Cisco interface cost:
+
+```text
+interface GigabitEthernet0/0
+ ip ospf cost 50
+```
+
+### ECMP
+
+When multiple paths have the same OSPF cost, a router may install multiple equal-cost routes (ECMP), subject to platform limits and configuration. Verify the actual forwarding behavior and hashing method on the device.
+
+## 9. OSPF network types
+
+| Network type | Typical environment | DR/BDR |
+|---|---|---|
+| Broadcast | Ethernet multi-access | Yes |
+| Point-to-Point | Direct router-to-router link | No |
+| NBMA | Non-broadcast multi-access networks | Usually yes; platform-specific neighbor handling |
+| Point-to-Multipoint | Hub-and-spoke or emulated multi-point links | No |
+
+Both ends of a link must use compatible OSPF network types and timers. A mismatch can prevent adjacency or create unexpected behavior. Do not choose a network type solely to make a neighbor come up; confirm the actual Layer 2/Layer 3 topology.
+
+## 10. OSPFv2 and OSPFv3
+
+| Topic | OSPFv2 | OSPFv3 |
+|---|---|---|
+| Original address-family focus | IPv4 | IPv6 |
+| IP protocol | 89 | 89 |
+| Router ID | 32-bit | 32-bit |
+| Neighbor discovery | IPv4 multicast | IPv6 link-local multicast |
+| Common multicast groups | 224.0.0.5 and 224.0.0.6 | FF02::5 and FF02::6 |
+| Address-family support | IPv4 | IPv6; extensions also support IPv4 AF |
+
+OSPFv3 uses IPv6 link-local addresses for neighbor communication on a link. The Router ID remains a 32-bit value written in dotted-decimal format. OSPFv3 separates topology information from addressing details in its LSA design and supports multiple instances on a link through Instance ID.
+
+Multicast:
+- `224.0.0.5`: All OSPF routers.
+- `224.0.0.6`: OSPF DRs and BDRs.
+- `FF02::5`: All OSPFv3 routers.
+- `FF02::6`: OSPFv3 DRs and BDRs.
+
+OSPFv3 authentication and security options differ from OSPFv2 and depend on implementation and extensions. Verify the supported mechanism and release documentation rather than assuming a single universal command.
+
+## 11. Route redistribution, default routes and summarization
+
+Redistribution imports routes from another routing source into OSPF. Common sources include connected, static, BGP and another IGP.
+
+Design safeguards:
+- Redistribute only the required prefixes.
+- Use prefix filters or route policies.
+- Set and document metric and external route type (E1/E2) intentionally.
+- Avoid uncontrolled mutual redistribution between protocols.
+- Prevent routing loops with tags, policy and clear ownership.
+- Verify the resulting external LSAs and installed routes.
+
+An ASBR may originate a default route into OSPF when the platform and configuration permit it. Cisco IOS example:
+
+```text
+router ospf 1
+ default-information originate
+```
+
+This example normally requires a default route in the routing table unless the platform-specific `always` option is used. Understand the operational impact before advertising a default.
+
+ABR summarization can reduce inter-area routing information. ASBR external summarization is separate and platform-dependent. Summarize only when the address plan supports it and the summary will not hide a real reachability failure.
+
+## 12. Authentication and operational security
+
+Use the authentication method supported by the platform and release, and configure compatible settings on all neighbors on the link. Protect management access, restrict routing protocol exposure to trusted links, and use control-plane protection where supported.
+
+Do not publish:
+- Real production router IDs if they reveal internal addressing plans.
+- Public or private management IPs, customer prefixes or provider details.
+- Authentication keys, passwords, shared secrets or raw device backups.
+- Unredacted topology diagrams or screenshots.
+
+## 13. Multi-vendor configuration examples
+
+These examples use a simple lab:
+
+- Router ID: `1.1.1.1`
+- Router-to-router link: `10.10.10.0/30`
+- Local LAN: `192.168.10.0/24`
+- Backbone Area: `0`
+- Router link: point-to-point
+- LAN interface: passive
+
+Use the actual interface names and IP addresses in your lab. These are illustrative snippets; verify syntax and feature support for the exact release.
+
+### Cisco IOS
+
+```text
+interface GigabitEthernet0/0
+ description ROUTER-TO-ROUTER
+ ip address 10.10.10.1 255.255.255.252
+ ip ospf 1 area 0
+ ip ospf network point-to-point
+
+interface GigabitEthernet0/1
+ description LOCAL-LAN
+ ip address 192.168.10.1 255.255.255.0
+
+router ospf 1
+ router-id 1.1.1.1
+ passive-interface GigabitEthernet0/1
+```
+
+Alternative network-statement style:
+
+```text
+router ospf 1
+ router-id 1.1.1.1
+ network 10.10.10.0 0.0.0.3 area 0
+ network 192.168.10.0 0.0.0.255 area 0
+ passive-interface GigabitEthernet0/1
+```
+
+The Cisco `network` command does not directly advertise a prefix as a standalone route statement. It matches interface IP addresses against the wildcard range, enables OSPF on matching interfaces and assigns those interfaces to the specified Area. The connected network on the matched interface can then be advertised according to OSPF rules and any applicable filtering.
+
+A wildcard mask is the inverse of a subnet mask:
+- /30 subnet mask 255.255.255.252 → wildcard 0.0.0.3
+- /24 subnet mask 255.255.255.0 → wildcard 0.0.0.255
+
+A LAN-facing interface is commonly passive: its connected prefix can be advertised, but OSPF Hellos are not sent out that interface.
+
+### Juniper Junos
+
+Illustrative configuration using a point-to-point router link and passive LAN interface:
+
+```text
+set interfaces ge-0/0/0 unit 0 family inet address 10.10.10.2/30
+set interfaces ge-0/0/1 unit 0 family inet address 192.168.10.1/24
+
+set routing-options router-id 1.1.1.2
+set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p
+set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 passive
+```
+
+Junos configuration hierarchy and interface naming vary by platform. Review candidate configuration, commit checks and rollback behavior before applying changes.
+
+### MikroTik RouterOS 6
+
+```routeros
+# Set the default OSPF instance Router ID
+/routing ospf instance
+set [find default=yes] router-id=1.1.1.3
+
+# Enable OSPF for the router link and local LAN
+/routing ospf network
+add network=10.10.10.0/30 area=backbone
+add network=192.168.10.0/24 area=backbone
+
+# Set interface-specific behavior
+/routing ospf interface
+add interface=ether1 network-type=point-to-point
+add interface=bridge-lan passive=yes
+```
+
+RouterOS 6 uses the OSPF `network` menu to select networks and the OSPF `interface` menu for interface-specific settings. Confirm that the selected networks match the intended interfaces and that the Area exists. The exact configuration may need adjustment for an existing instance or non-default Area naming.
+
+### MikroTik RouterOS 7
+
+```routeros
+/routing ospf instance
+add name=ospf-v2 version=2 router-id=1.1.1.4
+
+/routing ospf area
+add name=backbone instance=ospf-v2 area-id=0.0.0.0
+
+/routing ospf interface-template
+add interfaces=ether1 area=backbone type=ptp
+add interfaces=bridge-lan area=backbone passive
+```
+
+RouterOS 7 uses interface templates. Here, `ether1` is the point-to-point router link and `bridge-lan` is passive. RouterOS 6 and 7 are not syntax-compatible. Verify the installed RouterOS release and current OSPF instance/area configuration before adapting the example.
+
+### Multi-vendor interoperability checklist
+
+- Same Area ID on the link.
+- Compatible network type.
+- Matching Hello and Dead intervals.
+- Matching authentication configuration.
+- Compatible MTU and ability to complete database exchange.
+- Unique Router IDs.
+- Compatible stub/NSSA Area settings.
+- Compatible address family and interface addressing.
+- No ACL/firewall rule unintentionally blocking IP protocol 89 or required multicast.
+
+## 14. Verification and troubleshooting workflow
+
+Troubleshoot from the lower layers upward. Do not start by changing OSPF timers or resetting the process without evidence.
+
+### Step 1: Physical and interface state
+- Is the interface up/up?
+- Are speed, duplex, optics, errors and drops healthy?
+- Is the expected VLAN or bridge membership present?
+- Is the correct IP address and mask configured?
+
+### Step 2: IP reachability
+- Can the neighbor's interface address be reached where the network type requires it?
+- Are routes to the peer correct?
+- Are ACLs or firewalls permitting IP protocol 89?
+- Is multicast forwarding/filtering appropriate for the segment?
+
+### Step 3: OSPF parameters
+Compare both ends:
+- Area ID and Area type.
+- Network type.
+- Hello/Dead timers.
+- Authentication.
+- Stub flags and NSSA options.
+- MTU and interface state.
+- Router ID uniqueness.
+
+### Step 4: Neighbor state clues
+
+| State / symptom | Common areas to investigate |
+|---|---|
+| Down | Link, addressing, OSPF enabled, protocol 89, multicast, interface/network match |
+| Init | One-way Hello reception, return path, multicast or filtering |
+| 2-Way | May be normal between DROTHERs; otherwise inspect network type and election expectations |
+| ExStart / Exchange | MTU mismatch, duplicate Router ID, DBD negotiation, unstable link |
+| Loading | LSA requests/retransmissions, packet loss, database synchronization |
+| Full but no route | Area design, LSA scope, route filtering, summarization, route preference, RIB/FIB |
+
+### Useful Cisco IOS commands
+
+```text
+show ip ospf
+show ip ospf interface brief
+show ip ospf interface
+show ip ospf neighbor detail
+show ip ospf database
+show ip route ospf
+show ip protocols
+```
+
+### Useful Juniper Junos commands
+
+```text
+show ospf overview
+show ospf interface
+show ospf neighbor detail
+show ospf database
+show route protocol ospf
+show log messages
+```
+
+### Useful MikroTik RouterOS 6 commands
+
+```routeros
+/routing ospf instance print detail
+/routing ospf area print detail
+/routing ospf network print detail
+/routing ospf interface print detail
+/routing ospf neighbor print detail
+/ip route print where ospf
+```
+
+### Useful MikroTik RouterOS 7 commands
+
+```routeros
+/routing ospf instance print detail
+/routing ospf area print detail
+/routing ospf interface-template print detail
+/routing ospf interface print detail
+/routing ospf neighbor print detail
+/routing route print where protocol=ospf
+```
+
+Command availability and output fields can vary by software release. Use the platform's command help and release documentation when a command is unavailable.
+
+## 15. OSPF over GRE and GRE over IPsec
+
+OSPF can form neighbors across a GRE tunnel when the tunnel provides IP connectivity and the OSPF interface/network-type, timers and MTU are compatible.
+
+For GRE over IPsec:
+1. Establish and verify the underlay IP reachability between tunnel endpoints.
+2. Confirm GRE tunnel source, destination and tunnel addressing.
+3. Confirm IPsec protects the GRE traffic as intended.
+4. Verify tunnel MTU and MSS implications.
+5. Enable OSPF on the tunnel interface using a suitable network type.
+6. Confirm neighbor state, LSDB exchange and route installation.
+7. Test failover and restoration, not only initial adjacency.
+
+Do not expose real tunnel endpoints, peer identifiers, keys, crypto policies or production prefixes in public examples. GRE and IPsec syntax differs significantly by vendor and platform; create platform-specific lab pages rather than mixing commands into a generic snippet.
+
+## 16. Design and change-management considerations
+
+- Keep Area 0 contiguous and design Area boundaries intentionally.
+- Use Stub/NSSA only when the routing requirements fit their LSA restrictions.
+- Avoid unnecessary virtual links; treat them as a constrained design mechanism.
+- Use summarization only when address allocation supports safe aggregation.
+- Control redistribution with explicit route policy and prefix filters.
+- Standardize reference bandwidth and document metric policy.
+- Use stable unique Router IDs.
+- Monitor neighbor changes, route churn, CPU, interface errors and convergence.
+- Before a change: capture a baseline, back up configuration, document scope and dependencies, prepare rollback, obtain an approved window and define post-change validation.
+- After a change: verify neighbors, LSDB, routing table, forwarding path and application reachability.
+
+## 17. Static routing, OSPF and BGP: choosing the tool
+
+| Protocol / method | Typical role | Strength |
+|---|---|---|
+| Static routing | Small or tightly controlled paths | Predictable and simple |
+| OSPF | Internal enterprise routing | Dynamic topology learning and fast path recalculation |
+| BGP | Inter-domain and policy-driven routing | Scalable policy control and path selection |
+
+The choice depends on topology, scale, operational capability, convergence requirements and routing-policy needs. A network may use all three.
+
+## 18. Lab learning checklist
+
+- Build a two-router point-to-point OSPFv2 adjacency.
+- Add a passive LAN and confirm its prefix is advertised.
+- Observe Hello, DBD, LSR, LSU and LSAck behavior.
+- Build a three-router broadcast segment and identify DR, BDR and DROTHER states.
+- Create two Areas connected through Area 0.
+- Compare Normal, Stub, Totally Stubby, NSSA and Totally NSSA behavior.
+- Observe Type 3, Type 4, Type 5 and Type 7 LSAs in the LSDB.
+- Test a virtual link in an isolated lab.
+- Change cost and verify path selection and ECMP.
+- Configure OSPFv3 for IPv6 and verify link-local neighbor formation.
+- Redistribute a controlled lab prefix and filter it.
+- Intentionally introduce a network-type, timer or MTU mismatch and document the symptoms.
+- Test OSPF across GRE and GRE over IPsec in a lab.
+
+## 19. Documentation standard
+
+Every published lab or troubleshooting note should include:
+- Objective and topology.
+- Platform, model and exact software release.
+- Addressing plan and sanitized interface names.
+- Prerequisites and assumptions.
+- Configuration steps.
+- Verification commands and expected observations.
+- Failure scenario, symptoms and root cause.
+- Corrective action and rollback.
+- Test status: planned, lab-tested or production-verified.
+
+Do not label an example as tested unless it was actually run on the stated platform and release.
+
+---
+
+**Engineering principle:** A good Network Engineer does not just configure routing. They understand why a route exists, how it was learned, which LSAs support it, and what happens when the path fails.
