@@ -838,6 +838,10 @@ The choice depends on topology, scale, operational capability, convergence requi
 - Redistribute a controlled lab prefix and filter it.
 - Intentionally introduce a network-type, timer or MTU mismatch and document the symptoms.
 - Test OSPF across GRE and GRE over IPsec in a lab.
+- Intentionally configure an incorrect GRE point-to-point tunnel IP/prefix and document OSPF symptoms.
+- Test NAT exemption and an intentionally broad NAT rule between tunnel endpoints; verify GRE/IPsec and overlay traffic behavior.
+- Test the case where GRE and OSPF are Up/Full but IPsec data counters, routes, return path, firewall or MTU prevent application traffic.
+- Practice a safe rollback for a route/NAT change that could remove remote management access.
 
 ## 19. Documentation standard
 
