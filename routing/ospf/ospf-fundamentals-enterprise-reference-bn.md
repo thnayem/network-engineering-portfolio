@@ -932,3 +932,435 @@ OSPF Troubleshooting মানে শুধু Neighbor Full করানো ন
 - [Huawei Documentation](https://support.huawei.com/)
 
 > **Documentation Note:** Command ও Feature Support Platform, Model এবং Software Release অনুযায়ী পরিবর্তিত হতে পারে। কোনো উদাহরণ Lab-tested বা Production-verified বলা যাবে না, যতক্ষণ না সেটি নির্দিষ্ট Platform ও Release-এ বাস্তবে পরীক্ষা করা হয়েছে।
+
+
+---
+
+# Appendix A — Vendor-wise Command Output ও বাংলা ব্যাখ্যা
+
+এই Appendix-এ Cisco IOS, Juniper Junos, MikroTik RouterOS 6/7 এবং Huawei VRP-এর গুরুত্বপূর্ণ NOC Command-এর পাশে Sample Output ও তার ব্যাখ্যা দেওয়া হয়েছে।
+
+> **Sample Output সম্পর্কে:** নিচের Output-গুলো Representative Lab Sample; নির্দিষ্ট Physical Device থেকে Capture করা নয়। Model, Software Release, Interface Name, Configuration ও Platform অনুযায়ী Field/Formatting ভিন্ন হতে পারে। নিজের Device-এ Command চালিয়ে পাওয়া Output-ই চূড়ান্ত Evidence হিসেবে ব্যবহার করবেন।
+
+## A1. Cisco IOS
+
+### Neighbor যাচাই
+
+Command:
+
+```text
+show ip ospf neighbor
+```
+
+Sample:
+
+```text
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           0   FULL/-          00:00:34    10.10.10.2      GigabitEthernet0/0
+```
+
+ব্যাখ্যা:
+
+- `Neighbor ID 2.2.2.2`: পাশের Router-এর OSPF Router ID।
+- `FULL/-`: Database Synchronization সম্পন্ন। Point-to-Point Link-এ DR/BDR Role নেই।
+- `Dead Time`: এই সময়ের মধ্যে Hello না এলে Neighbor Down হতে পারে।
+- `Address`: Neighbor-এর Interface IP।
+- `Interface`: Local Interface, যেটি দিয়ে Neighbor পাওয়া যাচ্ছে।
+
+Neighbor না দেখালে Interface, IP/Subnet, OSPF Enable, Area, Hello/Dead Timer, Authentication এবং ACL/Firewall-এ IP Protocol 89 Block হচ্ছে কি না পরীক্ষা করুন।
+
+### OSPF Route যাচাই
+
+Command:
+
+```text
+show ip route ospf
+```
+
+Sample:
+
+```text
+O    192.168.20.0/24 [110/2] via 10.10.10.2, 00:02:14, GigabitEthernet0/0
+```
+
+ব্যাখ্যা:
+
+- `O`: Intra-area OSPF Route।
+- `192.168.20.0/24`: শেখা Destination Prefix।
+- `110`: Cisco IOS-এ OSPF-এর Administrative Distance।
+- `2`: OSPF Metric/Cost।
+- `via 10.10.10.2`: Next Hop।
+- শেষের অংশে Egress Interface দেখা যায়।
+
+Route না থাকলে `show ip ospf database` দিয়ে LSA আছে কি না দেখুন। LSDB-তে Prefix থাকলেও Routing Table-এ না এলে Route Preference, Filtering, Area Type ও Next-Hop Reachability পরীক্ষা করুন।
+
+### LSDB যাচাই
+
+Command:
+
+```text
+show ip ospf database
+```
+
+Sample:
+
+```text
+            OSPF Router with ID (1.1.1.1)
+
+                Router Link States (Area 0)
+
+Link ID         ADV Router      Age   Seq#       Checksum
+1.1.1.1         1.1.1.1         420   0x80000005 0x1234
+2.2.2.2         2.2.2.2         395   0x80000004 0x5678
+
+                Net Link States (Area 0)
+
+Link ID         ADV Router      Age   Seq#       Checksum
+10.10.10.1      1.1.1.1         395   0x80000002 0x9ABC
+```
+
+ব্যাখ্যা:
+
+- Router Link States হলো Type 1 Router LSA।
+- Net Link States হলো Type 2 Network LSA।
+- `ADV Router` হলো LSA Originator।
+- `Age` সময়ের সঙ্গে বাড়ে; LSA Refresh/Update হলে পরিবর্তিত হয়।
+- Sequence Number LSA Version শনাক্ত করতে সাহায্য করে।
+
+## A2. Juniper Junos
+
+### Neighbor যাচাই
+
+Command:
+
+```text
+show ospf neighbor
+```
+
+Sample:
+
+```text
+Address          Interface              State     ID
+10.10.10.1       ge-0/0/0.0             Full      1.1.1.1
+```
+
+ব্যাখ্যা:
+
+- `Address`: Neighbor-এর Interface Address।
+- `Interface`: Local OSPF Interface।
+- `State Full`: Adjacency Database Synchronization সম্পন্ন।
+- `ID`: Neighbor Router ID।
+
+Full না হলে `show ospf interface` দিয়ে Area, Interface State ও Timer দেখুন এবং দুই প্রান্তের Configuration তুলনা করুন।
+
+### OSPF Route যাচাই
+
+Command:
+
+```text
+show route protocol ospf
+```
+
+Sample:
+
+```text
+192.168.20.0/24  *[OSPF/10] 00:03:12, metric 2
+                    > to 10.10.10.1 via ge-0/0/0.0
+```
+
+ব্যাখ্যা:
+
+- `OSPF/10`: Route Protocol OSPF এবং Junos Preference 10।
+- `metric 2`: OSPF Cost।
+- `*`: Active Route।
+- `>`: নির্বাচিত Next Hop নির্দেশ করে।
+- `via`: Egress Interface।
+
+Junos-এ Preference ও OSPF Metric এক জিনিস নয়। Preference Route Source নির্বাচন করে; Metric OSPF Path Cost।
+
+### OSPF Database যাচাই
+
+Command:
+
+```text
+show ospf database
+```
+
+Sample:
+
+```text
+Area 0.0.0.0:
+  Type       ID          Adv Rtr     Seq         Age
+  Router     1.1.1.1     1.1.1.1     0x80000005  420
+  Router     2.2.2.2     2.2.2.2     0x80000004  395
+```
+
+ব্যাখ্যা:
+
+- `Area 0.0.0.0`: Backbone Area।
+- `Type Router`: Type 1 Router LSA।
+- `ID`: LSA Identifier।
+- `Adv Rtr`: LSA Originator।
+- `Seq`: LSA Sequence Number।
+- `Age`: LSA Age।
+
+## A3. MikroTik RouterOS 6
+
+### Neighbor যাচাই
+
+Command:
+
+```routeros
+/routing ospf neighbor print detail
+```
+
+Sample:
+
+```text
+0 instance=default router-id=2.2.2.2 address=10.10.10.2
+  interface=ether1 state=Full
+```
+
+ব্যাখ্যা:
+
+- `router-id`: Neighbor-এর OSPF Router ID।
+- `address`: Neighbor Interface Address।
+- `interface`: Local Interface।
+- `state=Full`: Database Synchronization সম্পন্ন।
+
+Neighbor না থাকলে `/routing ospf interface print detail` এবং `/routing ospf network print` দিয়ে Interface ও Network Selection যাচাই করুন।
+
+### OSPF Route যাচাই
+
+Command:
+
+```routeros
+/ip route print where ospf
+```
+
+Sample:
+
+```text
+DAo  dst-address=192.168.20.0/24 gateway=10.10.10.2
+    distance=110 scope=20 target-scope=10
+```
+
+ব্যাখ্যা:
+
+- `DAo`: Dynamic, Active এবং OSPF Route Flag।
+- `dst-address`: Destination Prefix।
+- `gateway`: Next Hop।
+- `distance`: Route Distance; RouterOS 6-এ OSPF-এর Default Distance সাধারণত 110।
+
+### Interface ও LSA যাচাই
+
+Command:
+
+```routeros
+/routing ospf interface print detail
+/routing ospf lsa print
+```
+
+Sample Interface Output:
+
+```text
+0 interface=ether1 cost=10 network-type=point-to-point
+  hello-interval=10s dead-interval=40s
+```
+
+Sample LSA Output:
+
+```text
+area=backbone type=router id=1.1.1.1
+age=00:02:10 sequence-number=0x80000005
+```
+
+ব্যাখ্যা:
+
+- Interface Output-এ Cost, Network Type এবং Timer দেখুন।
+- LSA Output-এ Area, LSA Type, Advertising Router, Age ও Sequence Number যাচাই করুন।
+- RouterOS 6-এর Menu ও Field RouterOS 7-এর থেকে আলাদা।
+
+## A4. MikroTik RouterOS 7
+
+### Neighbor যাচাই
+
+Command:
+
+```routeros
+/routing ospf neighbor print detail
+```
+
+Sample:
+
+```text
+instance=ospf-v2 router-id=2.2.2.2
+  address=10.10.10.2 interface=ether1
+  state=Full
+```
+
+ব্যাখ্যা:
+
+- Neighbor Router ID ও Address মিলিয়ে সঠিক Router শনাক্ত করুন।
+- `state=Full` মানে Adjacency Database Synchronize হয়েছে।
+- Interface Name দেখে কোন Link দিয়ে Neighbor তৈরি হয়েছে বুঝুন।
+
+### OSPF Route যাচাই
+
+Command:
+
+```routeros
+/routing/route/print where protocol=ospf
+```
+
+Sample:
+
+```text
+DAo  dst-address=192.168.20.0/24
+    gateway=10.10.10.2%ether1
+    distance=110
+```
+
+ব্যাখ্যা:
+
+- `DAo`: Dynamic, Active OSPF Route।
+- `dst-address`: Destination Prefix।
+- `gateway`: Next Hop ও Interface।
+- `distance`: Route Selection-এর Administrative Distance।
+
+RouterOS 7-এ Routing Table ও Routing Rule থাকলে Route কোন Table-এ Install হয়েছে তাও যাচাই করুন।
+
+### Interface Template ও LSDB যাচাই
+
+Command:
+
+```routeros
+/routing ospf interface-template print detail
+/routing ospf lsa print detail
+```
+
+Sample Template Output:
+
+```text
+0 area=backbone interfaces=ether1 type=ptp
+  cost=10
+1 area=backbone interfaces=bridge-lan passive
+```
+
+ব্যাখ্যা:
+
+- `interfaces=ether1`: কোন Interface Template-এর আওতায়।
+- `type=ptp`: Point-to-Point Network Type।
+- `cost=10`: OSPF Interface Cost।
+- `passive`: LAN Prefix Advertise হতে পারে, কিন্তু ওই Interface দিয়ে OSPF Hello পাঠানো হবে না।
+
+RouterOS 7-এর OSPF Configuration Template-ভিত্তিক; RouterOS 6-এর `/routing ospf network` Syntax এখানে ব্যবহার করবেন না।
+
+## A5. Huawei VRP
+
+### Neighbor যাচাই
+
+Command:
+
+```text
+display ospf peer
+```
+
+Sample:
+
+```text
+OSPF Process 1 with Router ID 1.1.1.5
+Peer Statistic Information
+
+Area 0.0.0.0 interface 10.10.10.2(GigabitEthernet0/0/0)
+Neighbor ID: 2.2.2.2
+State: Full
+```
+
+ব্যাখ্যা:
+
+- `OSPF Process 1`: OSPF Process ID।
+- `Area 0.0.0.0`: Neighbor কোন Area-তে।
+- `Neighbor ID`: Neighbor Router ID।
+- `State: Full`: Adjacency সম্পন্ন।
+
+### OSPF Route যাচাই
+
+Command:
+
+```text
+display ip routing-table protocol ospf
+```
+
+Sample:
+
+```text
+Destination/Mask    Proto  Pre  Cost  NextHop       Interface
+192.168.20.0/24     OSPF   10   2     10.10.10.2    GE0/0/0
+```
+
+ব্যাখ্যা:
+
+- `Proto OSPF`: Route OSPF থেকে এসেছে।
+- `Pre 10`: Huawei VRP-এর Route Preference; এটি OSPF Cost নয়।
+- `Cost 2`: OSPF Metric।
+- `NextHop`: পরবর্তী Router।
+- `Interface`: Egress Interface।
+
+### OSPF LSDB যাচাই
+
+Command:
+
+```text
+display ospf lsdb
+```
+
+Sample:
+
+```text
+          OSPF Process 1 with Router ID 1.1.1.5
+                  Link State Database
+
+Area: 0.0.0.0
+Type       LinkState ID    AdvRouter    Age
+Router     1.1.1.5         1.1.1.5      420
+Router     2.2.2.2         2.2.2.2      395
+```
+
+ব্যাখ্যা:
+
+- `Area`: LSA কোন Area-এর।
+- `Type Router`: Type 1 Router LSA।
+- `LinkState ID`: LSA Identifier।
+- `AdvRouter`: LSA Originator।
+- `Age`: LSA Age।
+
+Interface Detail-এর জন্য `display ospf interface` ব্যবহার করুন। নির্দিষ্ট LSA-এর Detail Command VRP Release অনুযায়ী যাচাই করুন।
+
+## A6. NOC Shift-এ Output দেখে সিদ্ধান্ত নেওয়া
+
+একটি Branch-এর Prefix `192.168.20.0/24`, Router ID `2.2.2.2`, WAN Next Hop `10.10.10.2` ধরে নিন।
+
+| কী দেখলেন | এর অর্থ | পরবর্তী পদক্ষেপ |
+|---|---|---|
+| Neighbor নেই | OSPF Adjacency তৈরি হয়নি | Interface, IP, Hello, Area, Timer, Authentication ও Protocol 89 পরীক্ষা |
+| Neighbor Init | Bidirectional Hello নিশ্চিত হয়নি | দুই দিকের Hello, Multicast ও ACL পরীক্ষা |
+| ExStart/Exchange-এ আটকে | Database Negotiation/Exchange সম্পন্ন হচ্ছে না | MTU, Duplicate Router ID, DBD ও Packet Loss পরীক্ষা |
+| Neighbor Full, Prefix নেই | Adjacency আছে, প্রত্যাশিত Route পাওয়া যাচ্ছে না | LSDB, LSA Type, Area, Filtering ও Redistribution পরীক্ষা |
+| Prefix RIB-এ আছে, Traffic ব্যর্থ | Control Plane ঠিক হলেও Forwarding/Data Plane সমস্যা থাকতে পারে | FIB, Next Hop, Return Route, NAT, Firewall, MTU ও Application পরীক্ষা |
+
+### NOC Ticket-এ কী লিখবেন?
+
+শুধু “OSPF Down” লিখবেন না। Evidence-সহ লিখুন:
+
+- Device/Hostname ও Interface
+- Local এবং Neighbor Router ID
+- Neighbor State এবং কখন থেকে সমস্যা
+- Interface Status, Error Counter ও Link Event
+- Area, Hello/Dead Timer, Network Type ও MTU
+- Expected Prefix এবং LSDB/RIB-এ তার অবস্থা
+- Test করা Source/Destination এবং Result
+- সাম্প্রতিক Change থাকলে Change Reference
+- কী পদক্ষেপ নেওয়া হয়েছে এবং Rollback/Next Action কী
+
+**মনে রাখুন:** Command-এর Output হলো Evidence। সেই Evidence থেকে Hypothesis তৈরি করুন, পরের Test দিয়ে Hypothesis যাচাই করুন, তারপর Root Cause নির্ধারণ করুন। অনুমান করে Production Configuration পরিবর্তন করবেন না।
