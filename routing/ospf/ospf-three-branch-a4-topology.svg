@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2480" height="3508" viewBox="0 0 2480 3508">
+<defs><style>
+.bn{font-family:'Noto Sans Bengali','Noto Sans',sans-serif}.en{font-family:Arial,sans-serif}
+.h1{font: bold 92px Arial,sans-serif}.bnTitle{font:bold 72px 'Noto Sans Bengali',sans-serif}
+.label{font:bold 48px Arial,sans-serif}.body{font:40px Arial,sans-serif}.bnBody{font:38px 'Noto Sans Bengali',sans-serif}
+</style></defs>
+<rect width="2480" height="3508" fill="#F4F7FB"/>
+<rect width="2480" height="570" fill="#10243A"/>
+<text x="150" y="175" class="h1" fill="#fff">OSPF NETWORK TOPOLOGY</text>
+<text x="155" y="300" class="bnTitle" fill="#42D6E7">হেড অফিস ও তিনটি ব্রাঞ্চের উদাহরণ</text>
+<text x="158" y="405" class="body" fill="#D9E6F1">Single-area OSPF lab • Area 0 • IPv4</text>
+<text x="158" y="485" class="bnBody" fill="#C7D6E3">শেখার জন্য নমুনা Topology, Production Design নয়</text>
+<!-- HQ -->
+<rect x="780" y="700" width="920" height="520" rx="42" fill="#fff" stroke="#1677B8" stroke-width="10"/>
+<rect x="930" y="745" width="620" height="125" rx="30" fill="#10243A"/>
+<text x="1240" y="830" text-anchor="middle" class="label" fill="#fff">HEAD OFFICE</text>
+<text x="1020" y="965" class="label" fill="#183047">Core Router: R-HQ</text>
+<text x="1020" y="1040" class="body" fill="#5C7185">Router ID: 1.1.1.1</text>
+<text x="1020" y="1110" class="body" fill="#5C7185">LAN: 192.168.10.0/24</text>
+<text x="1020" y="1170" class="label" fill="#1677B8">OSPF Area 0</text>
+<!-- links -->
+<g stroke="#6E8CA5" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M930 1220 V1470 H470 V1790"/>
+<path d="M1240 1220 V1790"/>
+<path d="M1550 1220 V1470 H2010 V1790"/>
+</g>
+<g fill="#21B8CF"><circle cx="470" cy="1470" r="20"/><circle cx="1240" cy="1470" r="20"/><circle cx="2010" cy="1470" r="20"/></g>
+<!-- link labels -->
+<g fill="#E5EEF7" stroke="#B8C9D8" stroke-width="3">
+<rect x="265" y="1515" width="410" height="95" rx="24"/><rect x="1035" y="1515" width="410" height="95" rx="24"/><rect x="1805" y="1515" width="410" height="95" rx="24"/>
+</g>
+<g class="en" font-size="34" font-weight="bold" fill="#183047" text-anchor="middle">
+<text x="470" y="1577">10.0.0.0/30</text><text x="1240" y="1577">10.0.0.4/30</text><text x="2010" y="1577">10.0.0.8/30</text>
+</g>
+<!-- routers -->
+<g>
+<rect x="350" y="1710" width="240" height="160" rx="28" fill="#10243A"/><text x="470" y="1815" text-anchor="middle" font-size="78" font-weight="bold" fill="#43D4E5">R1</text>
+<rect x="1120" y="1710" width="240" height="160" rx="28" fill="#10243A"/><text x="1240" y="1815" text-anchor="middle" font-size="78" font-weight="bold" fill="#43D4E5">R2</text>
+<rect x="1890" y="1710" width="240" height="160" rx="28" fill="#10243A"/><text x="2010" y="1815" text-anchor="middle" font-size="78" font-weight="bold" fill="#43D4E5">R3</text>
+</g>
+<!-- branch cards -->
+<g>
+<rect x="130" y="1990" width="680" height="840" rx="38" fill="#fff" stroke="#1677B8" stroke-width="9"/>
+<rect x="165" y="2025" width="610" height="110" rx="26" fill="#1677B8"/>
+<text x="470" y="2098" text-anchor="middle" class="label" fill="#fff">BRANCH 01</text>
+<text x="195" y="2220" class="label" fill="#183047">Router: R-BR1</text>
+<text x="195" y="2305" class="body" fill="#5C7185">Router ID: 2.2.2.2</text>
+<text x="195" y="2400" class="body" fill="#5C7185">LAN: 192.168.20.0/24</text>
+<text x="195" y="2510" class="label" fill="#1677B8">OSPF Area 0</text>
+<text x="195" y="2645" class="bnBody" fill="#183047">নিজস্ব LAN Prefix</text>
+<text x="195" y="2710" class="bnBody" fill="#183047">OSPF-এর মাধ্যমে</text>
+<text x="195" y="2775" class="bnBody" fill="#183047">Head Office-এ শেখানো হয়</text>
+
+<rect x="900" y="1990" width="680" height="840" rx="38" fill="#fff" stroke="#159A91" stroke-width="9"/>
+<rect x="935" y="2025" width="610" height="110" rx="26" fill="#159A91"/>
+<text x="1240" y="2098" text-anchor="middle" class="label" fill="#fff">BRANCH 02</text>
+<text x="965" y="2220" class="label" fill="#183047">Router: R-BR2</text>
+<text x="965" y="2305" class="body" fill="#5C7185">Router ID: 3.3.3.3</text>
+<text x="965" y="2400" class="body" fill="#5C7185">LAN: 192.168.30.0/24</text>
+<text x="965" y="2510" class="label" fill="#159A91">OSPF Area 0</text>
+<text x="965" y="2645" class="bnBody" fill="#183047">নিজস্ব LAN Prefix</text>
+<text x="965" y="2710" class="bnBody" fill="#183047">OSPF-এর মাধ্যমে</text>
+<text x="965" y="2775" class="bnBody" fill="#183047">Head Office-এ শেখানো হয়</text>
+
+<rect x="1670" y="1990" width="680" height="840" rx="38" fill="#fff" stroke="#E3A52E" stroke-width="9"/>
+<rect x="1705" y="2025" width="610" height="110" rx="26" fill="#E3A52E"/>
+<text x="2010" y="2098" text-anchor="middle" class="label" fill="#10243A">BRANCH 03</text>
+<text x="1735" y="2220" class="label" fill="#183047">Router: R-BR3</text>
+<text x="1735" y="2305" class="body" fill="#5C7185">Router ID: 4.4.4.4</text>
+<text x="1735" y="2400" class="body" fill="#5C7185">LAN: 192.168.40.0/24</text>
+<text x="1735" y="2510" class="label" fill="#B47B13">OSPF Area 0</text>
+<text x="1735" y="2645" class="bnBody" fill="#183047">নিজস্ব LAN Prefix</text>
+<text x="1735" y="2710" class="bnBody" fill="#183047">OSPF-এর মাধ্যমে</text>
+<text x="1735" y="2775" class="bnBody" fill="#183047">Head Office-এ শেখানো হয়</text>
+</g>
+<!-- note -->
+<rect x="170" y="2910" width="2140" height="165" rx="28" fill="#EAF2F8" stroke="#C4D5E3" stroke-width="4"/>
+<text x="220" y="2975" class="label" fill="#183047">TOPOLOGY NOTE</text>
+<text x="220" y="3040" class="bnBody" fill="#183047">প্রতিটি Router-এর Router ID আলাদা। এই উদাহরণে সব Router Link একই Area 0-তে রয়েছে।</text>
+<rect y="3120" width="2480" height="388" fill="#10243A"/>
+<text x="150" y="3210" class="bnTitle" fill="#42D6E7">কীভাবে বুঝবেন?</text>
+<text x="155" y="3300" class="bnBody" fill="#fff">প্রতিটি Branch Router নিজের LAN Prefix OSPF-এ Advertise করে।</text>
+<text x="155" y="3370" class="bnBody" fill="#D3E1EC">অন্য Router সেই Prefix শিখে Routing Table-এ উপযুক্ত Route Install করতে পারে।</text>
+</svg>
