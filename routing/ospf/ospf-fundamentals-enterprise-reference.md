@@ -861,3 +861,9 @@ Do not label an example as tested unless it was actually run on the stated platf
 ---
 
 **Engineering principle:** A good Network Engineer does not just configure routing. They understand why a route exists, how it was learned, which LSAs support it, and what happens when the path fails.
+
+---
+
+## Authorship
+
+The technical knowledge, configuration patterns and troubleshooting approaches shared in this repository are based on my own experience, study and understanding of vendor documentation and engineering guidelines. I take responsibility for the content I publish.
