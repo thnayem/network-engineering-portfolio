@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1240" viewBox="0 0 1800 1240">
+<defs>
+<style>
+.title{font:700 38px Arial,sans-serif}.sub{font:22px Arial,sans-serif}.area{font:700 22px Arial,sans-serif}.node{font:700 21px Arial,sans-serif}.small{font:18px Arial,sans-serif}.tiny{font:16px Arial,sans-serif}
+</style>
+</defs>
+<rect width="1800" height="1240" fill="#f3f6fa"/>
+<rect width="1800" height="118" fill="#10243a"/>
+<text x="70" y="58" class="title" fill="#fff">ENTERPRISE OSPF | MULTI-AREA REFERENCE DESIGN</text>
+<text x="72" y="94" class="sub" fill="#bcd0e0">Redundant core • Data center • Campus • Three branches • IPv4 / OSPFv2</text>
+
+<!-- Area containers -->
+<rect x="55" y="155" width="1690" height="300" rx="24" fill="#e6f1fb" stroke="#2878b8" stroke-width="3"/>
+<text x="82" y="190" class="area" fill="#145b91">AREA 0 — BACKBONE</text>
+<rect x="55" y="495" width="520" height="300" rx="24" fill="#e8f5ef" stroke="#299568" stroke-width="3"/>
+<text x="82" y="532" class="area" fill="#18734d">AREA 10 — DATA CENTER</text>
+<rect x="640" y="495" width="520" height="300" rx="24" fill="#f1ecfb" stroke="#8260b7" stroke-width="3"/>
+<text x="668" y="532" class="area" fill="#68469d">AREA 20 — CAMPUS</text>
+<rect x="55" y="835" width="1690" height="330" rx="24" fill="#fff7e8" stroke="#d59b2b" stroke-width="3"/>
+<text x="82" y="873" class="area" fill="#94650c">BRANCH AREAS — STUB / TOTALLY STUBBY (DESIGN OPTION)</text>
+
+<!-- Backbone nodes -->
+<g>
+<rect x="180" y="235" width="270" height="125" rx="16" fill="#fff" stroke="#2878b8" stroke-width="3"/>
+<text x="315" y="275" text-anchor="middle" class="node" fill="#163b59">WAN-EDGE-1</text>
+<text x="315" y="309" text-anchor="middle" class="small" fill="#526b80">ABR / Area 0</text>
+<text x="315" y="338" text-anchor="middle" class="tiny" fill="#526b80">RID 10.255.0.1</text>
+
+<rect x="610" y="235" width="270" height="125" rx="16" fill="#fff" stroke="#2878b8" stroke-width="3"/>
+<text x="745" y="275" text-anchor="middle" class="node" fill="#163b59">CORE-1</text>
+<text x="745" y="309" text-anchor="middle" class="small" fill="#526b80">Backbone Router</text>
+<text x="745" y="338" text-anchor="middle" class="tiny" fill="#526b80">RID 10.255.0.11</text>
+
+<rect x="1050" y="235" width="270" height="125" rx="16" fill="#fff" stroke="#2878b8" stroke-width="3"/>
+<text x="1185" y="275" text-anchor="middle" class="node" fill="#163b59">CORE-2</text>
+<text x="1185" y="309" text-anchor="middle" class="small" fill="#526b80">Redundant Backbone</text>
+<text x="1185" y="338" text-anchor="middle" class="tiny" fill="#526b80">RID 10.255.0.12</text>
+
+<rect x="1450" y="235" width="240" height="125" rx="16" fill="#fff" stroke="#2878b8" stroke-width="3"/>
+<text x="1570" y="275" text-anchor="middle" class="node" fill="#163b59">WAN-EDGE-2</text>
+<text x="1570" y="309" text-anchor="middle" class="small" fill="#526b80">ABR / Area 0</text>
+<text x="1570" y="338" text-anchor="middle" class="tiny" fill="#526b80">RID 10.255.0.2</text>
+</g>
+
+<!-- Backbone links -->
+<g stroke="#2878b8" stroke-width="7" fill="none" stroke-linecap="round">
+<path d="M450 297 H610"/><path d="M880 297 H1050"/><path d="M1320 297 H1450"/>
+<path d="M745 360 V410 H1185 V360"/>
+</g>
+<g class="tiny" fill="#145b91" text-anchor="middle">
+<text x="530" y="280">Area 0</text><text x="965" y="280">Area 0</text><text x="1385" y="280">Area 0</text>
+<text x="965" y="438">Redundant core path</text>
+</g>
+
+<!-- DC area -->
+<rect x="160" y="585" width="310" height="145" rx="16" fill="#fff" stroke="#299568" stroke-width="3"/>
+<text x="315" y="625" text-anchor="middle" class="node" fill="#175d41">DC-ABR</text>
+<text x="315" y="659" text-anchor="middle" class="small" fill="#526b80">Area 0 ↔ Area 10</text>
+<text x="315" y="692" text-anchor="middle" class="tiny" fill="#526b80">Summarize DC prefixes</text>
+<rect x="770" y="585" width="300" height="145" rx="16" fill="#fff" stroke="#299568" stroke-width="3"/>
+<text x="920" y="625" text-anchor="middle" class="node" fill="#175d41">DC NETWORKS</text>
+<text x="920" y="659" text-anchor="middle" class="small" fill="#526b80">Server / Storage / Backup</text>
+<text x="920" y="692" text-anchor="middle" class="tiny" fill="#526b80">Example: 10.10.0.0/16</text>
+<path d="M315 360 V585" stroke="#299568" stroke-width="7" fill="none"/>
+<path d="M470 657 H770" stroke="#299568" stroke-width="7" fill="none"/>
+<text x="540" y="638" class="tiny" fill="#18734d">Area 10</text>
+
+<!-- Campus -->
+<rect x="790" y="585" width="300" height="145" rx="16" fill="#fff" stroke="#8260b7" stroke-width="3"/>
+<text x="940" y="625" text-anchor="middle" class="node" fill="#5b3d8a">CAMPUS-ABR</text>
+<text x="940" y="659" text-anchor="middle" class="small" fill="#526b80">Area 0 ↔ Area 20</text>
+<text x="940" y="692" text-anchor="middle" class="tiny" fill="#526b80">Campus distribution</text>
+<rect x="1260" y="585" width="330" height="145" rx="16" fill="#fff" stroke="#8260b7" stroke-width="3"/>
+<text x="1425" y="625" text-anchor="middle" class="node" fill="#5b3d8a">CAMPUS VLANs</text>
+<text x="1425" y="659" text-anchor="middle" class="small" fill="#526b80">Users / Voice / Wi-Fi</text>
+<text x="1425" y="692" text-anchor="middle" class="tiny" fill="#526b80">Example: 10.20.0.0/16</text>
+<path d="M1185 360 V585 H940" stroke="#8260b7" stroke-width="7" fill="none"/>
+<path d="M1090 657 H1260" stroke="#8260b7" stroke-width="7" fill="none"/>
+<text x="1175" y="638" class="tiny" fill="#68469d">Area 20</text>
+
+<!-- Branches -->
+<g>
+<rect x="125" y="920" width="430" height="185" rx="18" fill="#fff" stroke="#d59b2b" stroke-width="3"/>
+<text x="340" y="960" text-anchor="middle" class="node" fill="#80590d">BRANCH 01 — ABR</text>
+<text x="340" y="995" text-anchor="middle" class="small" fill="#526b80">Area 0 ↔ Area 30</text>
+<text x="340" y="1030" text-anchor="middle" class="small" fill="#526b80">LAN: 10.30.0.0/16</text>
+<text x="340" y="1070" text-anchor="middle" class="tiny" fill="#80590d">RID 10.255.30.1</text>
+
+<rect x="685" y="920" width="430" height="185" rx="18" fill="#fff" stroke="#d59b2b" stroke-width="3"/>
+<text x="900" y="960" text-anchor="middle" class="node" fill="#80590d">BRANCH 02 — ABR</text>
+<text x="900" y="995" text-anchor="middle" class="small" fill="#526b80">Area 0 ↔ Area 40</text>
+<text x="900" y="1030" text-anchor="middle" class="small" fill="#526b80">LAN: 10.40.0.0/16</text>
+<text x="900" y="1070" text-anchor="middle" class="tiny" fill="#80590d">RID 10.255.40.1</text>
+
+<rect x="1245" y="920" width="430" height="185" rx="18" fill="#fff" stroke="#d59b2b" stroke-width="3"/>
+<text x="1460" y="960" text-anchor="middle" class="node" fill="#80590d">BRANCH 03 — ABR</text>
+<text x="1460" y="995" text-anchor="middle" class="small" fill="#526b80">Area 0 ↔ Area 50</text>
+<text x="1460" y="1030" text-anchor="middle" class="small" fill="#526b80">LAN: 10.50.0.0/16</text>
+<text x="1460" y="1070" text-anchor="middle" class="tiny" fill="#80590d">RID 10.255.50.1</text>
+</g>
+<!-- Branch backbone uplinks -->
+<g stroke="#d59b2b" stroke-width="7" fill="none" stroke-linecap="round">
+<path d="M315 360 V480 H340 V920"/>
+<path d="M745 410 V470 H900 V920"/>
+<path d="M1185 410 V480 H1460 V920"/>
+</g>
+<g class="tiny" fill="#94650c">
+<text x="355" y="510">WAN / L3 routed link</text>
+<text x="915" y="510">WAN / L3 routed link</text>
+<text x="1475" y="510">WAN / L3 routed link</text>
+</g>
+<rect x="75" y="1180" width="1650" height="42" rx="12" fill="#10243a"/>
+<text x="900" y="1208" text-anchor="middle" class="small" fill="#fff">Illustrative design only • Area 0 must remain contiguous • Branch stub-area choice depends on service and routing requirements</text>
+</svg>
