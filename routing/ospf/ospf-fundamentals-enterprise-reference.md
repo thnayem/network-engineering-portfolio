@@ -672,21 +672,134 @@ After change:
 
 **Never mark a command sequence as lab-tested or production-verified unless it has actually been executed on the stated platform and release.**
 
-## 15. OSPF over GRE and GRE over IPsec
+## 15. OSPF over GRE and GRE over IPsec: multi-vendor design
 
-OSPF can form neighbors across a GRE tunnel when the tunnel provides IP connectivity and the OSPF interface/network-type, timers and MTU are compatible.
+OSPF can run across a GRE tunnel because GRE provides a logical point-to-point IP link between tunnel endpoints. OSPF packets travel inside GRE. OSPF is IP protocol 89; GRE is IP protocol 47 and has no TCP/UDP port.
 
-For GRE over IPsec:
-1. Establish and verify the underlay IP reachability between tunnel endpoints.
-2. Confirm GRE tunnel source, destination and tunnel addressing.
-3. Confirm IPsec protects the GRE traffic as intended.
-4. Verify tunnel MTU and MSS implications.
-5. Enable OSPF on the tunnel interface using a suitable network type.
-6. Confirm neighbor state, LSDB exchange and route installation.
-7. Test failover and restoration, not only initial adjacency.
+GRE over IPsec adds confidentiality, integrity and peer authentication to the GRE transport. In a common design, GRE carries multicast OSPF Hellos and routing traffic, while IPsec protects GRE packets between the underlay endpoints. Route-based IPsec using a virtual tunnel interface is a different design; multicast OSPF support depends on platform and tunnel mode.
 
-Do not expose real tunnel endpoints, peer identifiers, keys, crypto policies or production prefixes in public examples. GRE and IPsec syntax differs significantly by vendor and platform; create platform-specific lab pages rather than mixing commands into a generic snippet.
+### 15.1 Reference topology
 
+All addresses are documentation-only examples:
+
+| Item | Site A | Site B |
+|---|---|---|
+| Underlay endpoint | 198.51.100.10 | 203.0.113.20 |
+| GRE tunnel address | 10.255.0.1/30 | 10.255.0.2/30 |
+| OSPF Router ID | 1.1.1.10 | 2.2.2.20 |
+| OSPF Area | 0.0.0.0 | 0.0.0.0 |
+
+The tunnel addresses form the OSPF point-to-point link. The public endpoint addresses belong to the underlay. Do not use these documentation ranges as real endpoints.
+
+### 15.2 Deployment sequence
+
+1. **Underlay:** Verify each endpoint can reach the remote public endpoint using the intended route and source address. Check upstream NAT and firewall policy.
+2. **GRE:** Configure tunnel source, destination and tunnel IP addresses. Confirm the GRE interface is operational and the remote tunnel IP is reachable.
+3. **IPsec protection:** Protect GRE transport between the correct endpoint addresses. Verify IKE/IPsec security associations, selectors/proxy IDs, peer identity and packet counters.
+4. **MTU/MSS:** Account for GRE, IPsec, NAT-T and outer IP overhead. Measure path MTU; set tunnel MTU and TCP MSS from design/measurement, not guesswork.
+5. **OSPF:** Enable OSPF on the tunnel interface, normally point-to-point for a true two-endpoint GRE link. Match Area, address family, Hello/Dead timers and authentication. Keep the public WAN interface out of OSPF unless deliberately required.
+6. **Route validation:** Verify neighbor state, LSDB, OSPF routes, selected RIB route, FIB/forwarding and return path.
+7. **Resilience:** Test tunnel loss, IPsec rekey, underlay failover, OSPF reconvergence and restoration.
+
+Do not configure OSPF on the public WAN interface merely because GRE/IPsec uses it. In this design, the OSPF adjacency forms over the tunnel subnet, not the public endpoint subnet.
+
+### 15.3 Multi-vendor implementation and verification map
+
+These are implementation patterns and diagnostic commands, not copy/paste production configurations. Exact syntax and feature support depend on model and software release.
+
+| Platform | Tunnel / IPsec implementation pattern | Useful verification commands |
+|---|---|---|
+| Cisco IOS / IOS XE | Tunnel interface with source/destination and tunnel IP; IPsec profile can protect GRE using tunnel protection where supported | show interface Tunnel; show ip ospf interface; show ip ospf neighbor; show crypto ikev2 sa; show crypto ipsec sa |
+| Juniper Junos | GRE interface commonly uses gr-; route-based IPsec commonly uses st0, which is distinct from a GRE interface. GRE protection/binding is platform-specific | show interfaces gr- extensive; show ospf interface; show ospf neighbor detail; show security ike security-associations; show security ipsec security-associations |
+| MikroTik RouterOS 6 | GRE interface plus IPsec policy/peer protecting GRE protocol 47; NAT-T may be used when NAT is detected | /interface gre print detail; /ip ipsec active-peers print; /ip ipsec installed-sa print; /routing ospf interface print detail; /routing ospf neighbor print detail |
+| MikroTik RouterOS 7 | GRE interface plus IPsec peer/identity/profile and policy protecting GRE; validate selectors and installed SAs | /interface gre print detail; /ip ipsec active-peers print; /ip ipsec installed-sa print; /routing ospf interface print detail; /routing ospf neighbor print detail |
+| Huawei VRP | GRE tunnel interface and IPsec policy/profile binding; command hierarchy and supported protection methods vary across AR, NetEngine and CloudEngine families | display interface Tunnel; display ospf interface; display ospf peer; display ike sa; display ipsec sa |
+
+**Platform caution:** Junos st0 route-based IPsec and a gr- GRE interface are different constructs. Do not assume multicast OSPF is supported over every IPsec virtual interface. Huawei VRP feature support varies across product families and releases. RouterOS 6 and 7 configuration menus differ. Confirm the exact target model, release and supported topology before implementation.
+
+### 15.4 OSPF point-to-point IP mistakes and NAT
+
+For a numbered IPv4 GRE point-to-point tunnel, both tunnel addresses must be unique and belong to the intended tunnel subnet. Example: Site A 10.255.0.1/30 and Site B 10.255.0.2/30 share 10.255.0.0/30.
+
+Common mistakes include:
+- Wrong tunnel IP or prefix length, duplicate tunnel IP, or endpoints configured from different tunnel subnets.
+- OSPF enabled on the physical WAN instead of the GRE/tunnel interface.
+- Area, address family, authentication or Hello/Dead mismatch.
+- Tunnel source/destination recursively resolved through the tunnel itself.
+- NAT unintentionally translating GRE outer packets or IPsec-protected traffic.
+- NAT translating branch-to-HQ overlay traffic so the remote site sees an unexpected source and its return route or security policy no longer matches.
+
+**Important NAT distinction:** An interface IP address is not itself NAT. NAT translates packets that traverse a NAT function. OSPF packets generated by a router for a directly connected neighbor are control-plane traffic and are not normally translated by an ordinary transit source-NAT rule. However, a NAT device between GRE/IPsec endpoints can translate the outer endpoint traffic; a broad or incorrectly ordered NAT rule can also translate user traffic crossing the router. A generic masquerade rule is not an OSPF fix.
+
+If NAT exists between GRE endpoints:
+- Prefer stable, reachable endpoint addresses and explicit NAT exemption/identity rules for traffic that must remain untranslated.
+- Confirm the GRE outer source and destination seen by the remote endpoint.
+- For IPsec, verify peer identity, IKE negotiation, selectors/proxy IDs, NAT-T and SA counters. IKE commonly uses UDP 500; NAT-T commonly uses UDP 4500. GRE is IP protocol 47, not a port.
+- Ensure IPsec protects the actual GRE endpoint pair and that NAT exemption/order is correct for the platform.
+- Confirm return traffic follows the intended security/NAT path.
+
+### 15.5 NAT, wrong P2P IP and access-impact scenarios
+
+| Scenario | Possible impact | Evidence to collect |
+|---|---|---|
+| Wrong tunnel P2P IP/prefix | Tunnel may be Up but OSPF Hellos are not accepted; neighbor may stay Down/Init or peer may appear off-link | Tunnel IP/prefix, connected route, Hello source/destination, OSPF interface detail |
+| Wrong OSPF network statement/interface | Tunnel is Up but OSPF is not enabled on it, or wrong Area is used | OSPF interface list, process/Area configuration, capture on tunnel |
+| NAT translates GRE outer traffic | GRE may fail or become one-way; remote endpoint may not recognize the translated source | Underlay capture, GRE protocol 47 counters, NAT translations, tunnel counters |
+| NAT changes IPsec-protected traffic | IKE may establish but selectors/data SAs may not match; protected GRE packets may fail | IKE/IPsec SAs, selectors, encapsulation/decapsulation counters, NAT table |
+| NAT translates branch LAN traffic toward HQ | OSPF can remain Full, but HQ sees an unexpected source; return routing, ACLs or application access may fail | Capture before/after NAT, NAT counters, remote route and ACL |
+| Broad masquerade catches inter-site traffic | Branch-to-HQ traffic may be source-translated, breaking expected policy or return path | NAT rule order/hit counters, route lookup, captures in both directions |
+| Incorrect default route or redistribution | Management, Internet or internal traffic can follow the wrong next hop; a site or device may become unreachable | RIB/FIB before/after, default-route origin, route policy/tags, out-of-band access |
+
+**Can a wrong NAT or routing change block access completely? Yes.** A broad NAT rule, wrong default route, route leak, incorrect redistribution or firewall policy can break management and user traffic even while the OSPF neighbor remains Full. A remote change can lock the administrator out of the router or isolate a branch. Use an approved maintenance window, out-of-band/console access where possible, configuration backup, timed rollback/safe mode if supported, and a tested recovery plan. Never experiment with broad NAT, default-route or redistribution changes on a live branch.
+
+### 15.6 Tunnel/OSPF is Up, but traffic does not pass
+
+A tunnel interface Up and OSPF neighbor Full prove only that the tunnel interface and OSPF adjacency are functioning at their respective layers. They do not prove IPsec data-plane forwarding or application reachability.
+
+Troubleshoot in this order:
+
+1. **IPsec data plane:** Generate test traffic and check encapsulation/decapsulation counters. If counters do not increment, inspect selectors, policy binding, routing into the tunnel and firewall.
+2. **Route selection:** Confirm the destination prefix exists in the LSDB, is installed/selected in the RIB, and appears in the FIB. Check competing static/BGP routes, route preference/distance and policy.
+3. **Return path:** Confirm the remote site has a route back to the original source. Check asymmetric routing and policy-based routing.
+4. **NAT:** Confirm inter-site traffic is exempt from unintended source NAT. Compare packet source addresses before and after NAT on both sites.
+5. **Firewall/ACL:** Check forward/transit policy, input/control-plane policy, security zones and counters in both directions. Permitting OSPF does not automatically permit user traffic.
+6. **MTU/fragmentation:** GRE and IPsec add encapsulation overhead. Small pings may work while larger packets or applications stall. Test with DF/packet-size probes where supported; inspect fragmentation and PMTUD; set MTU/MSS based on measurement.
+7. **Application layer:** Verify DNS, service ports, server host firewall, gateway and application health after network forwarding is proven.
+
+Use a test matrix: tunnel endpoint reachability, tunnel peer IP, remote LAN gateway, remote host and application port. Test both directions and record source, destination, packet size and result.
+
+### 15.7 Multi-vendor fault-isolation command checklist
+
+| What to verify | Cisco IOS | Juniper Junos | MikroTik RouterOS 6/7 | Huawei VRP |
+|---|---|---|---|---|
+| Tunnel interface | show interface Tunnel | show interfaces gr- extensive | /interface gre print detail | display interface Tunnel |
+| OSPF over tunnel | show ip ospf interface Tunnel | show ospf interface detail | /routing ospf interface print detail | display ospf interface |
+| OSPF neighbor / LSDB | show ip ospf neighbor detail; show ip ospf database | show ospf neighbor detail; show ospf database extensive | /routing ospf neighbor print detail; /routing ospf lsa print detail | display ospf peer; display ospf lsdb |
+| IKE / IPsec | show crypto ikev2 sa; show crypto ipsec sa | show security ike security-associations; show security ipsec security-associations | /ip ipsec active-peers print; /ip ipsec installed-sa print | display ike sa; display ipsec sa |
+| NAT / policy | show ip nat translations; show ip nat statistics; show access-lists | show security flow session; inspect NAT/security policies | /ip firewall nat print stats; /ip firewall filter print stats | display nat session; inspect ACL/security policy and NAT configuration |
+| Routes / forwarding | show ip route prefix; show ip cef prefix | show route prefix detail | /ip route print detail (ROS6); /routing route print detail (ROS7) | display ip routing-table prefix |
+
+Some command variants are release- and feature-dependent. Use CLI help and the target platform command reference; do not assume a command available on one Huawei family or Junos platform exists unchanged on another.
+
+### 15.8 Safe change and rollback checklist
+
+Before change:
+- Save/export the current configuration and capture tunnel, IKE/IPsec, OSPF, route, NAT and firewall state.
+- Confirm out-of-band/console access or an approved rollback timer/safe mode.
+- Verify the underlay route to the remote public endpoint does not recurse through GRE/IPsec.
+- Record existing NAT rule order, selectors, route preferences and default route.
+- Change one layer at a time: underlay, GRE, IPsec, OSPF, then user-traffic policy.
+
+After change:
+- Confirm GRE endpoint reachability and tunnel counters.
+- Confirm IKE/IPsec SAs are established and data counters increment in both directions.
+- Confirm OSPF reaches the expected state and LSDB contains required prefixes.
+- Confirm selected routes, next hops and return routes.
+- Test small and large packets, both directions, representative applications and management access.
+- Verify failover, rekey and rollback behavior.
+- Document platform/model/software release and whether the configuration was lab-tested.
+
+**Never apply broad NAT, route redistribution, default-route or firewall changes remotely without a verified recovery path.**
 ## 16. Design and change-management considerations
 
 - Keep Area 0 contiguous and design Area boundaries intentionally.
