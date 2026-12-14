@@ -2,7 +2,7 @@
 
 **Technical reference | Multi-vendor configuration | Design | Verification | Troubleshooting**
 
-This guide explains OSPF from first principles through enterprise design and fault isolation. It is written as a platform-aware reference for Cisco IOS, Juniper Junos, MikroTik RouterOS 6 and MikroTik RouterOS 7.
+This guide explains OSPF from first principles through enterprise design and fault isolation. It is written as a platform-aware reference for Cisco IOS, Juniper Junos, MikroTik RouterOS 6 and 7, and Huawei VRP.
 
 > **Scope and safety:** All addresses, interface names, router IDs and topologies in this document are illustrative lab values. This is not a production configuration or a substitute for checking the exact device model, software release and feature support. Do not paste examples into a live network without reviewing dependencies, route policy, authentication, filtering and rollback.
 
@@ -268,6 +268,7 @@ These examples use a simple lab:
 - Backbone Area: `0`
 - Router link: point-to-point
 - LAN interface: passive
+- Huawei example platform: VRP command-line syntax (confirm feature support on the exact product and release)
 
 Use the actual interface names and IP addresses in your lab. These are illustrative snippets; verify syntax and feature support for the exact release.
 
@@ -358,6 +359,31 @@ add interfaces=bridge-lan area=backbone passive
 
 RouterOS 7 uses interface templates. Here, `ether1` is the point-to-point router link and `bridge-lan` is passive. RouterOS 6 and 7 are not syntax-compatible. Verify the installed RouterOS release and current OSPF instance/area configuration before adapting the example.
 
+### Huawei VRP
+
+Illustrative Huawei VRP configuration using the same lab addressing plan. Huawei OSPF is enabled under the OSPF process and Area view with a wildcard mask. The point-to-point network type is configured on the interface. The `silent-interface` command suppresses OSPF packets on the LAN-facing interface while allowing its eligible network to be advertised; verify this behavior against the target VRP release and design.
+
+```text
+system-view
+
+ospf 1 router-id 1.1.1.5
+ area 0.0.0.0
+  network 10.10.10.0 0.0.0.3
+  network 192.168.10.0 0.0.0.255
+ silent-interface GigabitEthernet0/0/1
+
+interface GigabitEthernet0/0/0
+ description ROUTER-TO-ROUTER
+ ip address 10.10.10.5 255.255.255.252
+ ospf network-type p2p
+
+interface GigabitEthernet0/0/1
+ description LOCAL-LAN
+ ip address 192.168.10.1 255.255.255.0
+```
+
+In this example, `GigabitEthernet0/0/0` is the router link and `GigabitEthernet0/0/1` is the passive LAN. Replace interface names and addressing with the actual lab values. Huawei product families and VRP releases can differ in supported commands and configuration behavior; validate with the device command reference and `display current-configuration` before adapting.
+
 ### Multi-vendor interoperability checklist
 
 - Same Area ID on the link.
@@ -368,11 +394,12 @@ RouterOS 7 uses interface templates. Here, `ether1` is the point-to-point router
 - Unique Router IDs.
 - Compatible stub/NSSA Area settings.
 - Compatible address family and interface addressing.
-- No ACL/firewall rule unintentionally blocking IP protocol 89 or required multicast.
+- No ACL/firewall rule unintentionally blocking IP protocol 89 or required multicast
+- On Huawei VRP, confirm the OSPF process, Area network statements and interface-level network type are applied to the intended interfaces.
 
 ## 14. Multi-Vendor OSPF Troubleshooting Playbook
 
-This section is an operational fault-isolation guide for Cisco IOS, Juniper Junos, MikroTik RouterOS 6 and RouterOS 7. The goal is to identify the failed stage before changing configuration. Use the same sequence on both ends of a link and compare the actual operational values, not only the saved configuration.
+This section is an operational fault-isolation guide for Cisco IOS, Juniper Junos, MikroTik RouterOS 6 and 7, and Huawei VRP. Huawei command availability and output can vary by product family and VRP release. The goal is to identify the failed stage before changing configuration. Use the same sequence on both ends of a link and compare the actual operational values, not only the saved configuration.
 
 > **Troubleshooting discipline:** Capture interface state, neighbor output, OSPF interface details, LSDB and routing-table evidence before making a change. Change one variable at a time. Avoid clearing the OSPF process as a first response because it can interrupt every adjacency on that device.
 
@@ -437,16 +464,16 @@ A Full adjacency proves database synchronization with that neighbor; it does **n
 
 Use these commands to perform equivalent checks. Some command keywords and output fields vary by hardware family and software release.
 
-| Diagnostic task | Cisco IOS | Juniper Junos | RouterOS 6 | RouterOS 7 |
-|---|---|---|---|---|
-| OSPF process / router ID | `show ip ospf` | `show ospf overview` | `/routing ospf instance print detail` | `/routing ospf instance print detail` |
-| OSPF interface parameters | `show ip ospf interface` | `show ospf interface detail` | `/routing ospf interface print detail` | `/routing ospf interface print detail` |
-| Neighbor state | `show ip ospf neighbor detail` | `show ospf neighbor detail` | `/routing ospf neighbor print detail` | `/routing ospf neighbor print detail` |
-| LSDB / LSA | `show ip ospf database` | `show ospf database` | `/routing ospf lsa print detail` | `/routing ospf lsa print detail` |
-| OSPF routes | `show ip route ospf` | `show route protocol ospf` | `/ip route print where ospf` | `/routing route print where protocol=ospf` |
-| Interface state / counters | `show interfaces <interface>` | `show interfaces <interface> extensive` | `/interface print stats` | `/interface print stats` |
-| Routing protocol configuration | `show running-config | section router ospf` | `show configuration protocols ospf` | `/routing ospf export` | `/routing ospf export` |
-| Logs | `show logging` | `show log messages` | `/log print` | `/log print` |
+| Diagnostic task | Cisco IOS | Juniper Junos | RouterOS 6 | RouterOS 7 | Huawei VRP |
+|---|---|---|---|---|---|
+| OSPF process / router ID | `show ip ospf` | `show ospf overview` | `/routing ospf instance print detail` | `/routing ospf instance print detail` | `display ospf` |
+| OSPF interface parameters | `show ip ospf interface` | `show ospf interface detail` | `/routing ospf interface print detail` | `/routing ospf interface print detail` | `display ospf interface` |
+| Neighbor state | `show ip ospf neighbor detail` | `show ospf neighbor detail` | `/routing ospf neighbor print detail` | `/routing ospf neighbor print detail` | `display ospf peer` |
+| LSDB / LSA | `show ip ospf database` | `show ospf database` | `/routing ospf lsa print detail` | `/routing ospf lsa print detail` | `display ospf lsdb` |
+| OSPF routes | `show ip route ospf` | `show route protocol ospf` | `/ip route print where ospf` | `/routing route print where protocol=ospf` | `display ospf routing` / `display ip routing-table protocol ospf` |
+| Interface state / counters | `show interfaces <interface>` | `show interfaces <interface> extensive` | `/interface print stats` | `/interface print stats` | `display interface <interface>` |
+| Routing protocol configuration | `show running-config | section router ospf` | `show configuration protocols ospf` | `/routing ospf export` | `/routing ospf export` | `display current-configuration` (inspect OSPF and interface sections) |
+| Logs | `show logging` | `show log messages` | `/log print` | `/log print` | `display logbuffer` |
 
 RouterOS route filters and print selectors can differ by release. If a filtered route command returns no result, inspect the full route table and confirm the route's protocol/flags instead of assuming OSPF has no route.
 
@@ -539,7 +566,31 @@ Interpretation:
 - Verify the OSPF route in the routing table and confirm it is active/selected. A learned route may exist but lose selection to a route with a better preference.
 - Review firewall input policy for IP protocol 89 and multicast handling.
 
-### 14.9 Common fault scenarios and practical isolation
+### 14.9 Huawei VRP: focused diagnostic sequence
+
+```text
+display ospf
+display ospf peer
+display ospf interface
+display ospf lsdb
+display ospf routing
+display ip routing-table protocol ospf
+display interface GigabitEthernet0/0/0
+display current-configuration
+display logbuffer
+```
+
+Use the commands in user view unless the device reference specifies otherwise. Optional process IDs and output keywords vary by release; check `display ospf ?` on the target device.
+
+Interpretation:
+- `display ospf peer`: inspect neighbor Router ID, state, interface and dead timer. A broadcast DROTHER-to-DROTHER 2-Way relationship can be normal.
+- `display ospf interface`: verify Area, network type, timers, cost, priority, authentication and interface state.
+- `display ospf lsdb`: inspect LSA type, Link State ID, advertising Router ID, sequence and age; compare the relevant Area and LSA scope.
+- `display ospf routing` and `display ip routing-table protocol ospf`: compare OSPF-calculated paths with routes installed in the IP routing table.
+- `display interface`: check physical state, MTU and interface errors. Use the exact interface name on the device.
+- `display current-configuration`: confirm the effective OSPF process, Area network statements, silent-interface settings and interface-level OSPF commands.
+
+### 14.10 Common fault scenarios and practical isolation
 
 **Case A: No neighbor appears**
 
@@ -590,7 +641,7 @@ Interpretation:
 4. Check BFD state if BFD is enabled.
 5. Review logs and timestamps across both peers; correlate the first event rather than only the final neighbor-down message.
 
-### 14.10 Packet-level verification
+### 14.11 Packet-level verification
 
 OSPF runs directly over IP as protocol 89. It does not use TCP/UDP port 89.
 
@@ -604,7 +655,7 @@ Common OSPFv3 multicast destinations:
 
 A packet capture can establish whether Hellos are sent, whether they arrive at the peer, and whether DBD/LSR/LSU/LSAck exchange progresses. Capture on both ends when possible. A Hello visible on one side but absent on the other points toward an L2, multicast, ACL or underlay issue; a Hello received but rejected points toward parameter compatibility or protocol validation.
 
-### 14.11 Change, validation and rollback checklist
+### 14.12 Change, validation and rollback checklist
 
 Before change:
 - Record both ends' interface, OSPF, neighbor and route outputs.
