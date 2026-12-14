@@ -1,6 +1,6 @@
 # OSPF Fundamentals to Advanced Enterprise Routing
 
-**বাংলায় পড়তে চাইলে:** [বাংলা Beginner-to-Advanced ও Advanced Learning Guide পড়ুন](./ospf-fundamentals-enterprise-reference-bn.md)। বাংলা সংস্করণে সহজ ব্যাখ্যা, ধাপে ধাপে শেখার পথ এবং A4 তিনটি Branch-সহ OSPF Topology Diagram রয়েছে।
+**বাংলায় পড়তে চাইলে:** [বাংলা Beginner-to-Advanced ও Advanced Learning Guide পড়ুন](./ospf-fundamentals-enterprise-reference-bn.md)। বাংলা সংস্করণে সহজ ব্যাখ্যা, ধাপে ধাপে শেখার পথ এবং তিনটি Branch Office-সহ A4 সাইজের OSPF Topology Diagram রয়েছে।
 
 **Technical reference | Multi-vendor configuration | Design | Verification | Troubleshooting**
 
