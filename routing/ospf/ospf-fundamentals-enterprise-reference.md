@@ -270,7 +270,7 @@ These examples use a simple lab:
 - LAN interface: passive
 - Huawei example platform: VRP command-line syntax (confirm feature support on the exact product and release)
 
-Use the actual interface names and IP addresses in your lab. These are illustrative snippets; verify syntax and feature support for the exact release.
+Each vendor snippet represents a separate, independent router. Do not combine them unchanged in one lab; assign unique IP addresses and Router IDs to every device. Use the actual interface names and IP addresses in your lab. These are illustrative snippets; verify syntax and feature support for the exact release.
 
 ### Cisco IOS
 
@@ -284,6 +284,7 @@ interface GigabitEthernet0/0
 interface GigabitEthernet0/1
  description LOCAL-LAN
  ip address 192.168.10.1 255.255.255.0
+ ip ospf 1 area 0
 
 router ospf 1
  router-id 1.1.1.1
@@ -472,7 +473,7 @@ Use these commands to perform equivalent checks. Some command keywords and outpu
 | LSDB / LSA | `show ip ospf database` | `show ospf database` | `/routing ospf lsa print detail` | `/routing ospf lsa print detail` | `display ospf lsdb` |
 | OSPF routes | `show ip route ospf` | `show route protocol ospf` | `/ip route print where ospf` | `/routing route print where protocol=ospf` | `display ospf routing` / `display ip routing-table protocol ospf` |
 | Interface state / counters | `show interfaces <interface>` | `show interfaces <interface> extensive` | `/interface print stats` | `/interface print stats` | `display interface <interface>` |
-| Routing protocol configuration | `show running-config | section router ospf` | `show configuration protocols ospf` | `/routing ospf export` | `/routing ospf export` | `display current-configuration` (inspect OSPF and interface sections) |
+| Routing protocol configuration | `show running-config \| section router ospf` | `show configuration protocols ospf` | `/routing ospf export` | `/routing ospf export` | `display current-configuration` (inspect OSPF and interface sections) |
 | Logs | `show logging` | `show log messages` | `/log print` | `/log print` | `display logbuffer` |
 
 RouterOS route filters and print selectors can differ by release. If a filtered route command returns no result, inspect the full route table and confirm the route's protocol/flags instead of assuming OSPF has no route.
