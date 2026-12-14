@@ -870,3 +870,140 @@ Do not label an example as tested unless it was actually run on the stated platf
 ## Authorship
 
 The technical knowledge, configuration patterns and troubleshooting approaches shared in this repository are based on my own experience, study and understanding of vendor documentation and engineering guidelines. I take responsibility for the content I publish.
+
+
+---
+
+## Appendix — Automatic OSPF Router ID Selection
+
+### 1. What happens when you do not configure a Router ID?
+
+Every OSPF process needs a 32-bit Router ID. If an administrator does not set one explicitly, the operating system may select an identifier from the router's configured interface addresses. The selection order is **vendor-specific**. Do not assume every platform prefers the highest IP address or always prefers a loopback.
+
+A Router ID is an identifier, not necessarily an address that must be reachable. A dedicated, stable loopback address is commonly used as the manually configured Router ID.
+
+### 2. Vendor comparison
+
+| Platform | Automatic selection when no explicit Router ID is configured |
+|---|---|
+| Cisco IOS / IOS XE | Prefer a loopback address. If multiple loopbacks exist, choose the highest loopback IP. If there is no loopback, choose the highest eligible interface IP. The selected ID is established when the OSPF process initializes. |
+| Juniper Junos | By default, use the lowest configured physical interface IP. If a loopback is configured, use its address; if multiple loopbacks exist, use the lowest loopback IP. An explicitly configured routing-options router-id overrides automatic selection. |
+| Huawei VRP | Prefer the highest IP among loopback interfaces. If no loopback exists, use the highest IP among other interfaces. After OSPF has selected an ID, it generally retains it until the Router ID is reconfigured and the OSPF process is restarted. Confirm exact behavior on the target VRP release. |
+| MikroTik RouterOS 7 | The default OSPF instance uses the main routing identity unless another ID is specified. RouterOS dynamically derives that identity from router IP addresses; the default main selection uses the highest available IP in the main routing context. The /routing/id menu allows selection policies such as lowest, only-active and only-loopback. |
+| MikroTik RouterOS 6 | If the OSPF instance Router ID is left unset, RouterOS derives it from a local router address. Do not assume Cisco-style loopback-first selection. Behavior and available controls differ from RouterOS 7; explicitly set the Router ID for predictable operation. |
+
+**Important:** The table describes documented platform behavior, not a universal OSPF rule. Check the exact software release and configuration. RouterOS 6 and RouterOS 7 use different configuration models.
+
+### 3. Worked example
+
+Assume a router has these IPv4 addresses:
+
+| Interface | Address |
+|---|---|
+| Loopback0 | 10.10.10.10/32 |
+| Loopback1 | 10.10.10.20/32 |
+| Ethernet0/0 | 192.0.2.2/30 |
+| Ethernet0/1 | 198.51.100.2/30 |
+
+With no manually configured Router ID, the expected selection under the documented rules is:
+
+- **Cisco IOS:** 10.10.10.20 — highest loopback address.
+- **Juniper Junos:** 10.10.10.10 — lowest loopback address.
+- **Huawei VRP:** 10.10.10.20 — highest loopback address.
+- **MikroTik RouterOS 7:** depends on the active /routing/id selection policy. With the default main dynamic selection, the highest eligible address may be selected; do not assume loopback preference. Inspect the selected dynamic ID.
+- **MikroTik RouterOS 6:** inspect the OSPF instance's selected Router ID; configure it explicitly rather than relying on an assumed loopback preference.
+
+This example demonstrates why an engineer must not memorize one vendor's selection order and apply it to every platform.
+
+### 4. How to configure a stable Router ID
+
+Use a unique, stable identifier for each router. A dedicated loopback address is a common choice, but the Router ID still needs to be explicitly configured in the routing protocol or routing identity.
+
+**Cisco IOS / IOS XE**
+
+    interface Loopback0
+     ip address 10.10.10.10 255.255.255.255
+    !
+    router ospf 1
+     router-id 10.10.10.10
+
+Verify:
+
+    show ip ospf
+    show ip interface brief
+
+**Juniper Junos**
+
+    set interfaces lo0 unit 0 family inet address 10.10.10.10/32
+    set routing-options router-id 10.10.10.10
+
+Verify:
+
+    show configuration routing-options router-id
+    show ospf overview
+
+**MikroTik RouterOS 6**
+
+    /interface bridge
+    add name=loopback
+    /ip address
+    add address=10.10.10.10/32 interface=loopback
+    /routing ospf instance
+    set [find default=yes] router-id=10.10.10.10
+
+Verify:
+
+    /routing ospf instance print detail
+    /routing ospf neighbor print detail
+
+**MikroTik RouterOS 7**
+
+    /interface bridge
+    add name=loopback
+    /ip address
+    add address=10.10.10.10/32 interface=loopback
+    /routing ospf instance
+    set [find name=ospf-v2] router-id=10.10.10.10
+
+Verify:
+
+    /routing/id/print detail
+    /routing ospf instance print detail
+    /routing ospf neighbor print detail
+
+The OSPF instance name in the example must match the instance that exists on the router. If using the default dynamic identity intentionally, inspect /routing/id/print detail and confirm which address was selected.
+
+**Huawei VRP**
+
+    system-view
+    interface LoopBack0
+     ip address 10.10.10.10 255.255.255.255
+    quit
+    ospf 1 router-id 10.10.10.10
+
+Verify:
+
+    display ospf brief
+    display current-configuration | include ospf
+
+Huawei command availability and output can vary by VRP product and release. Verify the syntax on the target device.
+
+### 5. Operational considerations
+
+- Router IDs must be unique within the OSPF routing domain. Duplicate IDs can cause LSDB and adjacency problems.
+- Prefer a stable loopback address over a transit-interface address for the Router ID.
+- A loopback address does not automatically become the Router ID on every vendor. Configure the Router ID explicitly.
+- Changing a Router ID on a running router can require an OSPF process restart or a platform-specific refresh. This may reset adjacencies and trigger LSA changes. Plan the change, check vendor guidance, use an approved window and prepare rollback.
+- Do not confuse the Router ID with the interface address used as the OSPF neighbor transport address.
+- Do not confuse Router ID selection with DR/BDR election. Router ID is only the tie-breaker after OSPF interface priority in the DR/BDR election.
+
+### 6. NOC verification checklist
+
+1. Identify the configured OSPF Router ID from the OSPF process/instance output.
+2. Check whether it was explicitly configured or dynamically selected.
+3. If dynamic, inspect the platform's selection policy and eligible interface addresses.
+4. Check for duplicate Router IDs in the OSPF domain.
+5. Confirm the ID is stable and documented.
+6. Before changing it, assess adjacency impact and prepare a rollback plan.
+
+**Engineering recommendation:** For enterprise networks, explicitly configure a unique Router ID, preferably using a dedicated loopback address. Automatic selection is useful for learning and simple labs, but it can produce unexpected identity changes when interface addresses or platform settings change.
