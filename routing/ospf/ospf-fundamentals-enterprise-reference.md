@@ -374,7 +374,7 @@ ospf 1 router-id 1.1.1.5
 
 interface GigabitEthernet0/0/0
  description ROUTER-TO-ROUTER
- ip address 10.10.10.5 255.255.255.252
+ ip address 10.10.10.2 255.255.255.252
  ospf network-type p2p
 
 interface GigabitEthernet0/0/1
@@ -394,7 +394,7 @@ In this example, `GigabitEthernet0/0/0` is the router link and `GigabitEthernet0
 - Unique Router IDs.
 - Compatible stub/NSSA Area settings.
 - Compatible address family and interface addressing.
-- No ACL/firewall rule unintentionally blocking IP protocol 89 or required multicast
+- No ACL/firewall rule unintentionally blocking IP protocol 89 or required multicast.
 - On Huawei VRP, confirm the OSPF process, Area network statements and interface-level network type are applied to the intended interfaces.
 
 ## 14. Multi-Vendor OSPF Troubleshooting Playbook
