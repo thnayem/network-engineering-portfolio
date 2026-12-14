@@ -1,3 +1,11 @@
+
+## Enterprise multi-area OSPF reference
+
+- [Enterprise OSPF topology diagram](./enterprise-multi-area-ospf-topology.svg)
+- [Enterprise multi-area design and explanations](./enterprise-multi-area-ospf-design.md)
+
+This is a conceptual reference showing a redundant Area 0 backbone, data-center and campus areas, and three branch areas. It is separate from the small two-router Juniper lab below.
+
 # Juniper MX204 OSPF Lab
 
 Single-area OSPF backbone example between an MX204 and a lab core router.
