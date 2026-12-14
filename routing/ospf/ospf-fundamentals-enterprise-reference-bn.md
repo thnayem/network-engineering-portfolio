@@ -481,6 +481,108 @@ OSPF Neighbor-এর দুই প্রান্তে Compatible Authenticatio
 
 ---
 
+
+### 15.1 OSPF Authentication কী এবং Password কীভাবে কাজ করে?
+
+OSPF Authentication হলো Shared-key ভিত্তিক একটি ব্যবস্থা। এর মাধ্যমে Router যাচাই করে যে প্রতিবেশী Router থেকে আসা OSPF Packet সঠিক Authentication Check পাস করছে কি না। এটি অননুমোদিত Router-এর Adjacency তৈরি বা Routing Information Inject করার ঝুঁকি কমায়। তবে এটি OSPF Packet Encrypt করে না এবং Interface Filtering, Control-plane Protection বা Secure Management Access-এর বিকল্প নয়।
+
+OSPFv2-তে সাধারণত নিচের Authentication Mode দেখা যায়:
+
+| Mode | কাজ | Security বিষয় |
+|---|---|---|
+| Null (Type 0) | Authentication নেই | অনেক Platform-এ Default |
+| Simple / Plain-text (Type 1) | Password OSPF Packet-এ Plain Text হিসেবে থাকে | Packet Capture করলে Password দেখা যেতে পারে |
+| Cryptographic (Type 2) | Keyed Digest দিয়ে Packet যাচাই করে | সমর্থিত হলে আধুনিক HMAC Algorithm ব্যবহার করুন |
+
+**MD5 Encryption নয়।** এটি পুরোনো Keyed-digest পদ্ধতি। Compatibility-এর প্রয়োজনে ব্যবহার করতে হতে পারে, কিন্তু নতুন Design-এ প্রথম পছন্দ হওয়া উচিত নয়। দুই পাশের Router এবং Software Release সমর্থন করলে HMAC-SHA-256 বা সমমানের আধুনিক Algorithm ব্যবহার করুন। কোন Algorithm পাওয়া যাবে তা Vendor, Model এবং Release অনুযায়ী আলাদা।
+
+কোনো Vendor Area-level আবার কোনো Vendor Interface-level Authentication Configuration দেয়। প্রতিটি OSPF Link-এর দুই প্রান্তে Authentication Mode, Secret এবং প্রয়োজনীয় Key ID Compatible হতে হবে। Shared Multi-access Segment-এ অংশগ্রহণকারী সব Router-এর Settings সামঞ্জস্যপূর্ণ হতে হবে।
+
+### 15.2 Multi-vendor Configuration Example
+
+নিচের Secret-গুলো শুধু Lab Example। নিজের Approved Secret, Interface এবং Key ID ব্যবহার করবেন। Production Adjacency-তে Authentication চালু করার আগে Peer Router-এ একই Mode ও Secret প্রস্তুত রাখুন। উদাহরণগুলো OSPFv2-এর জন্য; OSPFv3-এর Security Mechanism আলাদা হতে পারে।
+
+**Cisco IOS / IOS XE — MD5 (পুরোনো Compatibility Example)**
+
+```cisco
+interface GigabitEthernet0/0
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 LabOnly-ChangeMe
+```
+
+যেসব Cisco IOS/IOS XE Platform ও Release-এ Support আছে, সেখানে Legacy MD5 Key-এর পরিবর্তে Cryptographic Algorithm-সহ Key Chain ব্যবহার করা যায়। HMAC-SHA Authentication চালুর আগে নির্দিষ্ট Device-এর Command Reference যাচাই করুন।
+
+**Juniper Junos — MD5**
+
+```junos
+set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 authentication md5 1 key "LabOnly-ChangeMe"
+```
+
+Configuration Commit করুন এবং Peer Router-এ একই Key ID ও Secret দিন। সমর্থিত Release-এ Junos Key-chain ভিত্তিক Authentication-ও দিতে পারে; HMAC-SHA2 Support Platform ও Release-নির্ভর।
+
+**MikroTik RouterOS 6 — MD5**
+
+```routeros
+/routing ospf interface
+add interface=ether1 authentication=md5 authentication-key="LabOnly-ChangeMe" authentication-key-id=1
+```
+
+RouterOS 6-এ পুরোনো `/routing ospf interface` Menu এবং Property Name ব্যবহার হয়। নতুন Entry যোগ বা পরিবর্তনের আগে নির্দিষ্ট 6.x Release এবং Existing Interface Entry যাচাই করুন।
+
+**MikroTik RouterOS 7 — HMAC-SHA-256**
+
+```routeros
+/routing ospf interface-template
+add interfaces=ether1 area=backbone auth=sha256 auth-id=1 auth-key="LabOnly-ChangeMe"
+```
+
+RouterOS 7-এ Interface Template ব্যবহার হয়। MikroTik-এর বর্তমান Documentation-এ MD5 ছাড়াও SHA-1 ও SHA-2 HMAC Option রয়েছে। দুই পাশে `auth`, `auth-id` এবং `auth-key` মিলিয়ে দিন।
+
+**Huawei VRP — HMAC-SHA-256**
+
+Interface-level Example:
+
+```text
+system-view
+interface 10GE1/0/1
+ ospf authentication-mode hmac-sha256 1 cipher LabOnly-ChangeMe
+commit
+```
+
+Huawei-এর Product Family ও VRP Release অনুযায়ী Command Support এবং Syntax আলাদা হতে পারে। কিছু Platform-এ OSPF Area-level Authentication-ও Configure করা যায়। নির্দিষ্ট Device-এর Command Reference অনুসরণ করুন। Platform Support করলে Plain-text Secret-এর পরিবর্তে `cipher` ব্যবহার করুন।
+
+### 15.3 Authentication Verification ও Troubleshooting
+
+| Platform | Verification Command |
+|---|---|
+| Cisco IOS / IOS XE | `show ip ospf interface GigabitEthernet0/0` |
+| Juniper Junos | `show ospf interface` এবং `show configuration protocols ospf` |
+| MikroTik RouterOS 6 | `/routing ospf interface print detail` |
+| MikroTik RouterOS 7 | `/routing ospf interface print detail` এবং `/routing ospf interface-template print detail` |
+| Huawei VRP | `display ospf interface` এবং `display current-configuration` |
+
+Authentication চালুর পর Neighbor তৈরি না হলে পরীক্ষা করুন:
+
+1. দুই পাশে একই Authentication Mode আছে কি না। যেমন MD5 এবং HMAC-SHA-256 একে অপরের বিকল্প নয়।
+2. Shared Secret হুবহু একই কি না। Typing Error বা Character Truncation হয়েছে কি না।
+3. ব্যবহৃত পদ্ধতিতে Key ID থাকলে দুই পাশে একই কি না।
+4. Authentication সঠিক Scope-এ (Area অথবা Interface) Enable করা হয়েছে কি না এবং কোনো Conflicting Override আছে কি না।
+5. Interface সঠিক OSPF Process, Area এবং Address Family-তে যুক্ত কি না।
+6. Log এবং Interface-level OSPF Details-এ Authentication Failure দেখাচ্ছে কি না।
+
+Authentication Mismatch হলে OSPF Packet Drop হতে পারে এবং Adjacency তৈরি না-ও হতে পারে, অথবা Dead Timer Expire করে Neighbor Down হতে পারে। Approved Change এবং Rollback Plan ছাড়া Production Link-এ Authentication বন্ধ করে Troubleshooting করবেন না।
+
+### 15.4 Secret Management ও OSPFv3-এর বিষয়
+
+- Routing Domain বা Link Group অনুযায়ী শক্তিশালী ও আলাদা Secret ব্যবহার করুন। Administrator Password পুনরায় ব্যবহার করবেন না।
+- Approved Password/Secret Manager-এ Secret সংরক্ষণ করুন। Device Configuration ও Backup কারা দেখতে পারবে তা সীমিত রাখুন।
+- Real Key কখনো Public GitHub, Screenshot, Support Ticket বা Chat-এ প্রকাশ করবেন না। Documentation-এ Placeholder ব্যবহার করুন।
+- Key Rotation-এর পরিকল্পনা রাখুন। Platform-এ Overlapping Key বা Key-chain Support থাকলে সব Peer-এ Key ID এবং Activation Time সমন্বয় করুন, যাতে Adjacency Outage না হয়।
+- OSPF Authentication Packet-এর Authenticity/Integrity যাচাই করে, Confidentiality দেয় না। গোপনীয়তা প্রয়োজন হলে IPsec বা উপযুক্ত Secure Transport ব্যবহার করুন।
+- OSPFv3-এর Security Mechanism সব Vendor-এ এক নয়। Implementation ও Feature Set অনুযায়ী IPsec অথবা OSPFv3 Authentication Trailer ব্যবহৃত হতে পারে। OSPFv2-এর Command সরাসরি OSPFv3-তে ব্যবহার করবেন না; নির্দিষ্ট Platform ও Release-এর Documentation যাচাই করুন।
+
+**Official References:** [Cisco OSPF Authentication](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-cr-book/m_ospf-a1.html) · [Juniper OSPF Authentication](https://www.juniper.net/documentation/us/en/software/junos/ospf/topics/topic-map/configuring-ospf-authentication.html) · [MikroTik OSPF](https://help.mikrotik.com/docs/spaces/ROS/pages/331612216/routing%20ospf) · [Huawei OSPF Authentication](https://info.support.huawei.com/network/ptmngsys/Web/tsrev_ce/en/content/ce/12_edesk_dc_fail_to_establish_ospf_peer/edesk_dc_fail_to_establish_ospf_peer_edesk004.html)
+
 # 16. Multi-vendor Configuration
 
 নিচের Configuration-গুলো আলাদা Lab Router-এর উদাহরণ। প্রতিটি Router-এ Unique Router ID ও উপযুক্ত IP Address দিতে হবে। Interface Name আপনার Device অনুযায়ী বদলাতে হবে।
