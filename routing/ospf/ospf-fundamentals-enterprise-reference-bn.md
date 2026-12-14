@@ -1364,3 +1364,346 @@ Interface Detail-এর জন্য `display ospf interface` ব্যবহা
 - কী পদক্ষেপ নেওয়া হয়েছে এবং Rollback/Next Action কী
 
 **মনে রাখুন:** Command-এর Output হলো Evidence। সেই Evidence থেকে Hypothesis তৈরি করুন, পরের Test দিয়ে Hypothesis যাচাই করুন, তারপর Root Cause নির্ধারণ করুন। অনুমান করে Production Configuration পরিবর্তন করবেন না।
+
+
+---
+
+# Appendix B — বাস্তব NOC Troubleshooting Scenario Playbook
+
+এই অংশে প্রতিটি Case একই ছয় ধাপে সাজানো: **Problem → Command → Sample Output → Root Cause → Fix → Verification**। Sample-গুলো শেখার সুবিধার জন্য তৈরি Representative Output; Live Device Capture নয়। Production-এ Change করার আগে Peer Configuration, Maintenance Window, Backup এবং Rollback Plan নিশ্চিত করুন।
+
+## Case 1 — OSPF Neighbor একেবারেই দেখা যাচ্ছে না
+
+### 1. Problem
+Branch Router থেকে Head Office Router-এর OSPF Neighbor দেখা যাচ্ছে না। WAN Interface Up, কিন্তু Neighbor Table খালি।
+
+### 2. Command
+Cisco IOS:
+```text
+show ip interface brief
+show ip ospf interface
+show ip ospf neighbor
+show running-config | section router ospf
+```
+
+MikroTik RouterOS 7:
+```routeros
+/interface print
+/routing ospf interface-template print detail
+/routing ospf neighbor print detail
+```
+
+### 3. Sample Output
+```text
+Interface              IP-Address      Status     Protocol
+GigabitEthernet0/0     10.10.10.1      up         up
+
+Neighbor ID     State       Address       Interface
+<no neighbors>
+```
+
+### 4. Root Cause কীভাবে খুঁজবেন
+Interface Up/Up মানে Physical ও Line Protocol সচল; এটি OSPF সচল থাকার নিশ্চয়তা নয়। দুই প্রান্তে যাচাই করুন:
+
+- একই Link Subnet-এ সঠিক IP Address আছে কি না।
+- Interface-এ OSPF Enable হয়েছে কি না অথবা সঠিক Network/Template Match করছে কি না।
+- Area ID, Hello/Dead Timer এবং Authentication সামঞ্জস্যপূর্ণ কি না।
+- OSPF Packet, অর্থাৎ IP Protocol 89, ACL/Firewall-এ Block হচ্ছে কি না।
+- Interface Passive করা আছে কি না।
+- OSPF Network Type ও Multicast/Unicast আচরণে অসামঞ্জস্য আছে কি না।
+
+### 5. Fix
+যে Parameter ভুল পাওয়া গেছে শুধু সেটিই সংশোধন করুন। উদাহরণস্বরূপ, সঠিক Interface-কে OSPF Area-তে যুক্ত করুন, ভুল Timer/Authentication সামঞ্জস্য করুন, অথবা প্রয়োজনীয় Protocol 89 Traffic Allow করুন। অজানা Configuration অন্ধভাবে Replace করবেন না।
+
+### 6. Verification
+- Neighbor Table-এ সঠিক Router ID এসেছে কি না।
+- Neighbor State Full হয়েছে কি না।
+- Expected Prefix LSDB ও Routing Table-এ এসেছে কি না।
+- Branch থেকে অনুমোদিত Test Destination-এ দুই দিকের Connectivity কাজ করছে কি না।
+
+## Case 2 — Neighbor Init State-এ আটকে আছে
+
+### 1. Problem
+Neighbor দেখা যাচ্ছে, কিন্তু State Init। অর্থাৎ Hello Packet পাওয়া যাচ্ছে, কিন্তু নিজের Router ID-সহ Hello-তে Neighbor-কে Bidirectional ভাবে দেখা যাচ্ছে না।
+
+### 2. Command
+Cisco IOS:
+```text
+show ip ospf neighbor
+show ip ospf interface
+show access-lists
+```
+
+Packet Verification:
+```text
+debug ip ospf hello
+```
+সতর্কতা: Production Router-এ Debug CPU/Log Load বাড়াতে পারে। অনুমোদিত Maintenance Window ও সীমিত সময় ছাড়া চালাবেন না। সম্ভব হলে Packet Capture ব্যবহার করুন।
+
+### 3. Sample Output
+```text
+Neighbor ID     State       Address       Interface
+2.2.2.2         INIT/-      10.10.10.2    GigabitEthernet0/0
+```
+
+### 4. Root Cause কীভাবে খুঁজবেন
+- এক Router-এর Hello অন্য Router-এ যাচ্ছে, কিন্তু Return Hello সঠিকভাবে আসছে কি না।
+- Multicast Address 224.0.0.5/224.0.0.6 বা Network Type অনুযায়ী Packet Delivery ঠিক আছে কি না।
+- ACL, Firewall, L2 Multicast Filtering বা Unidirectional Link আছে কি না।
+- দুই পাশের Interface একই Segment-এ আছে কি না।
+
+### 5. Fix
+Packet Capture ও Interface Counter দিয়ে যে Direction-এ Hello হারাচ্ছে সেটি শনাক্ত করুন। ACL/Multicast Filtering বা L2 সমস্যা সংশোধন করুন। শুধু Neighbor Reset করে সমস্যাকে আড়াল করবেন না।
+
+### 6. Verification
+দুই প্রান্তে Neighbor State অগ্রসর হয়ে Full হচ্ছে কি না এবং Hello/Dead Timer স্বাভাবিকভাবে Refresh হচ্ছে কি না দেখুন।
+
+## Case 3 — ExStart বা Exchange State-এ আটকে আছে
+
+### 1. Problem
+OSPF Neighbor ExStart/Exchange-এ আটকে আছে। সাধারণ কারণগুলোর মধ্যে MTU Mismatch এবং Database Description (DBD) Packet Exchange সমস্যা রয়েছে।
+
+### 2. Command
+Cisco IOS:
+```text
+show ip ospf neighbor
+show ip interface GigabitEthernet0/0
+show interfaces GigabitEthernet0/0
+```
+
+Juniper Junos:
+```text
+show ospf neighbor
+show interfaces ge-0/0/0 extensive
+show ospf interface
+```
+
+### 3. Sample Output
+```text
+Neighbor ID     State        Address       Interface
+2.2.2.2         EXSTART/-    10.10.10.2    GigabitEthernet0/0
+
+Local interface MTU: 1500
+Peer interface MTU:  1400
+```
+
+### 4. Root Cause কীভাবে খুঁজবেন
+Sample-এ Local MTU 1500 এবং Peer MTU 1400 দেখানো হয়েছে। বাস্তবে দুই প্রান্তের Layer-3 MTU ও DBD Negotiation পরীক্ষা করুন। একই সঙ্গে Duplicate Router ID, Packet Loss, Control Plane Filtering এবং Vendor Interoperability যাচাই করুন।
+
+### 5. Fix
+End-to-end Design অনুযায়ী দুই পাশে MTU সামঞ্জস্য করুন। MTU পরিবর্তন সম্ভব না হলে Vendor ও Platform-এর সমর্থিত OSPF MTU Handling Option বিবেচনা করুন; এটি Compatibility Workaround, প্রকৃত MTU সমস্যার বিকল্প সমাধান নয়। Duplicate Router ID থাকলে প্রতিটি Router-কে Unique ID দিন।
+
+### 6. Verification
+Neighbor Full হয়েছে কি না, DBD Retransmission বন্ধ হয়েছে কি না, LSDB Synchronize হয়েছে কি না এবং Expected Route Install হয়েছে কি না দেখুন।
+
+## Case 4 — Neighbor Full, কিন্তু Branch Prefix Routing Table-এ নেই
+
+### 1. Problem
+OSPF Neighbor Full, কিন্তু Head Office থেকে Branch LAN Prefix `192.168.20.0/24` শেখা যাচ্ছে না।
+
+### 2. Command
+Cisco IOS:
+```text
+show ip ospf database
+show ip route 192.168.20.0
+show ip ospf interface
+```
+
+Juniper Junos:
+```text
+show ospf database
+show route 192.168.20.0/24 exact
+```
+
+### 3. Sample Output
+```text
+Neighbor ID     State
+2.2.2.2         FULL/-
+
+OSPF Database:
+Router Link States (Area 0)
+1.1.1.1         1.1.1.1
+2.2.2.2         2.2.2.2
+
+Route Lookup:
+% Network not in table
+```
+
+### 4. Root Cause কীভাবে খুঁজবেন
+Neighbor Full হওয়া মানে Adjacency হয়েছে; সব Prefix সঠিকভাবে Advertise হচ্ছে, এমন নয়।
+
+- Branch LAN Interface Up/Up কি না।
+- LAN Interface OSPF Process/Area-তে যুক্ত কি না।
+- Passive Interface হলেও Prefix Advertise হচ্ছে কি না।
+- Branch Router-এর Type 1 Router LSA-তে LAN Network উপস্থিত কি না।
+- Area Type, Prefix Filtering, Summarization বা Redistribution Policy Prefix আটকে দিচ্ছে কি না।
+- Prefix ভুল Mask দিয়ে Advertise হয়েছে কি না।
+
+### 5. Fix
+সঠিক LAN Interface/Prefix OSPF-এ Advertise করুন। Passive Interface প্রয়োজন হলে Passive রেখেই Prefix Advertise করুন। Filter বা Area Design ভুল হলে Change Review করে সংশোধন করুন।
+
+### 6. Verification
+LSDB-তে সংশ্লিষ্ট LSA/Prefix দেখুন, তারপর Routing Table-এ Route Install হয়েছে কি না এবং Next Hop Reachable কি না যাচাই করুন।
+
+## Case 5 — Route আছে, কিন্তু Application/Server Access হচ্ছে না
+
+### 1. Problem
+Branch Router-এ OSPF Neighbor Full এবং Server Prefix Routing Table-এ আছে। তারপরও Branch User Head Office Server-এ Access করতে পারছে না।
+
+### 2. Command
+Cisco IOS:
+```text
+show ip route <server-ip>
+show ip cef <server-ip>
+show access-lists
+traceroute <server-ip>
+```
+
+MikroTik RouterOS 7:
+```routeros
+/routing/route/print detail
+/ip/route/check <server-ip>
+/ip/firewall/filter/print stats
+/ip/firewall/nat/print stats
+/tool/traceroute <server-ip>
+```
+
+### 3. Sample Output
+```text
+Routing Table:
+192.168.10.0/24 via 10.10.10.1
+
+Ping:
+Request timed out.
+
+Traceroute:
+1  10.10.10.1
+2  * * *
+```
+
+### 4. Root Cause কীভাবে খুঁজবেন
+এখানে OSPF-কে একমাত্র সন্দেহভাজন ভাববেন না। পরীক্ষা করুন:
+
+- Source ও Destination-এর Forward Route এবং Return Route।
+- Intermediate Router-এর FIB/CEF বা Actual Forwarding Entry।
+- Firewall Policy, Security Zone এবং ACL।
+- NAT Rule ভুল Source/Destination Translate করছে কি না।
+- GRE/IPsec Tunnel-এর Data Plane ও IPsec Encapsulation/Decapsulation Counter।
+- MTU, Fragmentation, TCP MSS এবং PMTUD।
+- Server-এর Local Firewall, Default Gateway, Service Port ও Application Health।
+
+### 5. Fix
+যে Layer-এ Packet Drop হচ্ছে সেটি Evidence দিয়ে শনাক্ত করুন। Return Route, Firewall Policy, NAT Exemption/Rule Order, Tunnel Selector বা MTU Design সংশোধন করুন। প্রয়োজন ছাড়া NAT বা Firewall Rule Broad করবেন না।
+
+### 6. Verification
+- Router থেকে Source Address নির্দিষ্ট করে Ping/Traceroute।
+- দুই প্রান্তে Packet Counter ও Firewall Hit Count।
+- Server থেকে Return Path।
+- প্রয়োজনীয় TCP Port ও Application-Level Test।
+- একাধিক User/Service থেকে অনুমোদিত End-to-End Test।
+
+## Case 6 — OSPF Neighbor বারবার Down/Up হচ্ছে
+
+### 1. Problem
+NOC Dashboard-এ একই Branch-এর OSPF Neighbor বারবার Down/Up দেখাচ্ছে। কিছু সময় Service সচল, কিছু সময় Packet Loss হয়।
+
+### 2. Command
+Cisco IOS:
+```text
+show ip ospf neighbor
+show ip ospf interface
+show interfaces GigabitEthernet0/0
+show logging
+```
+
+MikroTik RouterOS:
+```routeros
+/routing ospf neighbor print detail
+/interface monitor-traffic ether1
+/log print where topics~"ospf"
+```
+
+### 3. Sample Output
+```text
+Neighbor ID     State       Dead Time
+2.2.2.2         FULL/-      00:00:32
+
+System Log:
+OSPF neighbor 2.2.2.2 state changed from Full to Down
+OSPF neighbor 2.2.2.2 state changed from Down to Full
+```
+
+### 4. Root Cause কীভাবে খুঁজবেন
+- Interface CRC/Input Error, Flap বা Physical Link Event।
+- WAN Packet Loss, Congestion, Microburst বা High Latency।
+- CPU/Control Plane Utilization এবং Hello Processing Delay।
+- Hello/Dead Timer Mismatch বা Timer খুব Aggressive কি না।
+- GRE/IPsec Tunnel Rekey, Underlay Route Change বা Tunnel Flap।
+- MTU/Fragmentation এবং Control Plane Policing।
+
+### 5. Fix
+প্রথমে Underlay Link ও Transport Stability ঠিক করুন। প্রয়োজন হলে Design অনুযায়ী Timer পরিবর্তন করুন, কিন্তু Timer বাড়িয়ে প্রকৃত Packet Loss বা Link Fault লুকাবেন না। Tunnel Rekey/Failover Event এবং Routing Convergence একসঙ্গে বিশ্লেষণ করুন।
+
+### 6. Verification
+একটি পর্যাপ্ত পর্যবেক্ষণ সময় ধরে Neighbor State Stable কি না, Interface Error বাড়ছে কি না, Packet Loss আছে কি না এবং Application Session স্বাভাবিক কি না দেখুন। Incident Timeline ও Change Reference Ticket-এ রাখুন।
+
+## Case 7 — GRE Tunnel Up এবং OSPF Full, কিন্তু IPsec Data Traffic চলছে না
+
+### 1. Problem
+GRE Tunnel Interface Up এবং OSPF Neighbor Full। কিন্তু Tunnel দিয়ে User Traffic যাচ্ছে না অথবা একদিকে যাচ্ছে, অন্যদিকে ফিরছে না।
+
+### 2. Command
+Cisco IOS:
+```text
+show interface tunnel0
+show crypto ikev2 sa
+show crypto ipsec sa
+show ip route <remote-lan-prefix>
+show access-lists
+```
+
+MikroTik RouterOS:
+```routeros
+/interface gre print detail
+/ip/ipsec/active-peers/print
+/ip/ipsec/installed-sa/print
+/ip/route/print detail
+/ip/firewall/filter/print stats
+```
+
+### 3. Sample Output
+```text
+Tunnel0 is up, line protocol is up
+
+OSPF Neighbor:
+2.2.2.2  FULL
+
+IPsec SA:
+encaps: 0
+decaps: 0
+```
+
+### 4. Root Cause কীভাবে খুঁজবেন
+Tunnel Up ও OSPF Full Control Plane/Logical Tunnel Reachability দেখায়; User Data IPsec দিয়ে Encrypt/Decrypt হচ্ছে কি না তা প্রমাণ করে না।
+
+- IKE/IPsec SA Established এবং Correct Peer/Selectors আছে কি না।
+- Traffic Selector বা Crypto ACL-এ GRE/Protected Subnet Match হচ্ছে কি না।
+- NAT-T/Firewall-এ প্রয়োজনীয় IKE, ESP বা NAT-T Traffic Allow আছে কি না।
+- GRE Outer Endpoint-এর Underlay Route সঠিক কি না।
+- Remote LAN-এর Return Route আছে কি না।
+- NAT Rule GRE/Protected Traffic ভুলভাবে Translate করছে কি না।
+- MTU/MSS ও Fragmentation সমস্যা আছে কি না।
+
+### 5. Fix
+IPsec Selector, Peer, Firewall/NAT Policy, Underlay Route ও Return Path সঠিকভাবে মিলিয়ে নিন। NAT Exemption বা Policy Order প্রয়োজন হলে Change Review করে সংশোধন করুন। শুধু Tunnel Interface Restart করে Incident বন্ধ করবেন না।
+
+### 6. Verification
+IPsec Encaps/Decaps Counter বাড়ছে কি না, দুই দিকের Packet Capture-এ Traffic দেখা যাচ্ছে কি না, Remote Prefix ও Return Route সঠিক কি না এবং Application-Level Test সফল কি না যাচাই করুন।
+
+---
+
+## Appendix B-এর ব্যবহারবিধি
+
+প্রতিটি Case-এ প্রথমে Problem Statement পড়ুন। Sample Output দেখে সম্ভাব্য কারণ লিখুন। তারপর নিজে Command চালিয়ে Evidence সংগ্রহ করুন। Root Cause নিশ্চিত না হওয়া পর্যন্ত Production Fix প্রয়োগ করবেন না।
+
+**NOC Engineering Principle:** Neighbor State একটি Signal, Routing Table একটি Clue, Packet Flow হলো Evidence; আর End-to-End Service Test বলে দেয় ব্যবহারকারী আসলে Service পাচ্ছেন কি না।
