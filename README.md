@@ -39,6 +39,7 @@ Company configurations, customer details and internal network diagrams are not p
 
 ### Cisco
 - [ASR 920](./platforms/cisco/asr920/) - EVC service instances, bridge domains, BDI, VRF-aware BGP, route policy and QoS.
+- [NCS 540 (IOS XR 7.10.2)](./platforms/cisco/ncs540/configuration/cisco-ncs540-isp-core-edge-reference/) - complete sanitized ISP core/edge configuration, part-by-part configuration, BGP received/accepted/advertised route checks, VRF, prefix-set, route-policy, commit/rollback, QoS and operational command references.
 - [7606-S](./platforms/cisco/7606s/) - VRFs, VLAN handoffs, EtherChannel, BGP, PBR and QoS.
 - [Cisco 7600 Series review](./platforms/cisco/7600-series-review/) - sanitized multi-VRF edge-routing review covering BGP, PBR, cache steering, QoS risks and change safety.
 - [Nexus core](./platforms/cisco/nexus-core-switch/) - MST, VLAN, LACP, trunk and SPAN references.
