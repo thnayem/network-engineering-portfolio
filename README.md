@@ -86,3 +86,13 @@ Do not publish raw backups, passwords, keys, customer/provider information, real
 
 ---
 Maintained by [Md. Tanvir Hossain](https://github.com/thnayem).
+
+
+## Licensing
+
+This repository uses separate licenses by content type:
+
+- **MIT License** ([LICENSE](./LICENSE)): applies to original configuration examples, CLI command examples, scripts, and software code authored by Md. Tanvir Hossain.
+- **CC BY 4.0** ([LICENSE-CC-BY-4.0](./LICENSE-CC-BY-4.0)): applies to original technical documentation, tutorials, written explanations, and diagrams authored by Md. Tanvir Hossain. Reuse requires appropriate attribution and an indication of changes.
+
+Copyright © 2026 Md. Tanvir Hossain. These licenses do not cover third-party content, trademarks, vendor materials, or assets whose rights belong to others. Such material remains subject to its respective rights and terms. The licenses apply only to original material that I am authorized to license.
