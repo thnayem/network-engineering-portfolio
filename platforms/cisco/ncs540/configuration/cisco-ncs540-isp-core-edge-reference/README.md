@@ -29,7 +29,8 @@ cisco-ncs540-isp-core-edge-reference/
     ├── 05-bgp-advertise-receive-prefix-troubleshooting.cfg
     ├── 06-prefix-set-community-set-route-policy.cfg
     ├── 07-static-routing-and-connectivity.cfg
-    └── 08-commit-configuration-and-maintenance.cfg
+    ├── 08-commit-configuration-and-maintenance.cfg
+    └── 09-qos-bandwidth-policer.cfg
 ```
 
 ---
@@ -59,7 +60,7 @@ The same configuration is split into eight sequential files for easier reading, 
 
 See the full index: [`COMMAND-REFERENCE.md`](COMMAND-REFERENCE.md).
 
-The command reference contains eight categories and 212 total lines across the command files.
+The command reference contains nine categories, including a dedicated QoS, bandwidth, policer, shaping and queue-verification section.
 
 | Part | Topic | File |
 |---|---|---|
