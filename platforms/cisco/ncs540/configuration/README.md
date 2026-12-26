@@ -20,4 +20,4 @@ Examples cover interfaces, VLAN subinterfaces, Bundle-Ether/LACP, VRF, IPv4 pref
 
 ## Full configuration and operational command reference
 
-A complete public-safe NCS 540 IOS XR configuration is available in [Full Configuration + Part-by-Part + Operational Command Reference](./cisco-ncs540-isp-core-edge-reference/README.md). It includes the complete sanitized configuration, eight configuration sections, and eight command-reference categories covering BGP received/accepted/advertised routes, VRFs, prefix-sets, route-policies, interfaces, filtering and maintenance.
+A complete public-safe NCS 540 IOS XR configuration is available in [Full Configuration + Part-by-Part + Operational Command Reference](./cisco-ncs540-isp-core-edge-reference/README.md). It includes the complete sanitized configuration, eight configuration sections, and nine command-reference categories covering BGP received/accepted/advertised routes, VRFs, prefix-sets, route-policies, interfaces, filtering, maintenance and QoS/bandwidth/policer verification.
