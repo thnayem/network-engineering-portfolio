@@ -1,5 +1,3 @@
-MIT License
-
 Copyright (c) 2026 Md. Tanvir Hossain
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -19,3 +17,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+MIT License
+
+Scope: In this repository, “Software” means only original source code, scripts,
+configuration examples, and CLI examples authored by Md. Tanvir Hossain. It does
+not include technical documentation, tutorials, written explanations, diagrams,
+or templates; those are covered by the repository's CC BY 4.0 notice.
+
