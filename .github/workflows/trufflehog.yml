@@ -40,8 +40,10 @@ jobs:
             git file:///tmp \
             --no-verification \
             --no-update \
+            --config=/tmp/security/trufflehog-custom-detectors.yaml \
             --json \
-            --fail > "$report" 2> "$errors"
+            --fail \
+            --fail-on-scan-errors > "$report" 2> "$errors"
           scan_status=$?
 
           # Never print raw credential material or the complete scanner output.
