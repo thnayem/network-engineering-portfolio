@@ -1,0 +1,66 @@
+name: TruffleHog Secret Scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 2 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trufflehog-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  trufflehog:
+    name: Full Git history secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout complete repository history
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Scan all available Git refs without live credential verification
+        shell: bash
+        run: |
+          set +e
+          report="${RUNNER_TEMP}/trufflehog-results.jsonl"
+          errors="${RUNNER_TEMP}/trufflehog-errors.log"
+
+          docker run --rm \
+            -v "${GITHUB_WORKSPACE}:/tmp" \
+            -w /tmp \
+            ghcr.io/trufflesecurity/trufflehog:3.100.2 \
+            git file:///tmp \
+            --no-verification \
+            --no-update \
+            --json \
+            --fail > "$report" 2> "$errors"
+          scan_status=$?
+
+          # Never print raw credential material or the complete scanner output.
+          if [ -s "$report" ]; then
+            jq -r '
+              select(.DetectorName != null) |
+              "Potential secret pattern: detector=" + (.DetectorName // "unknown") +
+              " file=" + (.SourceMetadata.Data.Git.file // "unknown") +
+              " commit=" + (.SourceMetadata.Data.Git.commit // "unknown") +
+              " line=" + ((.SourceMetadata.Data.Git.line // "unknown") | tostring)
+            ' "$report"
+          fi
+
+          if [ "$scan_status" -eq 183 ]; then
+            echo "::error::TruffleHog detected one or more potential secrets. Review the finding locally; raw values are intentionally suppressed."
+            exit 1
+          elif [ "$scan_status" -ne 0 ]; then
+            echo "::error::TruffleHog scan failed. Scanner output is suppressed to prevent accidental credential disclosure."
+            exit "$scan_status"
+          fi
+
+          echo "TruffleHog scan completed: no potential secrets detected.";
