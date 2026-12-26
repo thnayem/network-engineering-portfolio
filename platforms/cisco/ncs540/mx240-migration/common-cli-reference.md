@@ -1,6 +1,6 @@
-# Common CLI Reference — Juniper MX240 and Cisco NCS 540
+# Common CLI Reference — Juniper MX240 and Cisco NCS 540L
 
-This is a practical command reference for common configuration operations. Confirm syntax on the device's exact software release before using it in production.
+Target Cisco platform confirmed by device output: `N540X-16Z4G8Q2C-D`, IOS XR `7.10.2 LNT`. Commands below are common examples; confirm the command parser and feature availability on the live device before production use.
 
 ## 1. Enter and leave configuration mode
 
@@ -15,8 +15,6 @@ This is a practical command reference for common configuration operations. Confi
 
 ### Juniper
 
-Junos commonly uses explicit `set` commands:
-
 ```text
 configure
 set interfaces ae0 unit 100 description CORE-MGMT
@@ -28,8 +26,6 @@ commit
 ```
 
 ### Cisco IOS XR
-
-IOS XR uses hierarchical configuration:
 
 ```text
 configure
@@ -44,8 +40,6 @@ commit
 
 ### Juniper
 
-Use `delete` for the exact hierarchy or statement:
-
 ```text
 configure
 delete interfaces ae0 unit 100 description
@@ -55,8 +49,6 @@ commit
 ```
 
 ### Cisco IOS XR
-
-Use `no` before the exact command in the relevant configuration hierarchy:
 
 ```text
 configure
@@ -73,7 +65,7 @@ no interface Bundle-Ether10.100
 commit
 ```
 
-Be precise: removing a parent object can remove all child configuration.
+Removing a parent object can remove all child configuration.
 
 ## 4. Search / include / match configuration
 
@@ -87,8 +79,6 @@ Be precise: removing a parent object can remove all child configuration.
 | Show VRF configuration | `show configuration routing-instances` | `show running-config vrf` |
 
 IOS XR pipe filters commonly include `include`, `exclude`, `begin` and `section`. Junos commonly uses `match`, `except`, `find` and `display set`.
-
-Examples:
 
 ```text
 ! IOS XR
@@ -186,6 +176,7 @@ show route forwarding-table destination <PREFIX>
 ### Cisco IOS XR
 
 ```text
+show interfaces summary
 show interfaces brief
 show interfaces Bundle-Ether10
 show bundle
