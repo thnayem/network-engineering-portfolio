@@ -1,5 +1,36 @@
 # MX240 Source Inventory and NCS 540 Conversion Assessment
 
+## Confirmed target platform
+
+The user supplied live device output confirming:
+
+- Platform family: Cisco NCS 540L
+- Product ID: `N540X-16Z4G8Q2C-D`
+- Hardware revision: VID V05
+- Software: Cisco IOS XR 7.10.2 LNT
+- CPU: C3708 @ 1.70 GHz
+- Memory: 8 GB
+- Chassis description: 16x10G + 4x1G copper + 8x25G + 2x100G
+
+This supersedes the earlier provisional N540-28Z4C model assumption. All subsequent conversion work must target this exact PID and IOS XR 7.10.2, with feature support checked for this hardware.
+
+## Target interface inventory supplied
+
+`show interfaces summary` reports 47 interfaces:
+
+| Type | Total | Up | Down | Admin down |
+|---|---:|---:|---:|---:|
+| Bundle-Ether | 1 | 1 | 0 | 0 |
+| VLAN subinterfaces | 13 | 13 | 0 | 0 |
+| GigabitEthernet | 4 | 0 | 1 | 3 |
+| HundredGigE | 2 | 0 | 0 | 2 |
+| Loopback | 1 | 1 | 0 | 0 |
+| Ethernet | 1 | 0 | 1 | 0 |
+| TenGigE | 16 | 3 | 0 | 13 |
+| TwentyFiveGigE | 8 | 0 | 0 | 8 |
+
+Inventory output lists installed optics at `TenGigE0/0/0/10`, `TenGigE0/0/0/4`, and `TenGigE0/0/0/5`. It does not identify which Juniper links they replace. The port map must be supplied/confirmed before interface configuration is generated.
+
 ## Source snapshot
 
 The reviewed Juniper source is a Junos 18.2R3-S5.3 configuration snapshot. It contains a large set-style configuration with multiple logical systems and shared chassis/interface constructs.
@@ -36,35 +67,35 @@ A second later-looking snapshot was also present in the supplied files with a ma
 
 ## Why a final config is not yet generated
 
-The NCS 540 N540-28Z4C hardware and IOS XR release determine interface naming, breakout capability, supported features and syntax. The source's Juniper physical port names do not establish the target Cisco port map.
+The target is now known, but the physical member mapping, current NCS configuration and authoritative MX240 snapshot still need confirmation. The source's Juniper physical port names do not establish the target Cisco port map.
 
 The logical-tunnel design also needs to be reproduced intentionally. Blindly replacing each `lt-` interface with a bundle subinterface or a tunnel interface would be unsafe.
 
-## Required information
+## Required target outputs
 
-Please capture these outputs from the target NCS 540:
+Please provide sanitized output from the target NCS 540:
 
 ```text
-show version
-show inventory
-show platform
-show interfaces brief
+show running-config
 show running-config router bgp
 show running-config vrf
+show running-config interface
+show bundle
+show lacp
 ```
 
 Also provide the intended port map, for example:
 
 ```text
-MX240 ae0 members -> NCS 540 HundredGigE0/0/0/x and ...
+MX240 ae0 members -> NCS 540 TenGigE0/0/0/x and ...
 MX240 ae1 members -> NCS 540 ...
 MX240 ae2 members -> NCS 540 ...
 ```
 
-Use the actual target ports; the example above is only a template.
+Use actual ports; this is only a template. Avoid sharing authentication keys, local password hashes or other secrets. If a complete running configuration is shared for analysis, redact credential-bearing lines first.
 
 ## Security and publication
 
 The source backups contain credential-bearing configuration lines, including encrypted local-account credentials and BGP authentication material; one snapshot also includes a plaintext console credential. No raw source file or secret value is reproduced here. Rotate credentials that may have been exposed and keep the unredacted source in a restricted location.
 
-This assessment is a planning document, not a validated implementation. Final candidate files must be sanitized, reviewed and tested against the target IOS XR release before deployment.
+This assessment is a planning document, not a validated implementation. Final candidate files must be sanitized, reviewed and tested against the confirmed IOS XR 7.10.2 target before deployment.
