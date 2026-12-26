@@ -1,0 +1,100 @@
+# Custom TruffleHog detectors for network and security device configuration files.
+# Detection only: no verifier is configured and no credentials are sent to external services.
+# Patterns intentionally capture values after credential directives, not the directive names.
+
+detectors:
+  - name: Cisco-Arista-Config-Credentials
+    keywords:
+      - "enable secret"
+      - "username"
+      - "snmp-server community"
+      - "neighbor"
+      - "tacacs-server key"
+      - "radius-server key"
+    regex:
+      credential_value: '(?i)(?:enable\s+secret|secret|password|community|authentication-key|(?:tacacs|radius)-server\s+key)\s+(?:[0-9]{1,2}\s+)?(?:ENC\s+)?["'']?([^\s"'']+)'
+    exclude_words:
+      - REDACTED
+      - redacted
+      - CHANGE_ME
+      - changeme
+      - placeholder
+      - example
+      - YOUR_
+      - xxxxx
+
+  - name: Huawei-Config-Credentials
+    keywords:
+      - "local-user"
+      - "snmp-agent community"
+      - "peer"
+      - "authentication-key"
+      - "irreversible-cipher"
+    regex:
+      credential_value: '(?i)(?:password|community|authentication-key|cipher)\s+(?:irreversible-cipher\s+)?(?:simple\s+|cipher\s+)?["'']?([^\s"'']+)'
+    exclude_words:
+      - REDACTED
+      - redacted
+      - CHANGE_ME
+      - changeme
+      - placeholder
+      - example
+      - YOUR_
+      - xxxxx
+
+  - name: MikroTik-Export-Credentials
+    keywords:
+      - "password="
+      - "secret="
+      - "community="
+      - "private-key="
+      - "api-key="
+    regex:
+      credential_value: '(?i)(?:password|secret|community|private-key|api-key)\s*=\s*["'']?([^\s"'']+)'
+    exclude_words:
+      - REDACTED
+      - redacted
+      - CHANGE_ME
+      - changeme
+      - placeholder
+      - example
+      - YOUR_
+      - xxxxx
+
+  - name: Juniper-Config-Credentials
+    keywords:
+      - "authentication-key"
+      - "encrypted-password"
+      - "community"
+      - "set system login"
+      - "tacplus-server"
+    regex:
+      credential_value: '(?i)(?:authentication-key|encrypted-password|community|secret|password)\s+["'']?([^\s"'']+)'
+    exclude_words:
+      - REDACTED
+      - redacted
+      - CHANGE_ME
+      - changeme
+      - placeholder
+      - example
+      - YOUR_
+      - xxxxx
+
+  - name: FortiGate-Config-Credentials
+    keywords:
+      - "set password"
+      - "set psksecret"
+      - "set passwd"
+      - "set community"
+      - "set secret"
+    regex:
+      credential_value: '(?i)set\s+(?:password|psksecret|passwd|secret|community|private-key)\s+(?:ENC\s+)?["'']?([^\s"'']+)'
+    exclude_words:
+      - REDACTED
+      - redacted
+      - CHANGE_ME
+      - changeme
+      - placeholder
+      - example
+      - YOUR_
+      - xxxxx
