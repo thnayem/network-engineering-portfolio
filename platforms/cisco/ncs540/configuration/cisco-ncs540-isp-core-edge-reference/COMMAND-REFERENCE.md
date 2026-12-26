@@ -15,6 +15,8 @@
 | 07 | Static Route, Ping and Traceroute | [07-static-routing-and-connectivity.cfg](command-reference/07-static-routing-and-connectivity.cfg) |
 | 08 | Commit, Rollback and Maintenance | [08-commit-configuration-and-maintenance.cfg](command-reference/08-commit-configuration-and-maintenance.cfg) |
 
+| 09 | QoS, Bandwidth, Policer, Shaping & Queue Verification | [09-qos-bandwidth-policer.cfg](command-reference/09-qos-bandwidth-policer.cfg) |
+
 ## Important BGP commands
 
 ```bash
@@ -67,3 +69,7 @@ Replace `<PEER-IP>`, `<VRF-NAME>`, `<PREFIX/LENGTH>`, `<COMMIT-ID>` and document
 - `received routes` support and availability can depend on IOS XR release, platform and inbound route-storage/refresh behavior. If unavailable, check the exact release's CLI help and documentation; do not assume the peer sent zero prefixes.
 - `clear bgp`, commit and rollback actions can affect live traffic or configuration. Review impact and follow the applicable change process before execution.
 - Validate all commands with contextual help (`?`) on the target NCS 540 and installed IOS XR release before production use.
+
+## QoS / Policer technical source
+
+The QoS examples and verification commands are based on the [Cisco Modular QoS Configuration Guide for NCS 540, IOS XR 7.10.x](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/qos/710x/b-qos-cg-710x-ncs540.pdf). The supplied router configuration itself contains only the two hardware QoS profile statements; the policy-map and policer examples are additional lab references, not original configuration lines.

@@ -29,7 +29,8 @@ cisco-ncs540-isp-core-edge-reference/
     ├── 05-bgp-advertise-receive-prefix-troubleshooting.cfg
     ├── 06-prefix-set-community-set-route-policy.cfg
     ├── 07-static-routing-and-connectivity.cfg
-    └── 08-commit-configuration-and-maintenance.cfg
+    ├── 08-commit-configuration-and-maintenance.cfg
+    └── 09-qos-bandwidth-policer.cfg
 ```
 
 ---
@@ -59,7 +60,7 @@ The same configuration is split into eight sequential files for easier reading, 
 
 See the full index: [`COMMAND-REFERENCE.md`](COMMAND-REFERENCE.md).
 
-The command reference contains eight categories and 212 total lines across the command files.
+The command reference contains nine categories, including a dedicated QoS, bandwidth, policer, shaping and queue-verification section.
 
 | Part | Topic | File |
 |---|---|---|
@@ -71,6 +72,8 @@ The command reference contains eight categories and 212 total lines across the c
 | 06 | Prefix-set, Community-set & Route-policy | [06-prefix-set-community-set-route-policy.cfg](command-reference/06-prefix-set-community-set-route-policy.cfg) |
 | 07 | Static Route, Ping & Traceroute | [07-static-routing-and-connectivity.cfg](command-reference/07-static-routing-and-connectivity.cfg) |
 | 08 | Commit, Rollback & Maintenance | [08-commit-configuration-and-maintenance.cfg](command-reference/08-commit-configuration-and-maintenance.cfg) |
+
+| 09 | QoS, Bandwidth, Policer, Shaping & Queue Verification | [09-qos-bandwidth-policer.cfg](command-reference/09-qos-bandwidth-policer.cfg) |
 
 ### Important BGP commands
 
@@ -129,3 +132,7 @@ Do not publish employer/client confidential data, credentials, or third-party-ow
 ## Licensing
 
 Apply the repository's dual-license policy: MIT for original code/configuration examples and CC BY 4.0 for original explanatory documentation, subject to the license files and exclusions for third-party or confidential material.
+
+## QoS / Policer technical source
+
+The QoS examples and verification commands are based on the [Cisco Modular QoS Configuration Guide for NCS 540, IOS XR 7.10.x](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/qos/710x/b-qos-cg-710x-ncs540.pdf). The supplied router configuration itself contains only the two hardware QoS profile statements; the policy-map and policer examples are additional lab references, not original configuration lines.
